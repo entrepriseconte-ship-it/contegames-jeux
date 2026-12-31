@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://contegames.com/billedevasion/">
+<script src="src/musique_accueil.js?v=3"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1C0F08" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Bille d'Évasion — Conte Games Studio</title>
+  <link rel="icon" type="image/png" href="assets/branding/icon_256.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Fond table d'atelier noyer 4K + Canvas 3D Three.js WebGL2 -->
+    <div id="tabletop-bg" aria-hidden="true"></div>
+    <canvas id="game-canvas" aria-label="Bille d'Évasion 3D"></canvas>
+
+    <!-- =================== ÉCRAN D'ACCUEIL =================== -->
+    <section id="screen-home" class="screen active">
+      <header class="home-top">
+        <div class="home-top-left">
+          <button id="btn-home-playlist" class="circle-btn" type="button" aria-label="Musiques">♪</button>
+          <button id="btn-home-lives" class="sculpt-pill" type="button">
+            <img src="assets/ui/heart_ruby.png" class="pill-heart" alt="" />
+            <span id="home-lives-text" dir="ltr">5/5</span>
+          </button>
+          <button id="btn-home-gift" class="sculpt-pill gift-pill" type="button">
+            <svg class="gold-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20 7h-2.18A3 3 0 0 0 12 4.65 3 3 0 0 0 6.18 7H4a2 2 0 0 0-2 2v2a1 1 0 0 0 1 1h1v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7h1a1 1 0 0 0 1-1V9a2 2 0 0 0-2-2Zm-5-1a1 1 0 1 1 0 2h-2V7a1 1 0 0 1 2-1ZM9 6a1 1 0 0 1 2 1v1H9a1 1 0 0 1 0-2Zm2 13H6v-7h5v7Zm7 0h-5v-7h5v7Z"/></svg>
+            <span data-i18n="gift_short">30m ∞</span>
+          </button>
+        </div>
+        <div class="home-top-right">
+          <div class="sculpt-pill coin-pill" dir="ltr">
+            <span class="coin-dot" aria-hidden="true">●</span>
+            <span id="home-coins-text">0</span>
+          </div>
+          <button id="btn-home-settings" class="circle-btn" type="button" aria-label="Réglages">⚙</button>
+        </div>
+      </header>
+
+      <div class="home-content-split">
+        <div class="home-title-block">
+          <h1 class="gold-3d-title" data-i18n="title">BILLE D’ÉVASION</h1>
+          <div class="title-sub-row">
+            <span class="sub-line"></span>
+            <span class="title-sub" data-i18n="subtitle_100">100 niveaux</span>
+            <span class="sub-line"></span>
+          </div>
+        </div>
+
+        <!-- Espace central transparent laissant admirer le vrai labyrinthe 3D vivant ! -->
+        <div class="home-stage-spacer" aria-hidden="true"></div>
+
+        <footer class="home-actions">
+          <button id="btn-play" class="btn-crimson-3d btn-primary-play" type="button">
+            <span class="btn-label" data-i18n="play">JOUER</span>
+          </button>
+          <div class="home-secondary-row">
+            <button id="btn-open-map" class="btn-emerald-3d" type="button">
+              <span class="btn-label" data-i18n="worlds_btn">CARTE DES MONDES</span>
+            </button>
+          </div>
+          <a id="link-other-apps" class="other-apps-btn" data-other-apps="1" href="https://contegames.com" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="other_apps">Découvrir nos autres applications</span>
+          </a>
+        </footer>
+      </div>
+    </section>
+
+    <!-- =================== HUD EN JEU =================== -->
+    <section id="hud-game" class="screen">
+      <header class="hud-top">
+        <div class="hud-left">
+          <button id="btn-hud-lives" class="lives-strip" type="button" aria-label="Vies">
+            <div id="hud-hearts-row" class="hearts-row" dir="ltr"></div>
+            <span id="hud-lives-badge" class="lives-sub-txt" dir="ltr"></span>
+          </button>
+        </div>
+
+        <div class="hud-center">
+          <div class="laurel-banner">
+            <span id="hud-level-label" class="laurel-title">NIVEAU 1</span>
+          </div>
+          <div class="hud-meta-row" dir="ltr">
+            <div class="progress-capsule">
+              <div id="hud-progress-fill" class="progress-fill"></div>
+              <span id="hud-progress-txt" class="progress-txt">1/100</span>
+            </div>
+            <div id="hud-timer-pill" class="timer-capsule" aria-label="Temps restant">
+              <span class="timer-ico" aria-hidden="true">⏱</span>
+              <span id="hud-timer-txt">00:45</span>
+            </div>
+          </div>
+          <div id="hud-decor-name" class="decor-subtitle"></div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-hud-hint" class="circle-btn sm-btn" type="button" aria-label="Indice">?</button>
+          <button id="btn-hud-pause" class="circle-btn" type="button" aria-label="Pause">❚❚</button>
+        </div>
+      </header>
+
+      <div id="hud-toast" class="hud-toast hidden" role="status"></div>
+      <div id="fps-counter" class="fps-badge hidden" dir="ltr">60 FPS</div>
+
+      <footer class="hud-bottom">
+        <button id="btn-hud-reset" class="circle-btn" type="button" aria-label="Recommencer">↻</button>
+
+        <!-- Indicateur d'inclinaison à plat (téléphone posé écran vers le haut) OU Joystick tactile -->
+        <div id="tilt-indicator" class="tilt-indicator">
+          <div class="bubble-ring" aria-hidden="true">
+            <div class="bubble-cross"></div>
+            <div id="tilt-bubble" class="bubble-dot"></div>
+          </div>
+          <span id="tilt-mode-label" class="tilt-caption" data-i18n="tilt_hint">INCLINER</span>
+        </div>
+
+        <div id="touch-pad" class="touch-pad hidden" aria-label="Commandes tactiles">
+          <div class="touch-ring">
+            <div id="touch-knob" class="touch-knob"></div>
+          </div>
+        </div>
+
+        <button id="btn-hud-toggle-ctrl" class="circle-btn" type="button" aria-label="Mode de commande"></button>
+      </footer>
+    </section>
+
+    <!-- =================== MODALE CALIBRAGE À PLAT (TUTORIEL) =================== -->
+    <div id="modal-calibrate" class="modal-backdrop hidden">
+      <div class="modal-frame-3d">
+        <div class="modal-inner">
+          <h2 class="modal-title" data-i18n="calib_title">POSE LE TÉLÉPHONE À PLAT</h2>
+          <div class="calib-visual">
+            <div class="flat-phone-demo">
+              <div class="phone-slab">
+                <div class="phone-screen-glow"></div>
+                <div class="phone-ball-demo"></div>
+              </div>
+              <div class="tilt-arrows">↶ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↷</div>
+            </div>
+            <div class="calib-bubble-wrap">
+              <div class="bubble-ring lg">
+                <div class="bubble-cross"></div>
+                <div id="calib-bubble" class="bubble-dot"></div>
+              </div>
+              <span id="calib-status" class="calib-status-txt"></span>
+            </div>
+          </div>
+          <p class="modal-desc" data-i18n="calib_desc">Tiens ton téléphone à plat, écran vers le haut. Reste immobile un instant pour fixer la position neutre, puis incline doucement pour faire rouler la bille.</p>
+          <div class="modal-btn-col">
+            <button id="btn-do-calibrate" class="btn-crimson-3d" type="button">
+              <span class="btn-label" data-i18n="calib_btn">CALIBRER ET JOUER</span>
+            </button>
+            <button id="btn-calib-touch" class="btn-emerald-3d" type="button">
+              <span class="btn-label" data-i18n="use_touch_now">Jouer en mode tactile / clavier</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== MODALE CARTE DES 5 MONDES (100 NIVEAUX) =================== -->
+    <div id="modal-map" class="modal-backdrop hidden">
+      <div class="modal-frame-3d modal-tall">
+        <div class="modal-inner">
+          <div class="modal-head-row">
+            <h2 class="modal-title" data-i18n="worlds_btn">CARTE DES MONDES</h2>
+            <button id="btn-close-map" class="circle-btn sm-btn" type="button" aria-label="Fermer">✕</button>
+          </div>
+          <div id="world-tabs" class="world-tabs"></div>
+          <div id="world-banner-name" class="world-banner-name">Atelier de Bois</div>
+          <div id="levels-grid" class="levels-grid" dir="ltr"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== MODALE PAUSE =================== -->
+    <div id="modal-pause" class="modal-backdrop hidden">
+      <div class="modal-frame-3d">
+        <div class="modal-inner">
+          <h2 class="modal-title" data-i18n="pause">PAUSE</h2>
+          <div class="setting-row compact">
+            <label for="pause-sens" data-i18n="sensitivity">Sensibilité inclinaison</label>
+            <input id="pause-sens" type="range" min="0.5" max="1.8" step="0.1" value="1.0" />
+          </div>
+          <div class="toggle-pair">
+            <button id="btn-pause-touch" class="btn-toggle" type="button"></button>
+            <button id="btn-pause-music" class="btn-toggle" type="button"></button>
+            <button id="btn-pause-sfx" class="btn-toggle" type="button"></button>
+          </div>
+          <div class="modal-btn-col">
+            <button id="btn-pause-resume" class="btn-crimson-3d" type="button"><span class="btn-label" data-i18n="resume">REPRENDRE</span></button>
+            <button id="btn-pause-recal" class="btn-emerald-3d" type="button"><span class="btn-label" data-i18n="recalibrate">RECALIBRER À PLAT</span></button>
+            <div class="modal-btn-row">
+              <button id="btn-pause-restart" class="btn-emerald-3d sm" type="button"><span class="btn-label" data-i18n="restart">RECOMMENCER</span></button>
+              <button id="btn-pause-map" class="btn-emerald-3d sm" type="button"><span class="btn-label" data-i18n="map">CARTE</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== MODALE RÉGLAGES =================== -->
+    <div id="modal-settings" class="modal-backdrop hidden">
+      <div class="modal-frame-3d modal-tall">
+        <div class="modal-inner">
+          <div class="modal-head-row">
+            <h2 class="modal-title" data-i18n="settings">RÉGLAGES</h2>
+            <button id="btn-close-settings" class="circle-btn sm-btn" type="button" aria-label="Fermer">✕</button>
+          </div>
+          <div class="settings-scroll">
+            <div class="setting-row">
+              <label for="set-sens" data-i18n="sensitivity">Sensibilité inclinaison</label>
+              <input id="set-sens" type="range" min="0.5" max="1.8" step="0.1" value="1.0" />
+            </div>
+            <div class="setting-row">
+              <label for="set-deadzone" data-i18n="deadzone">Zone neutre (stabilité)</label>
+              <input id="set-deadzone" type="range" min="0.8" max="4.5" step="0.2" value="2.0" />
+            </div>
+            <div class="setting-row">
+              <span data-i18n="touch_mode">Commandes tactiles</span>
+              <button id="set-touch" class="btn-toggle" type="button"></button>
+            </div>
+            <div class="setting-row">
+              <span data-i18n="reduce_motion">Réduire mouvements caméra</span>
+              <button id="set-reduce" class="btn-toggle" type="button"></button>
+            </div>
+            <div class="setting-row">
+              <span data-i18n="music">Musique</span>
+              <button id="set-music" class="btn-toggle" type="button"></button>
+            </div>
+            <div class="setting-row">
+              <span data-i18n="sfx">Effets sonores</span>
+              <button id="set-sfx" class="btn-toggle" type="button"></button>
+            </div>
+            <div class="setting-row">
+              <label for="set-lang" data-i18n="language">Langue</label>
+              <select id="set-lang" class="gold-select"></select>
+            </div>
+            <div class="modal-btn-col">
+              <button id="btn-set-recal" class="btn-emerald-3d sm" type="button"><span class="btn-label" data-i18n="recalibrate">RECALIBRER À PLAT</span></button>
+              <a class="privacy-link" href="confidentialite.html" target="_blank" rel="noopener noreferrer" data-i18n="privacy">Confidentialité</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== MODALE PLAYLIST MUSIQUES =================== -->
+    <div id="modal-playlist" class="modal-backdrop hidden">
+      <div class="modal-frame-3d modal-tall">
+        <div class="modal-inner">
+          <div class="modal-head-row">
+            <h2 class="modal-title" data-i18n="playlist">MUSIQUES</h2>
+            <button id="btn-close-playlist" class="circle-btn sm-btn" type="button" aria-label="Fermer">✕</button>
+          </div>
+          <div id="playlist-items" class="playlist-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== MODALE VICTOIRE (+ CÉLÉBRATION NIVEAU 100) =================== -->
+    <div id="modal-win" class="modal-backdrop hidden">
+      <div class="modal-frame-3d">
+        <div class="modal-inner">
+          <h2 id="win-title" class="modal-title" data-i18n="win_title">NIVEAU RÉUSSI !</h2>
+          <div id="win-stars" class="win-stars" aria-label="Étoiles"></div>
+          <p id="win-special-msg" class="modal-desc hidden"></p>
+          <div class="win-stats">
+            <div class="win-stat-box">
+              <span class="stat-k" data-i18n="time_label">Temps</span>
+              <span id="win-time" class="stat-v" dir="ltr">00:15</span>
+            </div>
+            <div class="win-stat-box">
+              <span class="stat-k" data-i18n="reward_label">Récompense</span>
+              <span id="win-coins" class="stat-v" dir="ltr">+25</span>
+            </div>
+          </div>
+          <div class="modal-btn-col">
+            <button id="btn-win-next" class="btn-crimson-3d" type="button"><span class="btn-label" data-i18n="continue">CONTINUER</span></button>
+            <div class="modal-btn-row">
+              <button id="btn-win-replay" class="btn-emerald-3d sm" type="button"><span class="btn-label" data-i18n="replay">REJOUER</span></button>
+              <button id="btn-win-map" class="btn-emerald-3d sm" type="button"><span class="btn-label" data-i18n="map">CARTE</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== MODALE TEMPS ÉCOULÉ =================== -->
+    <div id="modal-timeout" class="modal-backdrop hidden">
+      <div class="modal-frame-3d">
+        <div class="modal-inner">
+          <h2 class="modal-title" data-i18n="time_up_title">TEMPS ÉCOULÉ !</h2>
+          <p class="modal-desc" data-i18n="time_up_desc">Le chronomètre est arrivé à zéro. Essaie encore en gardant un rythme fluide !</p>
+          <div class="modal-btn-col">
+            <button id="btn-timeout-retry" class="btn-crimson-3d" type="button"><span class="btn-label" data-i18n="restart">RECOMMENCER</span></button>
+            <button id="btn-timeout-map" class="btn-emerald-3d sm" type="button"><span class="btn-label" data-i18n="map">CARTE</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== MODALE 5 VIES (DÈS NIVEAU 5) =================== -->
+    <div id="modal-lives" class="modal-backdrop hidden">
+      <div class="modal-frame-3d">
+        <div class="modal-inner">
+          <div class="modal-head-row">
+            <h2 id="lives-modal-title" class="modal-title" data-i18n="lives_title">PLUS DE VIES</h2>
+            <button id="btn-close-lives" class="circle-btn sm-btn" type="button" aria-label="Fermer">✕</button>
+          </div>
+          <div class="lives-timer-box">
+            <span id="lives-modal-desc" data-i18n="lives_desc">Prochaine vie gratuite dans :</span>
+            <strong id="lives-countdown" class="countdown-big" dir="ltr">05:00</strong>
+          </div>
+          <div class="modal-btn-col lives-btn-grid">
+            <button id="btn-lives-gift" class="btn-crimson-3d sm" type="button"><span class="btn-label" data-i18n="daily_gift">Cadeau du jour : 30 min ∞</span></button>
+            <button id="btn-lives-buy1" class="btn-emerald-3d sm" type="button"><span class="btn-label" data-i18n="buy_life">+1 Vie (100 pièces)</span></button>
+            <button id="btn-lives-buy2h" class="btn-emerald-3d sm" type="button"><span class="btn-label" data-i18n="buy_inf">2 h Vies ∞ (350 pièces)</span></button>
+            <button id="btn-lives-restart" class="btn-toggle" type="button" data-i18n="restart_free">Recommencer le niveau</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+  <script src="stores.js" data-ios="id6846616484" data-play="com.contegames.billedevasion" data-jeu="billedevasion"></script>
+</body>
+</html>

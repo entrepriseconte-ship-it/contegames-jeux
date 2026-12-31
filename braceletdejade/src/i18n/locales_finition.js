@@ -1,0 +1,37 @@
+// Le Bracelet de Jade — textes ajoutés lors de la passe finale Claude du 09/12/2026 (31 langues)
+// abandon_* : quitter / recommencer une épreuve à vies (niveau 5+) après avoir déjà perdu une feuille coûte 1 vie.
+const A = (title, sub, btn) => ({ abandon_title: title, abandon_sub: sub, abandon_btn: btn });
+
+export const LOCALES_FINITION = {
+  'fr-FR': A('ABANDONNER L’ÉPREUVE ?', 'Tu as déjà perdu une feuille de calme : quitter maintenant coûte 1 vie.', 'ABANDONNER (−1 ❤)'),
+  'en-US': A('GIVE UP THIS TRIAL?', 'You already lost a calm leaf: leaving now costs 1 life.', 'GIVE UP (−1 ❤)'),
+  'es-ES': A('¿ABANDONAR LA PRUEBA?', 'Ya perdiste una hoja de calma: salir ahora cuesta 1 vida.', 'ABANDONAR (−1 ❤)'),
+  'es-419': A('¿ABANDONAR LA PRUEBA?', 'Ya perdiste una hoja de calma: salir ahora cuesta 1 vida.', 'ABANDONAR (−1 ❤)'),
+  'de-DE': A('PRÜFUNG AUFGEBEN?', 'Du hast schon ein Ruheblatt verloren: Jetzt aufhören kostet 1 Leben.', 'AUFGEBEN (−1 ❤)'),
+  'it-IT': A('ABBANDONARE LA PROVA?', 'Hai già perso una foglia della calma: uscire ora costa 1 vita.', 'ABBANDONA (−1 ❤)'),
+  'pt-BR': A('DESISTIR DA PROVA?', 'Você já perdeu uma folha da calma: sair agora custa 1 vida.', 'DESISTIR (−1 ❤)'),
+  'nl-NL': { ...A('PROEF OPGEVEN?', 'Je bent al een rustblad kwijt: nu stoppen kost 1 leven.', 'OPGEVEN (−1 ❤)'), gift_claim_btn: 'OPHALEN +{n}' },
+  'pl-PL': A('PODDAĆ PRÓBĘ?', 'Straciłeś już liść spokoju: wyjście teraz kosztuje 1 życie.', 'PODDAJ SIĘ (−1 ❤)'),
+  'tr-TR': A('DENEMEDEN VAZGEÇ?', 'Zaten bir huzur yaprağı kaybettin: şimdi çıkmak 1 cana mal olur.', 'VAZGEÇ (−1 ❤)'),
+  'ru-RU': A('СДАТЬСЯ?', 'Ты уже потерял лист спокойствия: выход сейчас стоит 1 жизнь.', 'СДАТЬСЯ (−1 ❤)'),
+  uk: { ...A('ЗДАТИСЯ?', 'Ти вже втратив листок спокою: вихід зараз коштує 1 життя.', 'ЗДАТИСЯ (−1 ❤)'), lives_play_now_btn: 'ГРАТИ ДАЛІ' },
+  'el-GR': A('ΕΓΚΑΤΑΛΕΙΨΗ;', 'Έχασες ήδη ένα φύλλο ηρεμίας: η έξοδος τώρα κοστίζει 1 ζωή.', 'ΕΓΚΑΤΑΛΕΙΨΗ (−1 ❤)'),
+  'sv-SE': A('GE UPP PROVET?', 'Du har redan förlorat ett lugnblad: att avsluta nu kostar 1 liv.', 'GE UPP (−1 ❤)'),
+  'da-DK': A('OPGIV PRØVEN?', 'Du har allerede mistet et blad af ro: at stoppe nu koster 1 liv.', 'OPGIV (−1 ❤)'),
+  'no-NO': A('GI OPP PRØVEN?', 'Du har allerede mistet et roblad: å avslutte nå koster 1 liv.', 'GI OPP (−1 ❤)'),
+  'fi-FI': { ...A('LUOVUTA KOETUS?', 'Menetit jo yhden rauhan lehden: lopettaminen nyt maksaa 1 elämän.', 'LUOVUTA (−1 ❤)'), map_btn: 'KARTTA' },
+  'cs-CZ': A('VZDÁT ZKOUŠKU?', 'Už jsi ztratil list klidu: odejít teď stojí 1 život.', 'VZDÁT (−1 ❤)'),
+  'hu-HU': A('FELADOD A PRÓBÁT?', 'Már elvesztettél egy nyugalomlevelet: ha most kilépsz, 1 életbe kerül.', 'FELADOM (−1 ❤)'),
+  ro: A('RENUNȚI LA PROBĂ?', 'Ai pierdut deja o frunză a calmului: dacă ieși acum, pierzi 1 viață.', 'RENUNȚ (−1 ❤)'),
+  sk: A('VZDAŤ SKÚŠKU?', 'Už si stratil list pokoja: odísť teraz stojí 1 život.', 'VZDAŤ (−1 ❤)'),
+  'ja-JP': A('試練をあきらめる？', 'すでに静けさの葉を1枚失っています。今やめるとライフが1つ減ります。', 'あきらめる (−1 ❤)'),
+  'ko-KR': A('시련을 포기할까요?', '이미 평온의 잎을 하나 잃었어요. 지금 나가면 생명 1개가 줄어요.', '포기 (−1 ❤)'),
+  'zh-CN': A('放弃试炼？', '你已失去一片宁静之叶：现在退出将消耗 1 条生命。', '放弃（−1 ❤）'),
+  'zh-TW': A('放棄試煉？', '你已失去一片寧靜之葉：現在退出將消耗 1 條生命。', '放棄（−1 ❤）'),
+  'hi-IN': A('परीक्षा छोड़ें?', 'आप शांति की एक पत्ती पहले ही खो चुके हैं: अभी छोड़ने पर 1 जीवन कटेगा।', 'छोड़ें (−1 ❤)'),
+  th: A('ยอมแพ้บททดสอบ?', 'คุณเสียใบไม้แห่งความสงบไปแล้วหนึ่งใบ ออกตอนนี้จะเสีย 1 ชีวิต', 'ยอมแพ้ (−1 ❤)'),
+  vi: A('BỎ CUỘC THỬ THÁCH?', 'Bạn đã mất một lá bình yên: thoát bây giờ sẽ mất 1 mạng.', 'BỎ CUỘC (−1 ❤)'),
+  id: A('MENYERAH?', 'Kamu sudah kehilangan satu daun ketenangan: keluar sekarang memakan 1 nyawa.', 'MENYERAH (−1 ❤)'),
+  ar: A('الانسحاب من التحدي؟', 'لقد فقدت ورقة هدوء بالفعل: الخروج الآن يكلّفك حياة واحدة.', 'انسحاب (−1 ❤)'),
+  'iw-IL': A('לוותר על המבחן?', 'כבר איבדת עלה רוגע: יציאה עכשיו תעלה לך חיים אחד.', 'ויתור (−1 ❤)'),
+};

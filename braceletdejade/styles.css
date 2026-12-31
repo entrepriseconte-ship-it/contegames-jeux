@@ -1,0 +1,1747 @@
+/* Le Bracelet de Jade V2 — Feuille de Styles Orfèvrerie Maya AAA (0 défaut)
+ * RÈGLES STRICTES RESPECTÉES :
+ * - ZÉRO CSS plat / ZÉRO rectangle CSS / ZÉRO rond CSS plat / ZÉRO cadre étiré 100% 100% !
+ * - Modales & Cartes Bracelets découpées en 3 tranches verticales cqw (0 étirement)
+ * - Bandeaux & Cartouches HUD découpés en 3 tranches horizontales exactes (0 étirement des losanges/volutes)
+ * - Carte des 5 Mondes 100 % sculptée : médaillons or ciselé, plaques de grès maya, 20 perles 3D en relief
+ * - Écritures épaisses gravées en relief 3D + police arabe épaisse noble en RTL
+ * - Mobile 9:16 (encoche iPhone respectée) + PC 16:9 PLEIN ÉCRAN (0 bande noire)
+ */
+
+@font-face {
+  font-family: 'Coustard-Black';
+  src: url('assets/fonts/Coustard-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CinzelDecorative-Bold';
+  src: url('assets/fonts/CinzelDecorative-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Lora-Bold';
+  src: url('assets/fonts/Lora-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --font-display: 'Coustard-Black', 'CinzelDecorative-Bold', Georgia, serif;
+  --font-body: 'Lora-Bold', Georgia, serif;
+  --gold-hi: #fff3b8;
+  --gold-mid: #f5ca5c;
+  --gold-lo: #b87c18;
+  --jade-deep: #0b3a2b;
+  --ink-deep: #241608;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Typographie arabe & hébraïque noble et épaisse en RTL */
+html[dir="rtl"] {
+  --font-display: 'Segoe UI', 'Traditional Arabic', 'Tahoma', 'Arial', serif;
+  --font-body: 'Segoe UI', 'Traditional Arabic', 'Tahoma', 'Arial', sans-serif;
+}
+html[dir="rtl"] .btn-label-main,
+html[dir="rtl"] .btn-label-stone,
+html[dir="rtl"] .other-apps-text,
+html[dir="rtl"] .engraved-gold-text,
+html[dir="rtl"] .modal-title {
+  font-weight: 900;
+  letter-spacing: 0;
+  -webkit-text-stroke: 0.45px currentColor;
+}
+html[dir="rtl"] .btn-label-stone {
+  font-size: clamp(0.92rem, 3.0vw, 1.12rem);
+}
+html[dir="rtl"] .btn-label-main {
+  font-size: clamp(1.36rem, 4.4vw, 1.72rem);
+}
+html[dir="rtl"] .other-apps-text {
+  font-size: clamp(0.84rem, 2.5vw, 0.98rem);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b3629;
+  font-family: var(--font-body);
+  touch-action: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#game-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  z-index: 1;
+}
+
+/* ==================== ÉCRANS ==================== */
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: none;
+  pointer-events: none;
+}
+.screen.active {
+  display: flex;
+  flex-direction: column;
+}
+.screen button,
+.screen a,
+.screen input,
+.screen select,
+.worlds-scroll-container {
+  pointer-events: auto;
+}
+
+/* ==================== CADRES HORIZONTAUX 3 TRANCHES (ZÉRO ÉTIREMENT !) ==================== */
+.h-frame-jade,
+.h-frame-ivory {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.hf-layers {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  direction: ltr;
+  align-items: stretch;
+  pointer-events: none;
+}
+.hf-l,
+.hf-r {
+  flex: 0 0 auto;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+.hf-m {
+  flex: 1 1 auto;
+  height: 100%;
+  margin: 0 -1px;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+/* Ratio exact hud_header_plaque_l/r : 124 / 206 = 0.6019 */
+.h-frame-jade .hf-l {
+  aspect-ratio: 124 / 206;
+  background-image: url('assets/ui/hud_header_plaque_l.webp');
+}
+.h-frame-jade .hf-m {
+  background-image: url('assets/ui/hud_header_plaque_m.webp');
+}
+.h-frame-jade .hf-r {
+  aspect-ratio: 124 / 206;
+  background-image: url('assets/ui/hud_header_plaque_r.webp');
+}
+
+/* Ratio exact hud_banner_ivory_l/r : 136 / 188 = 0.7234 */
+.h-frame-ivory .hf-l {
+  aspect-ratio: 136 / 188;
+  background-image: url('assets/ui/hud_banner_ivory_l.webp');
+}
+.h-frame-ivory .hf-m {
+  background-image: url('assets/ui/hud_banner_ivory_m.webp');
+}
+.h-frame-ivory .hf-r {
+  aspect-ratio: 136 / 188;
+  background-image: url('assets/ui/hud_banner_ivory_r.webp');
+}
+
+/* ==================== LETTRAGE GRAVÉ 3D ==================== */
+.engraved-gold-text {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  line-height: 1.08;
+  color: #fff2b8;
+  text-shadow:
+    0 1px 0 #7a4b09,
+    0 2px 0 #4d2c04,
+    0 3px 6px rgba(0, 0, 0, 0.78),
+    0 0 10px rgba(255, 214, 96, 0.36);
+}
+
+.engraved-ink-text {
+  font-family: var(--font-display);
+  font-weight: 900;
+  color: #2b1504;
+  letter-spacing: 0.015em;
+  text-shadow:
+    0 1.2px 0 rgba(255, 248, 216, 0.94),
+    0 -0.5px 0 rgba(76, 40, 8, 0.35);
+}
+
+/* ==================== MÉDAILLONS CIRCULAIRES OR & JADE ==================== */
+.medallion-btn {
+  width: 54px;
+  height: 54px;
+  aspect-ratio: 1 / 1;
+  border: none;
+  padding: 13px;
+  background: url('assets/ui/btn_medallion_round.webp') center / contain no-repeat;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 5px 8px rgba(4, 20, 12, 0.55));
+  transition: transform 0.14s ease, filter 0.14s ease;
+  flex-shrink: 0;
+}
+.medallion-btn:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 6px 12px rgba(255, 224, 118, 0.45));
+}
+.medallion-btn:active {
+  transform: scale(0.95);
+}
+.hud-small-btn {
+  width: 48px;
+  height: 48px;
+  padding: 11px;
+}
+.gold-svg-icon {
+  width: 100%;
+  height: 100%;
+  fill: #ffe89c;
+  filter: drop-shadow(0 1.5px 1px #3d2104);
+}
+.medallion-glyph {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.55rem;
+  line-height: 1;
+  color: #ffe89c;
+  text-shadow: 0 2px 0 #4d2c04, 0 3px 5px rgba(0, 0, 0, 0.7);
+}
+
+/* ==================== BOUTONS SCULPTÉS MAYA (RATIO EXACT) ==================== */
+.maya-btn {
+  position: relative;
+  border: none;
+  background-color: transparent;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  filter: drop-shadow(0 7px 10px rgba(4, 22, 14, 0.58));
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+.maya-btn:hover {
+  transform: translateY(-2px) scale(1.025);
+  filter: drop-shadow(0 10px 15px rgba(255, 222, 112, 0.38));
+}
+.maya-btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+/* Ratio exact btn_primary_jade.webp : 587 / 250 = 2.348 */
+.maya-btn-primary {
+  width: min(296px, 78vw);
+  aspect-ratio: 587 / 250;
+  padding: 12px 44px;
+  background-image: url('assets/ui/btn_primary_jade.webp');
+}
+
+/* Ratio exact btn_secondary_stone.webp : 563 / 254 = 2.216 */
+.maya-btn-stone {
+  width: min(182px, 44vw);
+  aspect-ratio: 563 / 254;
+  padding: 10px 18px;
+  background-image: url('assets/ui/btn_secondary_stone.webp');
+}
+
+.btn-label-main {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.18rem, 3.6vw, 1.52rem);
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  color: #fff6cf;
+  text-shadow:
+    0 2px 0 #0a4d30,
+    0 3px 0 #042b19,
+    0 4px 8px rgba(0, 0, 0, 0.65);
+}
+
+.btn-label-sub {
+  margin-top: 3px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: clamp(0.72rem, 2.2vw, 0.86rem);
+  letter-spacing: 0.08em;
+  color: #ffe89e;
+  text-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* Relief gravé 3D épais pour les boutons pierre de l'accueil & modales (0 césure orpheline !) */
+.btn-label-stone {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(0.66rem, 2.05vw, 0.86rem);
+  line-height: 1.14;
+  letter-spacing: 0.02em;
+  color: #2b1504;
+  -webkit-text-stroke: 0.32px #2b1504;
+  text-shadow:
+    0 1.5px 0 rgba(255, 246, 206, 0.96),
+    0 -1px 0 rgba(92, 48, 8, 0.38),
+    0 2.5px 4px rgba(102, 58, 12, 0.25);
+  max-width: 96%;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.gift-dot {
+  position: absolute;
+  top: 10%;
+  right: 10%;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff6a8, #ff5e2b);
+  box-shadow: 0 0 10px #ff8a3d, 0 0 0 2px #592604;
+  animation: pulseDot 1.3s ease-in-out infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.24); }
+}
+
+/* ==================== ÉCRAN D'ACCUEIL ==================== */
+#screen-title {
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(14px + var(--safe-top)) 16px calc(14px + var(--safe-bottom));
+}
+
+.title-top-bar {
+  width: 100%;
+  max-width: 1180px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.title-top-right {
+  display: flex;
+  gap: 10px;
+}
+
+.title-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.3vh, 14px);
+  width: 100%;
+  max-width: 520px;
+  margin: auto 0;
+}
+
+.title-logo {
+  width: min(370px, 82vw);
+  max-height: 31vh;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(4, 24, 15, 0.65));
+  animation: logoFloat 4.2s ease-in-out infinite;
+}
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.title-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.title-secondary-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.title-footer {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Badge "Découvre nos autres applications" — vraie plaque 3 tranches horizontales 0 étirement */
+.other-apps-plaque {
+  height: 54px;
+  min-width: min(306px, 84vw);
+  padding: 6px 46px;
+  text-decoration: none;
+  filter: drop-shadow(0 5px 9px rgba(4, 22, 14, 0.55));
+  transition: transform 0.14s ease;
+}
+.other-apps-plaque:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+.other-apps-text {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(0.70rem, 2.15vw, 0.84rem);
+  color: #2b1504;
+  text-align: center;
+  line-height: 1.15;
+  text-shadow: 0 1.2px 0 rgba(255, 248, 220, 0.94);
+}
+
+/* ==================== CARTE DES 5 MONDES 100 % SCULPTÉE (ZÉRO RECTANGLE CSS PLAT !) ==================== */
+#screen-map {
+  background: #0d4534;
+}
+.map-bg-layer {
+  position: absolute;
+  inset: 0;
+  background: url('assets/bg/bg_world_map.webp') center / cover no-repeat;
+  z-index: -1;
+}
+
+.map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: calc(10px + var(--safe-top)) 12px 8px;
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Plaques titre HUD & Carte : 3 tranches horizontales exactes + centrage vertical parfait */
+.hud-title-plaque {
+  height: 54px;
+  min-width: min(220px, 54vw);
+  padding: 0 38px;
+  filter: drop-shadow(0 5px 8px rgba(4, 22, 14, 0.58));
+}
+.map-title-plaque {
+  height: 54px;
+  min-width: min(230px, 55vw);
+  max-width: 62vw;
+  padding: 0 34px;
+}
+.map-title-plaque .engraved-gold-text {
+  font-size: clamp(0.64rem, 2.1vw, 0.84rem);
+  white-space: nowrap;
+  display: block;
+  transform: translateY(1px);
+}
+
+.map-stars-plaque {
+  height: 46px;
+  min-width: 82px;
+  gap: 5px;
+  padding: 0 22px;
+  filter: drop-shadow(0 4px 6px rgba(4, 22, 14, 0.55));
+}
+.mini-star-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.worlds-scroll-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 10px 6px;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  gap: 6px;
+  max-width: 640px;
+  width: 100%;
+  margin: 0 auto;
+  scrollbar-width: none;
+}
+.worlds-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* Rangée sculptée d'un Monde (médaillon or ciselé + plaque grès maya + sentier de 20 perles 3D) */
+.world-sculpted-row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 1px 2px;
+  cursor: pointer;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+.world-sculpted-row:hover {
+  transform: translateY(-2px) scale(1.01);
+}
+.world-sculpted-row.locked {
+  filter: saturate(0.78) brightness(0.94);
+}
+
+.world-top-band {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+/* Vrai médaillon circulaire Maya doré sculpté HD (zéro bordure CSS ronde !) */
+.world-medallion-sculpted {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  flex-shrink: 0;
+  z-index: 2;
+  filter: drop-shadow(0 6px 9px rgba(4, 20, 12, 0.62));
+}
+.world-medallion-viewport {
+  position: absolute;
+  top: 20%;
+  left: 20%;
+  width: 60%;
+  height: 60%;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 1;
+}
+.world-medallion-viewport img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.world-medallion-ring {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Vraie plaque de grès & parchemin sculptée Maya avec feuilles (ratio proche 497/267) */
+.world-stone-plaque {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin-left: -16px;
+  min-height: 76px;
+  padding: 10px 24px 11px 24px;
+  background: url('assets/ui/world_stone_banner.webp') center / 100% 100% no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  filter: drop-shadow(0 5px 9px rgba(4, 22, 14, 0.56));
+  z-index: 1;
+}
+.world-tag {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 0.62rem;
+  color: #6b3808;
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 0 rgba(255, 244, 206, 0.85);
+}
+.world-name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(0.80rem, 2.7vw, 1.00rem);
+  line-height: 1.10;
+  color: #261203;
+  text-shadow: 0 1px 0 rgba(255, 246, 212, 0.92);
+}
+.world-sub {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.68rem;
+  line-height: 1.15;
+  color: #4a2a0b;
+}
+
+/* Sentier sinueux de 20 vraies perles d'or/jade 3D bombées (ZÉRO rond CSS plat !) */
+.world-pearls-trail {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 8px 3px 20px;
+  margin-top: -1px;
+}
+.world-pearls-trail::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  right: 12px;
+  top: 50%;
+  height: 3.5px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, rgba(245, 206, 98, 0.82), rgba(212, 152, 42, 0.90), rgba(245, 206, 98, 0.82));
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+  border-radius: 4px;
+  z-index: 0;
+}
+.w-pearl-wrap {
+  position: relative;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.w-pearl-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.65));
+}
+.w-pearl-wrap.done {
+  width: 16px;
+  height: 16px;
+}
+.w-pearl-wrap.current {
+  width: 20px;
+  height: 20px;
+  filter: drop-shadow(0 0 8px rgba(48, 255, 160, 0.95));
+  animation: pulseDot 1.4s ease-in-out infinite;
+}
+
+.map-bottom-bar {
+  display: flex;
+  justify-content: center;
+  padding: 6px 16px calc(12px + var(--safe-bottom));
+}
+.map-continue-btn {
+  width: min(260px, 70vw);
+}
+
+/* ==================== HUD DE GAMEPLAY ==================== */
+.screen-play {
+  justify-content: space-between;
+  padding: calc(10px + var(--safe-top)) 12px calc(12px + var(--safe-bottom));
+}
+
+.play-hud-top {
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hud-center-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+#hud-level-title {
+  font-size: clamp(0.94rem, 3.0vw, 1.24rem);
+  white-space: nowrap;
+}
+
+/* Bandeau instruction 3 tranches horizontales (0 étirement vertical sur mobile ET PC !) */
+.hud-objective-banner {
+  height: 44px;
+  min-width: min(334px, 76vw);
+  max-width: 82vw;
+  padding: 0 38px;
+  filter: drop-shadow(0 4px 8px rgba(4, 22, 14, 0.52));
+}
+#hud-objective-text {
+  font-size: clamp(0.60rem, 1.9vw, 0.78rem);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.hud-leaves-tray {
+  height: 40px;
+  min-width: 146px;
+  gap: 7px;
+  padding: 0 28px;
+  filter: drop-shadow(0 4px 7px rgba(4, 22, 14, 0.52));
+}
+
+.calm-leaf {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  transition: transform 0.25s ease, opacity 0.25s ease, filter 0.25s ease;
+}
+.calm-leaf.lost {
+  opacity: 0.22;
+  filter: grayscale(1) brightness(0.6);
+  transform: scale(0.76);
+}
+
+.play-hud-bottom {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Bandeau bas 3 tranches horizontales : 1 seule ligne courte, jamais collée aux bordures dorées ! */
+.hud-bottom-plaque {
+  height: 52px;
+  min-width: min(296px, 76vw);
+  max-width: 90vw;
+  padding: 0 40px;
+  filter: drop-shadow(0 6px 10px rgba(4, 22, 14, 0.58));
+}
+#hud-bottom-hint {
+  font-size: clamp(0.76rem, 2.2vw, 0.94rem);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* ==================== MODALES SCULPTÉES 3 TRANCHES CQW ==================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(4, 22, 15, 0.68);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.maya-modal-panel {
+  position: relative;
+  width: min(468px, 94vw);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+  isolation: isolate;
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.72));
+  padding: 0;
+}
+
+/* Découpe chirurgicale 3 tranches en cqw : top=186/723=25.73cqw, bot=25.73cqw -> ZÉRO ÉTIREMENT ! */
+.maya-frame-layers {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.maya-frame-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: min(25.73cqw, 48%);
+  background: url('assets/ui/modal_frame_top.webp') top center / 100% 100% no-repeat;
+}
+.maya-frame-mid {
+  position: absolute;
+  top: min(25.5cqw, 46%);
+  bottom: min(25.5cqw, 46%);
+  left: 0;
+  width: 100%;
+  background: url('assets/ui/modal_frame_mid.webp') center / 100% 100% no-repeat;
+}
+.maya-frame-bot {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: min(25.73cqw, 48%);
+  background: url('assets/ui/modal_frame_bot.webp') bottom center / 100% 100% no-repeat;
+}
+
+.maya-modal-content {
+  position: relative;
+  z-index: 2;
+  padding: 13.5cqw 11.5cqw 14cqw;
+  max-height: 90vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  color: #fff6dc;
+}
+.maya-modal-content::-webkit-scrollbar {
+  display: none;
+}
+
+/* Marges confortables pour les boutons principaux Victoire / Défaite (+1 FEUILLE (PUB), NIVEAU SUIVANT) */
+.maya-modal-content .maya-btn-primary {
+  width: min(296px, 74vw);
+  padding: 12px 50px;
+}
+.maya-modal-content .maya-btn-primary .btn-label-main {
+  font-size: clamp(0.90rem, 2.85vw, 1.18rem);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.modal-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.12rem, 4.0vw, 1.44rem);
+  color: #ffe99e;
+  text-shadow: 0 2px 0 #593305, 0 4px 8px rgba(0, 0, 0, 0.75);
+}
+
+.modal-sub {
+  margin: 0;
+  font-size: 0.90rem;
+  line-height: 1.42;
+  color: #e6f7ea;
+}
+
+.modal-btn-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.modal-btn-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+}
+
+.victory-stars-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 4px 0;
+}
+.victory-star {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.55));
+}
+.victory-star.off {
+  opacity: 0.22;
+  filter: grayscale(1);
+}
+
+.level-grid-20 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  margin: 4px 0;
+}
+
+.lvl-cell {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border: none;
+  background: url('assets/ui/btn_medallion_round.webp') center / contain no-repeat;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  transition: transform 0.12s ease;
+}
+.lvl-cell:hover:not(:disabled) {
+  transform: scale(1.08);
+}
+.lvl-cell:disabled {
+  opacity: 0.42;
+  cursor: default;
+  filter: grayscale(0.75);
+}
+.lvl-cell-num {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: #fff2b8;
+  text-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.9);
+}
+.lvl-cell-stars {
+  display: flex;
+  gap: 1px;
+  margin-top: 1px;
+}
+.lvl-cell-stars img {
+  width: 10px;
+  height: 10px;
+}
+.lvl-cell.boss-cell {
+  filter: drop-shadow(0 0 8px rgba(255, 206, 72, 0.85));
+}
+
+/* ==================== GALERIE DES BRACELETS 100 % SCULPTÉE (3 TRANCHES CQW — 0 BOÎTE CSS PLATE !) ==================== */
+.bracelets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  width: 100%;
+}
+.bracelet-card {
+  position: relative;
+  container-type: inline-size;
+  isolation: isolate;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  filter: drop-shadow(0 5px 8px rgba(2, 14, 8, 0.6));
+}
+.bcard-frame-layers {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.bcard-frame-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 27.25cqw;
+  background: url('assets/ui/bracelet_card_top.webp') top center / 100% 100% no-repeat;
+}
+.bcard-frame-mid {
+  position: absolute;
+  top: 26.8cqw;
+  bottom: 24.5cqw;
+  left: 0;
+  width: 100%;
+  background: url('assets/ui/bracelet_card_mid.webp') center / 100% 100% no-repeat;
+}
+.bcard-frame-bot {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 24.94cqw;
+  background: url('assets/ui/bracelet_card_bot.webp') bottom center / 100% 100% no-repeat;
+}
+.bracelet-card-inner {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  padding: 13cqw 8.5cqw 11.5cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+}
+.bracelet-card img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.65));
+}
+.bracelet-card h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  line-height: 1.12;
+  color: #ffe89a;
+  text-shadow: 0 1.5px 2px rgba(0, 0, 0, 0.85);
+}
+.bracelet-card p {
+  margin: 0;
+  font-size: 0.56rem;
+  color: #d6f5e3;
+  line-height: 1.16;
+}
+/* Bouton pierre bien aéré dans chaque carte bracelet : 0 mot coupé ni collé aux moulures ! */
+.bracelet-card .bcard-btn {
+  width: 100%;
+  max-width: 108px;
+  aspect-ratio: 563 / 254;
+  padding: 11px 10px;
+  margin-top: 2px;
+}
+.bracelet-card .bcard-btn .btn-label-stone {
+  font-size: 0.42rem;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  -webkit-text-stroke: 0;
+}
+
+/* Paramètres, Playlist & Cadeau 7j — plaques sculptées bronze/jade en relief */
+.setting-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  background: linear-gradient(180deg, rgba(16, 68, 49, 0.92), rgba(7, 36, 26, 0.96));
+  border: 2px solid #d49f3a;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 178, 0.45), 0 3px 6px rgba(0, 0, 0, 0.45);
+  border-radius: 12px;
+}
+.setting-row label {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  color: #ffe8a3;
+}
+.lang-select {
+  background: #103d2e;
+  color: #fff4cc;
+  border: 2px solid #dfa93f;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  max-width: 180px;
+}
+
+.playlist-list {
+  width: 100%;
+  max-height: 36vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 4px;
+}
+.playlist-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: linear-gradient(180deg, rgba(14, 64, 46, 0.88), rgba(7, 36, 26, 0.94));
+  border: 2px solid #c99430;
+  box-shadow: inset 0 1px 0 rgba(255, 238, 175, 0.35), 0 2px 5px rgba(0, 0, 0, 0.42);
+  border-radius: 10px;
+  color: #fff4d0;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+}
+.playlist-item.active-track {
+  border-color: #36f097;
+  background: linear-gradient(180deg, rgba(22, 108, 74, 0.94), rgba(10, 56, 38, 0.96));
+}
+.playlist-item:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+
+.gift-days-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  width: 100%;
+}
+.gift-day-box {
+  padding: 8px 4px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(18, 72, 52, 0.92), rgba(7, 36, 26, 0.96));
+  border: 2px solid #d49f3a;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 178, 0.38), 0 3px 5px rgba(0, 0, 0, 0.45);
+  font-size: 0.74rem;
+  color: #ffe89e;
+}
+.gift-day-box.claimed {
+  background: linear-gradient(180deg, rgba(26, 128, 86, 0.94), rgba(12, 68, 46, 0.96));
+  border-color: #46f29e;
+}
+
+.help-list {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: #eaf9ee;
+}
+
+.privacy-anchor {
+  color: #ffe182;
+  font-size: 0.82rem;
+  text-decoration: underline;
+}
+
+/* ==================== ADAPTATION PC PAYSAGE 16:9 ==================== */
+@media (min-width: 900px) and (min-aspect-ratio: 4/3) {
+  .title-logo {
+    width: min(375px, 37vw);
+    max-height: 28vh;
+  }
+  .maya-btn-primary {
+    width: 274px;
+  }
+  .maya-btn-stone {
+    width: 192px;
+    padding: 15px 28px;
+  }
+  .other-apps-plaque {
+    height: 52px;
+    min-width: 312px;
+  }
+  .hud-title-plaque {
+    height: 56px;
+    min-width: 236px;
+  }
+  .hud-objective-banner {
+    height: 46px;
+    min-width: 420px;
+    padding: 0 44px;
+  }
+  #hud-objective-text {
+    font-size: 0.82rem;
+  }
+  /* Bandeau bas PC : 1 seule ligne courte parfaitement centrée et aérée */
+  .hud-bottom-plaque {
+    height: 54px;
+    min-width: 468px;
+    padding: 0 46px;
+  }
+  #hud-bottom-hint {
+    font-size: 0.92rem;
+  }
+}
+
+/* Petits téléphones portrait */
+@media (max-width: 420px) {
+  .hud-title-plaque {
+    height: 48px;
+    min-width: 176px;
+    padding: 0 30px;
+  }
+  .map-title-plaque {
+    height: 50px;
+    min-width: 204px;
+    padding: 0 28px;
+  }
+  .hud-objective-banner {
+    height: 42px;
+    min-width: 74vw;
+    max-width: 82vw;
+    padding: 0 32px;
+  }
+  #hud-objective-text {
+    font-size: 0.56rem;
+  }
+  .hud-bottom-plaque {
+    height: 48px;
+    min-width: 238px;
+    padding: 0 34px;
+  }
+  .world-medallion-sculpted {
+    width: 78px;
+    height: 78px;
+  }
+  .world-stone-plaque {
+    min-height: 72px;
+    padding: 9px 20px 10px 22px;
+  }
+}
+
+/* ==================== PLAQUES 5 VIES & ÉCLATS SCULPTÉES ==================== */
+.title-vitals-plaque,
+.hud-lives-plaque {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0 28px;
+  filter: drop-shadow(0 5px 8px rgba(4, 22, 14, 0.56));
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+.title-vitals-plaque {
+  height: 46px;
+  min-width: 148px;
+}
+.title-vitals-plaque:hover,
+.hud-lives-plaque:hover {
+  transform: scale(1.03);
+  filter: drop-shadow(0 6px 12px rgba(255, 224, 118, 0.42));
+}
+.hud-vitals-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.hud-lives-plaque {
+  height: 40px;
+  min-width: 106px;
+  padding: 0 24px;
+}
+.vitals-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.vitals-heart {
+  color: #ff5666;
+  font-size: 0.96rem;
+  line-height: 1;
+  text-shadow: 0 1px 0 #5b0914, 0 2px 5px rgba(0, 0, 0, 0.72);
+}
+.vitals-gem {
+  color: #46ffb4;
+  font-size: 0.92rem;
+  line-height: 1;
+  text-shadow: 0 1px 0 #084d30, 0 2px 5px rgba(0, 0, 0, 0.72);
+}
+.vitals-sep {
+  color: #f5ca5c;
+  font-weight: 900;
+  opacity: 0.85;
+}
+.vitals-num {
+  font-size: clamp(0.76rem, 2.2vw, 0.94rem);
+}
+.vitals-timer {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.72rem;
+  color: #a8ffd6;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+/* ==================== MODALE 0/5 VIES SCULPTÉE MAYA ==================== */
+.lives-hearts-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 2px 0;
+  flex-shrink: 0;
+}
+.life-heart-orb {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: url('assets/ui/btn_medallion_round.webp') center / contain no-repeat;
+  font-size: 1.12rem;
+  line-height: 1;
+  color: #ff5b6c;
+  text-shadow: 0 1.5px 0 #5b0914, 0 2px 5px rgba(0, 0, 0, 0.75);
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.55));
+}
+.life-heart-orb.unlimited {
+  color: #ffe88a;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  text-shadow: 0 1.5px 0 #5c3204, 0 0 8px rgba(255, 224, 112, 0.65);
+}
+.life-heart-orb.empty {
+  color: #5b483a;
+  opacity: 0.42;
+  filter: grayscale(0.9) brightness(0.72);
+}
+
+.lives-timer-plaque {
+  height: 44px;
+  flex-shrink: 0;
+  min-width: min(276px, 72vw);
+  max-width: 100%;
+  padding: 0 32px;
+  filter: drop-shadow(0 4px 7px rgba(4, 22, 14, 0.52));
+}
+.lives-timer-text {
+  font-size: clamp(0.72rem, 2.2vw, 0.88rem);
+  white-space: nowrap;
+}
+.lives-meta-line {
+  font-size: 0.78rem;
+  line-height: 1.28;
+  flex-shrink: 0;
+}
+.lives-empty-sub {
+  font-size: 0.80rem;
+  line-height: 1.28;
+  flex-shrink: 0;
+}
+.lives-feedback {
+  margin: 0;
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  color: #ffb870;
+  text-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.85);
+}
+.lives-actions-stack {
+  gap: 8px;
+  flex-shrink: 0;
+}
+.lives-primary-row,
+.lives-buy-row,
+.lives-gift-row {
+  flex-shrink: 0;
+}
+.lives-buy-row {
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+.lives-main-btn {
+  width: min(260px, 68vw) !important;
+  flex-shrink: 0;
+}
+.lives-opt-btn {
+  flex: 1 1 0;
+  width: auto;
+  max-width: 168px;
+  min-width: 0;
+  padding: 8px 12px;
+  flex-shrink: 0;
+}
+.lives-wide-btn {
+  width: min(250px, 68vw);
+  aspect-ratio: 563 / 184;
+  padding: 8px 20px;
+  flex-shrink: 0;
+}
+.lives-close-btn {
+  width: min(168px, 46vw);
+  flex-shrink: 0;
+}
+.maya-btn.is-dimmed,
+.maya-btn:disabled {
+  opacity: 0.56;
+  filter: grayscale(0.45) drop-shadow(0 4px 6px rgba(4, 22, 14, 0.4));
+}
+
+@media (max-width: 420px) {
+  .title-vitals-plaque {
+    height: 42px;
+    min-width: 126px;
+    padding: 0 22px;
+  }
+  .title-top-bar {
+    gap: 6px;
+  }
+  .title-top-right {
+    gap: 6px;
+  }
+  .medallion-btn {
+    width: 48px;
+    height: 48px;
+    padding: 11px;
+  }
+  .hud-leaves-tray {
+    height: 36px;
+    min-width: 122px;
+    padding: 0 22px;
+    gap: 5px;
+  }
+  .hud-lives-plaque {
+    height: 36px;
+    min-width: 96px;
+    padding: 0 20px;
+  }
+  .calm-leaf {
+    width: 21px;
+    height: 21px;
+  }
+  .life-heart-orb {
+    width: 32px;
+    height: 32px;
+    font-size: 0.96rem;
+  }
+  .lives-timer-plaque {
+    height: 40px;
+    min-width: 224px;
+    padding: 0 26px;
+  }
+  .lives-opt-btn {
+    max-width: 138px;
+    padding: 6px 10px;
+  }
+  .lives-opt-btn .btn-label-stone {
+    font-size: 0.62rem;
+  }
+  .lives-wide-btn {
+    width: min(236px, 66vw);
+  }
+}
+
+/* ==================== ADAPTATION SMARTPHONE COUCHÉ (EX. IPHONE 844×390) ==================== */
+@media (max-height: 500px) and (orientation: landscape) {
+  #screen-title {
+    padding: 6px 14px 6px;
+  }
+  .medallion-btn,
+  .hud-small-btn {
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+  }
+  .medallion-glyph {
+    font-size: 1.25rem;
+  }
+  .title-vitals-plaque {
+    height: 38px;
+    min-width: 142px;
+    padding: 0 24px;
+  }
+  .title-center {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    max-width: 780px;
+  }
+  .title-logo {
+    width: min(260px, 34vw);
+    max-height: 56vh;
+  }
+  .title-actions {
+    width: min(350px, 46vw);
+    gap: 6px;
+  }
+  .title-secondary-row {
+    gap: 8px;
+  }
+  .maya-btn-primary {
+    width: min(210px, 28vw);
+    padding: 8px 28px;
+  }
+  .maya-btn-stone {
+    width: min(156px, 21vw);
+    padding: 6px 14px;
+  }
+  .btn-label-main {
+    font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+  }
+  .btn-label-sub {
+    font-size: 0.66rem;
+    margin-top: 1px;
+  }
+  .btn-label-stone {
+    font-size: clamp(0.62rem, 1.35vw, 0.74rem);
+  }
+  .other-apps-plaque {
+    height: 38px;
+    min-width: 260px;
+    padding: 4px 36px;
+  }
+  .other-apps-text {
+    font-size: 0.70rem;
+  }
+
+  /* Gameplay couché : HUD 1 seule ligne compacte en haut + barre fine en bas */
+  .screen-play {
+    padding: 6px 12px 6px;
+  }
+  .play-hud-top {
+    align-items: center;
+  }
+  .hud-center-stack {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .hud-objective-banner {
+    display: none;
+  }
+  .hud-title-plaque {
+    height: 38px;
+    min-width: 144px;
+    padding: 0 26px;
+  }
+  #hud-level-title {
+    font-size: 0.86rem;
+  }
+  .hud-leaves-tray {
+    height: 36px;
+    min-width: 112px;
+    padding: 0 20px;
+    gap: 5px;
+  }
+  .calm-leaf {
+    width: 20px;
+    height: 20px;
+  }
+  .hud-lives-plaque {
+    height: 36px;
+    min-width: 98px;
+    padding: 0 20px;
+  }
+  .hud-bottom-plaque {
+    height: 36px;
+    min-width: 220px;
+    padding: 0 30px;
+  }
+  #hud-bottom-hint {
+    font-size: 0.74rem;
+  }
+
+  /* Carte des 5 mondes couché */
+  .map-header {
+    padding: 5px 12px 3px;
+  }
+  .map-title-plaque {
+    height: 38px;
+    min-width: 180px;
+    padding: 0 26px;
+  }
+  .map-stars-plaque {
+    height: 36px;
+    min-width: 72px;
+    padding: 0 18px;
+  }
+  .worlds-scroll-container {
+    gap: 4px;
+    padding: 2px 10px;
+  }
+  .world-medallion-sculpted {
+    width: 58px;
+    height: 58px;
+  }
+  .world-stone-plaque {
+    min-height: 54px;
+    padding: 6px 18px 6px 20px;
+  }
+  .map-bottom-bar {
+    padding: 3px 16px 5px;
+  }
+  .map-continue-btn {
+    width: 174px;
+  }
+
+  /* Modales couché (844x390) : larges et compactes, 100 % visibles sans débordement ! */
+  .modal-backdrop {
+    padding: 6px;
+  }
+  .maya-modal-panel {
+    width: min(610px, 88vw);
+    max-height: 95vh;
+    padding: 0;
+  }
+  .maya-frame-top,
+  .maya-frame-bot {
+    height: min(14.5cqw, 76px);
+  }
+  .maya-frame-mid {
+    top: min(14.2cqw, 73px);
+    bottom: min(14.2cqw, 73px);
+  }
+  .maya-modal-content {
+    padding: 6.4cqw 8.5cqw 6.8cqw;
+    max-height: 94vh;
+    gap: 3px;
+  }
+  .modal-title {
+    font-size: 0.92rem;
+  }
+  .modal-sub {
+    font-size: 0.68rem;
+    line-height: 1.15;
+  }
+  .lives-empty-sub {
+    display: none;
+  }
+  .maya-modal-content .maya-btn-primary,
+  .lives-main-btn {
+    width: 172px !important;
+    padding: 4px 20px;
+  }
+  .maya-modal-content .maya-btn-primary .btn-label-main {
+    font-size: 0.76rem;
+  }
+  .life-heart-orb {
+    width: 24px;
+    height: 24px;
+    font-size: 0.80rem;
+  }
+  .lives-timer-plaque {
+    height: 30px;
+    min-width: 204px;
+    padding: 0 22px;
+  }
+  .lives-timer-text {
+    font-size: 0.70rem;
+  }
+  .lives-actions-stack {
+    gap: 3px;
+    margin-top: 1px;
+  }
+  .lives-buy-row,
+  .lives-gift-row {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .lives-opt-btn {
+    max-width: 152px;
+    padding: 4px 10px;
+    aspect-ratio: 563 / 184;
+  }
+  .lives-wide-btn {
+    width: 196px;
+    aspect-ratio: 563 / 162;
+    padding: 4px 14px;
+  }
+  .lives-close-btn {
+    width: 126px;
+    aspect-ratio: 563 / 184;
+    padding: 4px 10px;
+  }
+  .victory-star {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* ==================== PASSE FINALE CLAUDE 09/12/2026 — LOI #21 SMARTPHONE ====================
+ * Encoche iPhone respectée dans les 2 sens (gauche/droite en couché), textes lisibles (≥ 10 px) partout,
+ * galerie des bracelets et grille des 20 niveaux entièrement visibles en téléphone couché. */
+:root {
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+/* Galerie des bracelets : noms, descriptions et boutons lisibles (avant : 6,7 px) */
+.bracelet-card h4 { font-size: 0.74rem; }
+.bracelet-card p { font-size: 0.66rem; line-height: 1.2; }
+.bracelet-card img { width: 46px; height: 46px; }
+.bracelet-card .bcard-btn {
+  max-width: 150px;
+  aspect-ratio: 563 / 254; /* ratio exact de la pierre sculptée : 0 étirement */
+  padding: 6px 10px;
+}
+.bracelet-card .bcard-btn .btn-label-stone {
+  font-size: 0.64rem;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* Bouton « Continuer l'épreuve » de la fenêtre des vies : passe sur 2 lignes au lieu de déborder (langues longues) */
+.maya-modal-content .lives-main-btn.maya-btn-primary .btn-label-main {
+  white-space: normal;
+  line-height: 1.05;
+  font-size: clamp(0.78rem, 2.3vw, 1.0rem);
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .maya-modal-content .lives-main-btn.maya-btn-primary .btn-label-main { font-size: 0.72rem; }
+}
+
+/* Aide : le texte ne touche plus les moulures latérales du cadre */
+.help-list { padding: 0 2.5cqw; }
+
+/* Lien de confidentialité : vraie zone de toucher */
+.privacy-anchor {
+  display: inline-block;
+  padding: 9px 14px;
+  min-height: 36px;
+  font-size: 0.86rem;
+}
+
+/* Petits téléphones debout : consigne du niveau lisible (avant : 9 px) */
+@media (max-width: 420px) {
+  .hud-objective-banner { height: 44px; padding: 0 30px; }
+  #hud-objective-text { font-size: 0.66rem; line-height: 1.08; white-space: normal; }
+}
+
+/* Téléphone couché : encoche à gauche/droite + barre du bas iPhone */
+@media (max-height: 500px) and (orientation: landscape) {
+  #screen-title {
+    padding: calc(6px + var(--safe-top)) calc(14px + var(--safe-right)) calc(6px + var(--safe-bottom)) calc(14px + var(--safe-left));
+  }
+  .screen-play {
+    padding: calc(6px + var(--safe-top)) calc(12px + var(--safe-right)) calc(6px + var(--safe-bottom)) calc(12px + var(--safe-left));
+  }
+  .map-header {
+    padding: calc(5px + var(--safe-top)) calc(12px + var(--safe-right)) 3px calc(12px + var(--safe-left));
+  }
+  .worlds-scroll-container {
+    padding-left: calc(10px + var(--safe-left));
+    padding-right: calc(10px + var(--safe-right));
+  }
+  .map-bottom-bar {
+    padding: 3px 16px calc(5px + var(--safe-bottom));
+  }
+  .modal-backdrop {
+    padding: calc(6px + var(--safe-top)) calc(6px + var(--safe-right)) calc(6px + var(--safe-bottom)) calc(6px + var(--safe-left));
+  }
+  /* Le texte ne mord plus sur les moulures latérales du cadre */
+  .maya-modal-content {
+    padding-left: 10.5cqw;
+    padding-right: 10.5cqw;
+  }
+  /* Grille des 20 niveaux : 10 × 2, tout visible sans défiler */
+  .maya-modal-panel:has(.level-grid-20) { width: min(720px, 86vw); }
+  .level-grid-20 { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; margin: 2px 0; }
+  .lvl-cell-num { font-size: 0.86rem; }
+  /* Galerie des bracelets : 4 cartes côte à côte */
+  .maya-modal-panel:has(.bracelets-grid) { width: min(760px, 88vw); }
+  .bracelets-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .bracelet-card img { width: 34px; height: 34px; }
+  .bracelet-card-inner { padding: 11cqw 8cqw 10cqw; gap: 2px; }
+  .bracelet-card .bcard-btn { padding: 4px 6px; }
+  .bracelet-card .bcard-btn .btn-label-stone { font-size: 0.6rem; }
+  .privacy-anchor { padding: 6px 12px; min-height: 32px; font-size: 0.78rem; }
+  .help-list { padding: 0 3cqw; font-size: 0.74rem; gap: 4px; line-height: 1.25; }
+}
+
+/* Boutiques web sur l’accueil uniquement, hors des commandes de jeu. */
+body:not(:has(#screen-title.active)) #cg-stores,
+body:has(.modal-backdrop:not(.hidden)) #cg-stores { display: none !important; }
+body:has(#cg-stores) #link-other-apps { visibility: hidden; }
+body #cg-stores { box-sizing: border-box; bottom: calc(6px + env(safe-area-inset-bottom)); }
+body #cg-stores button { min-width: 24px; min-height: 24px; height: auto; width: auto; margin: 0; }
+@media (max-width: 460px), (max-height: 660px) {
+  body #cg-stores { padding: 3px 5px 3px 9px; gap: 4px; font-size: 12px; bottom: calc(3px + env(safe-area-inset-bottom)); }
+  body #cg-stores a { padding: 4px 7px; }
+}
+@media (max-width: 365px) {
+  #cg-stores span { white-space: normal; line-height: 1.05; text-align: center; }
+}

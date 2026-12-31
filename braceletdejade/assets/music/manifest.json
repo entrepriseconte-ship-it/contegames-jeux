@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "files": [
+    "assets/music/m1_01.mp3",
+    "assets/music/m1_02.mp3",
+    "assets/music/m1_03.mp3",
+    "assets/music/m2_01.mp3",
+    "assets/music/m2_02.mp3",
+    "assets/music/m2_03.mp3",
+    "assets/music/m3_01.mp3",
+    "assets/music/m3_02.mp3",
+    "assets/music/m3_03.mp3",
+    "assets/music/m4_01.mp3",
+    "assets/music/m4_02.mp3",
+    "assets/music/m4_03.mp3",
+    "assets/music/m5_01.mp3",
+    "assets/music/m5_02.mp3",
+    "assets/music/m5_03.mp3"
+  ]
+}

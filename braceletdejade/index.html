@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://contegames.com/braceletdejade/">
+<script src="src/musique_accueil.js?v=3"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f4734" />
+  <title>Le Bracelet de Jade — L'Épreuve des Lianes</title>
+  <link rel="shortcut icon" href="assets/branding/icon_bracelet_256.png" />
+  <link rel="icon" type="image/png" href="assets/branding/icon_bracelet_256.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="game-canvas" aria-label="Le Bracelet de Jade"></canvas>
+
+  <!-- ÉCRAN D'ACCUEIL -->
+  <section id="screen-title" class="screen active">
+    <div class="title-top-bar">
+      <button id="btn-playlist-open" class="medallion-btn" type="button" aria-label="Musiques">
+        <svg viewBox="0 0 24 24" class="gold-svg-icon"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+      </button>
+
+      <button id="btn-title-lives" class="title-vitals-plaque h-frame-jade" type="button" aria-label="Vies et éclats">
+        <span class="hf-layers" aria-hidden="true"><span class="hf-l"></span><span class="hf-m"></span><span class="hf-r"></span></span>
+        <span class="vitals-inner">
+          <span class="vitals-heart" aria-hidden="true">❤</span>
+          <span id="title-lives-val" class="engraved-gold-text vitals-num">5/5</span>
+          <span id="title-lives-timer" class="vitals-timer hidden"></span>
+          <span class="vitals-sep" aria-hidden="true">·</span>
+          <span class="vitals-gem" aria-hidden="true">◆</span>
+          <span id="title-shards-val" class="engraved-gold-text vitals-num">0</span>
+        </span>
+      </button>
+
+      <div class="title-top-right">
+        <button id="btn-help-open" class="medallion-btn" type="button" aria-label="Aide">
+          <span class="medallion-glyph">?</span>
+        </button>
+        <button id="btn-settings-open" class="medallion-btn" type="button" aria-label="Paramètres">
+          <svg viewBox="0 0 24 24" class="gold-svg-icon"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.03 7.03 0 0 0-1.63-.94l-.36-2.54a.49.49 0 0 0-.49-.42h-3.84a.49.49 0 0 0-.49.42l-.36 2.54c-.58.23-1.13.55-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.3.6.22l2.39-.96c.5.39 1.05.71 1.63.94l.36 2.54c.05.24.25.42.49.42h3.84c.24 0 .44-.18.49-.42l.36-2.54c.58-.23 1.13-.55 1.63-.94l2.39.96c.22.09.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="title-center">
+      <img id="title-logo" class="title-logo" src="assets/branding/logo_bracelet_de_jade.webp" alt="Le Bracelet de Jade — L'Épreuve des Lianes" />
+
+      <div class="title-actions">
+        <button id="btn-play-main" class="maya-btn maya-btn-primary" type="button">
+          <span class="btn-label-main" data-i18n="play">JOUER</span>
+          <span id="play-level-sub" class="btn-label-sub">NIVEAU 1</span>
+        </button>
+
+        <div class="title-secondary-row">
+          <button id="btn-open-map" class="maya-btn maya-btn-stone" type="button">
+            <span class="btn-label-stone" data-i18n="worlds_btn">LES 5 MONDES</span>
+          </button>
+          <button id="btn-open-bracelets" class="maya-btn maya-btn-stone" type="button">
+            <span class="btn-label-stone" data-i18n="bracelets_btn">BRACELETS</span>
+          </button>
+        </div>
+
+        <div class="title-secondary-row">
+          <button id="btn-open-daily" class="maya-btn maya-btn-stone" type="button">
+            <span class="btn-label-stone" data-i18n="daily_btn">DÉFI DU JOUR</span>
+          </button>
+          <button id="btn-open-gift" class="maya-btn maya-btn-stone" type="button">
+            <span class="btn-label-stone" data-i18n="gift_btn">CADEAU 7 JOURS</span>
+            <span id="gift-dot" class="gift-dot hidden"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="title-footer">
+      <a id="link-other-apps" class="other-apps-plaque h-frame-ivory" href="https://contegames.com" target="_blank" rel="noopener noreferrer">
+        <span class="hf-layers" aria-hidden="true"><span class="hf-l"></span><span class="hf-m"></span><span class="hf-r"></span></span>
+        <span class="other-apps-text" data-i18n="other_apps">Découvrir nos autres applications</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ÉCRAN CARTE DES 5 MONDES -->
+  <section id="screen-map" class="screen">
+    <div class="map-bg-layer"></div>
+    <div class="map-header">
+      <button id="btn-map-back" class="medallion-btn" type="button" aria-label="Accueil">
+        <svg viewBox="0 0 24 24" class="gold-svg-icon"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+      </button>
+      <div class="hud-title-plaque map-title-plaque h-frame-jade">
+        <span class="hf-layers" aria-hidden="true"><span class="hf-l"></span><span class="hf-m"></span><span class="hf-r"></span></span>
+        <span id="map-header-badge" class="engraved-gold-text">MONDE 1/5 · NIV. 1/20</span>
+      </div>
+      <div class="map-stars-plaque h-frame-jade">
+        <span class="hf-layers" aria-hidden="true"><span class="hf-l"></span><span class="hf-m"></span><span class="hf-r"></span></span>
+        <img src="assets/ui/icon_star_jade.webp" alt="" class="mini-star-icon" />
+        <span id="map-total-stars" class="engraved-gold-text">0</span>
+      </div>
+    </div>
+
+    <div id="worlds-list" class="worlds-scroll-container"></div>
+
+    <div class="map-bottom-bar">
+      <button id="btn-map-continue" class="maya-btn maya-btn-primary map-continue-btn" type="button">
+        <span class="btn-label-main" data-i18n="continue_btn">CONTINUER</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- HUD DE GAMEPLAY -->
+  <section id="screen-play" class="screen screen-play">
+    <div class="play-hud-top">
+      <button id="btn-play-back" class="medallion-btn hud-small-btn" type="button" aria-label="Carte">
+        <svg viewBox="0 0 24 24" class="gold-svg-icon"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+      </button>
+
+      <div class="hud-center-stack">
+        <div class="hud-title-plaque h-frame-jade">
+          <span class="hf-layers" aria-hidden="true"><span class="hf-l"></span><span class="hf-m"></span><span class="hf-r"></span></span>
+          <span id="hud-level-title" class="engraved-gold-text">NIVEAU 1</span>
+        </div>
+        <div class="hud-objective-banner h-frame-ivory">
+          <span class="hf-layers" aria-hidden="true"><span class="hf-l"></span><span class="hf-m"></span><span class="hf-r"></span></span>
+          <span id="hud-objective-text" class="engraved-ink-text" data-i18n="hud_objective">Guide le bracelet sans toucher le serpent</span>
+        </div>
+        <div class="hud-vitals-row">
+          <div id="hud-leaves" class="hud-leaves-tray h-frame-jade" aria-label="Feuilles de calme">
+            <span class="hf-layers" aria-hidden="true"><span class="hf-l"></span><span class="hf-m"></span><span class="hf-r"></span></span>
+            <img class="calm-leaf" src="assets/ui/icon_leaf_calm.webp" alt="" />
+            <img class="calm-leaf" src="assets/ui/icon_leaf_calm.webp" alt="" />
+            <img class="calm-leaf" src="assets/ui/icon_leaf_calm.webp" alt="" />
+          </div>
+          <button id="hud-lives-plaque" class="hud-lives-plaque h-frame-jade hidden" type="button" aria-label="Vies">
+            <span class="hf-layers" aria-hidden="true"><span class="hf-l"></span><span class="hf-m"></span><span class="hf-r"></span></span>
+            <span class="vitals-inner">
+              <span class="vitals-heart" aria-hidden="true">❤</span>
+              <span id="hud-lives-val" class="engraved-gold-text vitals-num">5/5</span>
+              <span id="hud-lives-timer" class="vitals-timer hidden"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <button id="btn-play-pause" class="medallion-btn hud-small-btn" type="button" aria-label="Pause">
+        <svg viewBox="0 0 24 24" class="gold-svg-icon"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+      </button>
+    </div>
+
+    <div class="play-hud-bottom">
+      <div class="hud-bottom-plaque h-frame-jade">
+        <span class="hf-layers" aria-hidden="true"><span class="hf-l"></span><span class="hf-m"></span><span class="hf-r"></span></span>
+        <span id="hud-bottom-hint" class="engraved-gold-text" data-i18n="hud_glide_hint">Tiens et glisse (4 sens)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODALE UNIVERSELLE MAYA SCULPTÉE (3 TRANCHES CQW — ZÉRO ÉTIREMENT) -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="maya-modal-panel">
+      <div class="maya-frame-layers" aria-hidden="true">
+        <div class="maya-frame-top"></div>
+        <div class="maya-frame-mid"></div>
+        <div class="maya-frame-bot"></div>
+      </div>
+      <div id="modal-content" class="maya-modal-content"></div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+  <script src="stores.js" data-ios="id6846709478" data-play="com.contegames.braceletdejade" data-jeu="braceletdejade"></script>
+</body>
+</html>

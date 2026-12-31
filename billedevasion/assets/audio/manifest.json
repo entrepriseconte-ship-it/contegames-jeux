@@ -1,0 +1,28 @@
+{
+    "random":  true,
+    "tracks":  [
+                   "01_atelier_noyer.mp3",
+                   "02_velours_cramoisi.mp3",
+                   "03_rouages_laiton.mp3",
+                   "04_pendule_etoiles.mp3",
+                   "05_pont_du_galion.mp3",
+                   "06_boussole_d_or.mp3",
+                   "07_forge_basalte.mp3",
+                   "08_braises_anciennes.mp3",
+                   "09_galerie_royale.mp3",
+                   "10_couronne_d_or.mp3"
+               ],
+    "files":  [
+                  "01_atelier_noyer.mp3",
+                  "02_velours_cramoisi.mp3",
+                  "03_rouages_laiton.mp3",
+                  "04_pendule_etoiles.mp3",
+                  "05_pont_du_galion.mp3",
+                  "06_boussole_d_or.mp3",
+                  "07_forge_basalte.mp3",
+                  "08_braises_anciennes.mp3",
+                  "09_galerie_royale.mp3",
+                  "10_couronne_d_or.mp3"
+              ],
+    "noRepeat":  true
+}

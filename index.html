@@ -1,7 +1,89 @@
-<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jeux gratuits · Conte Games Studio</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://contegames.com/jouer/">
-<meta http-equiv="refresh" content="0; url=https://contegames.com/jouer/">
-</head><body><p><a href="https://contegames.com/jouer/">Conte Games Studio — jeux gratuits</a></p></body></html>
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jeux gratuits · Conte Games Studio</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://contegames.com/jouer/">
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; min-height: 100vh; color: #fff5df; background: radial-gradient(ellipse at 50% 0, #352447, transparent 70%), #120f21; font: 1rem/1.5 system-ui, sans-serif }
+    header, main { width: min(1160px, 92%); margin: auto }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 1.4rem 0; border-bottom: 1px solid #f5d39933 }
+    a { color: inherit; text-decoration: none }
+    header a { color: #ffda8f; font: bold 1.2rem Georgia, serif }
+    button { border: 1px solid #ffda8f66; border-radius: 2rem; background: transparent; padding: .55rem 1rem; color: inherit; font: inherit; cursor: pointer }
+    h1 { font: bold clamp(2.2rem, 5vw, 4.5rem)/1.1 Georgia, serif; margin: 0; text-align: center }
+    main { padding: clamp(2rem, 8vh, 6rem) 0 }
+    p { margin: .8rem 0 clamp(2rem, 6vh, 4rem); color: #ddd1e8; text-align: center }
+    nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(.85rem, 2vw, 1.8rem) }
+    nav a { display: flex; flex-direction: column; gap: .75rem; align-items: center; text-align: center }
+    img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 19%; box-shadow: 0 12px 24px #08051380 }
+    strong { font: bold clamp(1.1rem, 1.65vw, 1.4rem)/1.15 Georgia, serif; text-wrap: balance; margin-top: .5rem }
+    small { color: #d3c4e6; margin-top: auto; font-size: .9rem }
+    span { color: #28151c; background: linear-gradient(#ffe8af, #ecb458); font-weight: 700; padding: .55rem 1.5rem; border-radius: 2rem }
+    nav a:hover span, nav a:focus-visible span { background: #ffefc7 }
+    :focus-visible { outline: 3px solid #ffda8f; outline-offset: 6px }
+    @media (max-width: 860px) {
+      nav { grid-template-columns: repeat(3, 1fr); row-gap: 2rem }
+    }
+    @media (max-width: 580px) {
+      nav { grid-template-columns: 1fr; gap: 1.1rem }
+      nav a { display: grid; grid-template-columns: 28% 1fr; gap: .25rem 1rem; text-align: left; justify-items: start }
+      img { grid-row: span 3 }
+      strong { font-size: 1.22rem; margin: 0 }
+      span { padding: .35rem 1rem; font-size: .9rem }
+      header a { font-size: 1rem }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="https://contegames.com/">✦ Conte Games Studio</a>
+    <button id="language" type="button" lang="en">English</button>
+  </header>
+  <main>
+    <h1 data-en="Free games">Jeux gratuits</h1>
+    <p data-en="Choose a game and play in your browser.">Choisissez un jeu et jouez dans votre navigateur.</p>
+    <nav>
+      <a href="aeropistils/">
+        <img src="aeropistils/assets/branding/icon_aeropistils_256.png" alt="">
+        <strong>AéroPistils</strong><small data-en="Air combat">Combat aérien</small><span data-en="Play →">Jouer →</span>
+      </a>
+      <a href="archeologuedesbrumes/">
+        <img src="archeologuedesbrumes/assets/branding/icon_192.png" alt="">
+        <strong data-en="Mist Archaeologist">L’Archéologue des Brumes</strong><small data-en="Memory">Mémoire</small><span data-en="Play →">Jouer →</span>
+      </a>
+      <a href="billedevasion/">
+        <img src="billedevasion/assets/branding/icon_256.png" alt="">
+        <strong data-en="Marble Escape">Bille d’Évasion</strong><small data-en="Marble maze">Labyrinthe à bille</small><span data-en="Play →">Jouer →</span>
+      </a>
+      <a href="braceletdejade/">
+        <img src="braceletdejade/assets/branding/icon_bracelet_256.png" alt="">
+        <strong data-en="The Jade Bracelet">Le Bracelet de Jade</strong><small data-en="Precision">Précision</small><span data-en="Play →">Jouer →</span>
+      </a>
+      <a href="cirquedudernierfil/">
+        <img src="cirquedudernierfil/assets/art/icone_cirque_1024.png" alt="">
+        <strong data-en="The Circus of the Last Thread">Le Cirque du Dernier Fil</strong><small data-en="Flying trapeze">Trapèze volant</small><span data-en="Play →">Jouer →</span>
+      </a>
+    </nav>
+  </main>
+  <script>
+    const button = document.getElementById('language');
+    function displayLanguage(fr) {
+      document.documentElement.lang = fr ? 'fr' : 'en';
+      button.lang = fr ? 'en' : 'fr';
+      button.textContent = fr ? 'English' : 'Français';
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.dataset.fr ??= el.textContent;
+        el.textContent = fr ? el.dataset.fr : el.dataset.en;
+      });
+      document.title = document.querySelector('h1').textContent + ' · Conte Games Studio';
+    }
+    button.addEventListener('click', () => displayLanguage(button.lang === 'fr'));
+    displayLanguage(/^fr/i.test(navigator.language));
+  </script>
+</body>
+</html>

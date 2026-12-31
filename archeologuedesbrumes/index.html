@@ -1,0 +1,49 @@
+﻿<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://contegames.com/archeologuedesbrumes/">
+<script src="src/musique_accueil.js?v=3"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#142723" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>L’Archéologue des Brumes — Conte Games Studio</title>
+  <link rel="icon" type="image/png" href="assets/branding/icon_192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Dégradés or & jade permanents pour les icônes SVG sculptées -->
+  <svg aria-hidden="true" focusable="false" style="position:fixed;width:0;height:0;overflow:hidden;pointer-events:none;">
+    <defs>
+      <linearGradient id="ico-gold-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fffce4"/>
+        <stop offset="35%" stop-color="#f8d262"/>
+        <stop offset="76%" stop-color="#c9851b"/>
+        <stop offset="100%" stop-color="#7c4b07"/>
+      </linearGradient>
+      <linearGradient id="ico-jade-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#8bf7dc"/>
+        <stop offset="50%" stop-color="#22a586"/>
+        <stop offset="100%" stop-color="#0d5243"/>
+      </linearGradient>
+      <linearGradient id="ico-ruby-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffb8c6"/>
+        <stop offset="35%" stop-color="#f43f5e"/>
+        <stop offset="78%" stop-color="#be123c"/>
+        <stop offset="100%" stop-color="#6b0720"/>
+      </linearGradient>
+    </defs>
+  </svg>
+  <div id="desktop-backdrop" aria-hidden="true"></div>
+  <div id="app-frame">
+    <main id="screen-root" class="screen-root"></main>
+    <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true"></div>
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  </div>
+  <script type="module" src="src/app.js"></script>
+  <script src="stores.js" data-ios="" data-play="com.contegames.archeologuedesbrumes" data-jeu="archeologuedesbrumes"></script>
+</body>
+</html>
+

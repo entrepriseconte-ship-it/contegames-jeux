@@ -1,0 +1,63 @@
+// Le Bracelet de Jade — Catalogue des 4 Bracelets Sacrés déblocables
+export const BRACELETS = [
+  {
+    id: 'jade',
+    sprite: 'assets/sprites/bracelet_jade.webp',
+    cost: 0,
+    unlockWorld: 1,
+    nameKey: 'bracelet_jade_name',
+    descKey: 'bracelet_jade_desc',
+    goldLight: '#ffe88a',
+    goldMid: '#e6b238',
+    goldDark: '#8c5a10',
+    gemCore: '#28f092',
+    gemDeep: '#097542',
+    sparkle: '#7bffb8',
+  },
+  {
+    id: 'turquoise',
+    sprite: 'assets/sprites/bracelet_turquoise.webp',
+    cost: 120,
+    unlockWorld: 2,
+    nameKey: 'bracelet_turquoise_name',
+    descKey: 'bracelet_turquoise_desc',
+    goldLight: '#f4f8ff',
+    goldMid: '#b6c6d8',
+    goldDark: '#5b6c7f',
+    gemCore: '#2ce8ff',
+    gemDeep: '#097d96',
+    sparkle: '#9ef4ff',
+  },
+  {
+    id: 'amber',
+    sprite: 'assets/sprites/bracelet_amber.webp',
+    cost: 280,
+    unlockWorld: 3,
+    nameKey: 'bracelet_amber_name',
+    descKey: 'bracelet_amber_desc',
+    goldLight: '#ffd8a8',
+    goldMid: '#d97f42',
+    goldDark: '#7a3712',
+    gemCore: '#ffb82e',
+    gemDeep: '#b84805',
+    sparkle: '#ffe07d',
+  },
+  {
+    id: 'obsidian',
+    sprite: 'assets/sprites/bracelet_obsidian.webp',
+    cost: 520,
+    unlockWorld: 4,
+    nameKey: 'bracelet_obsidian_name',
+    descKey: 'bracelet_obsidian_desc',
+    goldLight: '#f8da7c',
+    goldMid: '#b88a28',
+    goldDark: '#5e3d0c',
+    gemCore: '#a962ff',
+    gemDeep: '#2e1659',
+    sparkle: '#d9a8ff',
+  },
+];
+
+export function getBraceletById(id) {
+  return BRACELETS.find((b) => b.id === id) || BRACELETS[0];
+}

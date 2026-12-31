@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "files": [
+    "assets/music/stage_01.mp3",
+    "assets/music/stage_02.mp3",
+    "assets/music/stage_03.mp3",
+    "assets/music/stage_04.mp3",
+    "assets/music/stage_05.mp3",
+    "assets/music/stage_06.mp3",
+    "assets/music/stage_07.mp3",
+    "assets/music/stage_08.mp3",
+    "assets/music/stage_09.mp3",
+    "assets/music/stage_10.mp3",
+    "assets/music/stage_11.mp3",
+    "assets/music/stage_12.mp3",
+    "assets/music/stage_13.mp3",
+    "assets/music/stage_14.mp3",
+    "assets/music/stage_15.mp3",
+    "assets/music/boss_01.mp3",
+    "assets/music/boss_02.mp3",
+    "assets/music/boss_03.mp3"
+  ]
+}

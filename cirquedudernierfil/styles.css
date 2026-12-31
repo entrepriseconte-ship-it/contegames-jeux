@@ -1,0 +1,2475 @@
+@font-face {
+  font-family: 'CirqueTitle';
+  src: url('assets/fonts/CinzelDecorative-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CirqueSerif';
+  src: url('assets/fonts/CormorantSC.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CirqueBody';
+  src: url('assets/fonts/Lora-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --gold-light: #FFF3CE;
+  --gold-mid: #ECC067;
+  --gold-deep: #8C5C18;
+  --ivory: #F8EEDD;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  background: #060A16;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  background: #060A16;
+  color: var(--ivory);
+  font-family: 'CirqueBody', Georgia, serif;
+}
+
+.app-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+.stage-bg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #070A16;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.stage-bg-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 7, 16, 0.58) 0%, rgba(6, 7, 16, 0) 14%);
+  pointer-events: none;
+}
+
+.stage-bg-layer.bg-theme-moon {
+  background-image: url('assets/bg/bg_chapiteau_moon_v3.webp');
+}
+
+.stage-bg-layer.bg-theme-wind {
+  background-image: url('assets/bg/bg_venise_nuit_v3.webp');
+}
+
+.stage-bg-layer.bg-theme-fire {
+  background-image: linear-gradient(rgba(120, 26, 8, 0.14), rgba(120, 26, 8, 0.14)), url('assets/bg/bg_gala_royal_v3.webp');
+}
+
+.stage-bg-layer.bg-theme-royal {
+  background-image: url('assets/bg/bg_gala_royal_v3.webp');
+}
+
+.stage-bg-layer.bg-theme-home {
+  background-image: none;
+}
+
+#stage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  will-change: transform;
+  z-index: 1;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   CADRES ÉPAIS 3D SCULPTÉS (100 % DES PLAQUES & CARTES)
+   ========================================================= */
+.plaque-3d {
+  border-style: solid;
+  border-width: 11px 14px;
+  border-image: url('assets/ui/v22_plaque_3d.webp') 56 68 56 68 fill / 11px 14px / 0 stretch;
+  background: transparent;
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.82));
+}
+
+/* =========================================================
+   SYSTÈME 3-SLICE ORFÈVRERIE 3D (ZÉRO ÉTIREMENT 100% 100%)
+   ========================================================= */
+.slice-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: stretch;
+  direction: ltr;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.slice-bg .slice-l,
+.slice-bg .slice-m,
+.slice-bg .slice-r {
+  display: block;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.slice-bg .slice-l,
+.slice-bg .slice-r {
+  flex: 0 0 auto;
+}
+
+.slice-bg .slice-m {
+  flex: 1 1 auto;
+  margin-left: -1px;
+  margin-right: -1px;
+}
+
+.slice-crimson .slice-l {
+  aspect-ratio: 300 / 249;
+  background-image: url('assets/ui/v2_btn_crimson_l.webp');
+}
+.slice-crimson .slice-m {
+  background-image: url('assets/ui/v2_btn_crimson_m.webp');
+}
+.slice-crimson .slice-r {
+  aspect-ratio: 300 / 249;
+  background-image: url('assets/ui/v2_btn_crimson_r.webp');
+}
+
+.slice-navy .slice-l {
+  aspect-ratio: 174 / 228;
+  background-image: url('assets/ui/v2_btn_navy_l.webp');
+}
+.slice-navy .slice-m {
+  background-image: url('assets/ui/v2_btn_navy_m.webp');
+}
+.slice-navy .slice-r {
+  aspect-ratio: 174 / 228;
+  background-image: url('assets/ui/v2_btn_navy_r.webp');
+}
+
+.slice-pill .slice-l {
+  aspect-ratio: 93 / 128;
+  background-image: url('assets/ui/v2_hud_pill_l.webp');
+}
+.slice-pill .slice-m {
+  background-image: url('assets/ui/v2_hud_pill_m.webp');
+}
+.slice-pill .slice-r {
+  aspect-ratio: 93 / 128;
+  background-image: url('assets/ui/v2_hud_pill_r.webp');
+}
+
+/* =========================================================
+   MÉDAILLONS RONDS ORFÈVRERIE OR & VELOURS
+   ========================================================= */
+.icon-medallion {
+  width: 50px;
+  height: 50px;
+  aspect-ratio: 1 / 1;
+  border: none;
+  background: transparent url('assets/ui/btn_round_gold.webp') center / contain no-repeat;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: transform 0.14s ease, filter 0.14s ease;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.78));
+}
+
+.icon-medallion-sm {
+  width: 46px;
+  height: 46px;
+}
+
+.icon-medallion:hover {
+  filter: drop-shadow(0 6px 14px rgba(240, 192, 98, 0.48)) brightness(1.08);
+}
+
+.icon-medallion:active {
+  transform: scale(0.93);
+}
+
+.glyph-music {
+  font-family: 'CirqueTitle', serif;
+  font-size: 20px;
+  color: var(--gold-light);
+  text-shadow: 0 2px 3px #1E0408, 0 0 8px rgba(255, 222, 140, 0.45);
+  line-height: 1;
+}
+
+.glyph-lang {
+  font-family: 'CirqueSerif', Georgia, serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--gold-light);
+  text-shadow: 0 2px 3px #1E0408;
+}
+
+.glyph-pause {
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--gold-light);
+  text-shadow: 0 2px 3px #1E0408;
+}
+
+.glyph-svg {
+  width: 21px;
+  height: 21px;
+  fill: var(--gold-light);
+  filter: drop-shadow(0 2px 2px #1E0408);
+}
+
+/* =========================================================
+   ACCUEIL CINÉMA PLEIN ÉCRAN 16:9 & MOBILE
+   ========================================================= */
+.screen-home {
+  padding: calc(12px + var(--safe-top)) 16px calc(12px + var(--safe-bottom));
+  align-items: center;
+  justify-content: space-between;
+}
+
+.home-topbar {
+  width: 100%;
+  max-width: 1240px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: auto;
+  z-index: 4;
+}
+
+.home-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-title-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: clamp(0px, 0.6vh, 10px);
+  padding: 0 18px;
+  z-index: 3;
+  gap: 6px;
+}
+
+.home-badge-plaque {
+  border-width: 8px 14px;
+  border-image-width: 8px 14px;
+  padding: 1px 10px;
+}
+
+.home-act-badge {
+  margin: 0;
+  font-family: 'CirqueSerif', Georgia, serif;
+  font-size: clamp(10.5px, 2.4vw, 13px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #FCE29C;
+  text-shadow: 0 2px 4px #120408;
+}
+
+.home-title {
+  margin: 0;
+  font-family: 'CirqueTitle', Georgia, serif;
+  font-size: clamp(28px, 6.8vw, 48px);
+  line-height: 1.06;
+  letter-spacing: 0.02em;
+  background: linear-gradient(180deg, #FFFCE6 0%, #F8D47C 44%, #CC8F2E 76%, #7F4E11 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 1px 0 #4B220B)
+    drop-shadow(0 3px 0 #260D06)
+    drop-shadow(0 7px 14px rgba(0, 0, 0, 0.94));
+}
+
+.home-spacer {
+  flex: 1 1 auto;
+}
+
+.home-actions {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 2px;
+  pointer-events: auto;
+  z-index: 4;
+}
+
+/* Boutons d'orfèvrerie 3D 3-slice */
+.cirque-btn {
+  position: relative;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.14s ease, filter 0.14s ease;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.84));
+}
+
+.cirque-btn:hover {
+  filter: drop-shadow(0 9px 20px rgba(238, 190, 96, 0.48)) brightness(1.07);
+}
+
+.cirque-btn:active {
+  transform: scale(0.96);
+}
+
+.cirque-btn-crimson {
+  width: min(334px, 86vw);
+  height: 62px;
+  padding: 0 54px;
+}
+
+.cirque-btn-navy {
+  width: min(292px, 78vw);
+  height: 48px;
+  padding: 0 36px;
+}
+
+.cirque-btn-modal {
+  width: 100%;
+  max-width: 280px;
+  height: 38px;
+  padding: 0 28px;
+}
+
+.cirque-btn-navy.cirque-btn-modal {
+  height: 34px;
+  padding: 0 22px;
+}
+
+.btn-label {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  font-family: 'CirqueTitle', Georgia, serif;
+  font-size: clamp(16px, 4.2vw, 20.5px);
+  letter-spacing: 0.03em;
+  background: linear-gradient(180deg, #FFF9DF 0%, #F4CA73 62%, #C98F34 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 #2B070B) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.92));
+  white-space: nowrap;
+}
+
+.btn-icon-gift {
+  display: inline-block;
+  width: 1.06em;
+  height: 1.06em;
+  vertical-align: -0.16em;
+  margin-inline-end: 2px;
+  filter: drop-shadow(0 1px 2px rgba(24, 4, 8, 0.9));
+}
+
+.btn-icon-heart {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: #FF4D63 !important;
+  -webkit-text-fill-color: #FF4D63 !important;
+  font-style: normal;
+  font-size: 1.04em;
+  line-height: 1;
+  text-shadow: 0 1px 0 #4A0510, 0 0 6px rgba(255, 77, 99, 0.72);
+}
+
+.hud-heart-ruby {
+  color: #FF556B;
+  text-shadow: 0 1px 2px #260309, 0 0 7px rgba(255, 85, 107, 0.75);
+}
+
+.btn-label-sm {
+  font-family: 'CirqueSerif', Georgia, serif;
+  font-size: clamp(13px, 3.2vw, 15.5px);
+  letter-spacing: 0.04em;
+}
+
+.home-secondary-row {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.studio-badge-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 28px;
+  text-decoration: none;
+  transition: transform 0.14s ease, filter 0.14s ease;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.8));
+}
+
+.studio-badge-link:hover {
+  filter: drop-shadow(0 5px 14px rgba(238, 190, 96, 0.45)) brightness(1.08);
+}
+
+.studio-badge-text {
+  position: relative;
+  z-index: 1;
+  font-family: 'CirqueSerif', Georgia, serif;
+  font-size: clamp(11.5px, 3vw, 13.5px);
+  letter-spacing: 0.03em;
+  color: var(--gold-light);
+  text-shadow: 0 2px 3px #070A16;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   HUD EN PISTE — 100 % PLAQUES 3D + BOBINES D'OR + ZERO TRONCATURE
+   ========================================================= */
+.screen-play {
+  justify-content: space-between;
+  padding: calc(8px + var(--safe-top)) 12px calc(14px + var(--safe-bottom));
+}
+
+.play-touch-surface {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  touch-action: none;
+  z-index: 1;
+}
+
+.play-hud-header-stack {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 1260px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.play-hud-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.play-hud-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.play-hud-top button {
+  pointer-events: auto;
+}
+
+/* Plaque 3D des 3 Fils d'Or avec vraies bobines sculptées 3D */
+.hud-threads-box {
+  border-width: 9px 12px;
+  border-image-width: 9px 12px;
+  padding: 2px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.hud-threads-box.snap-flash {
+  animation: gauge-shake 0.35s ease;
+  filter: drop-shadow(0 0 14px rgba(255, 76, 62, 0.95));
+}
+
+.hud-mini-label {
+  font-family: 'CirqueSerif', Georgia, serif;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #F4CB74;
+  text-shadow: 0 1px 3px #000;
+  line-height: 1;
+}
+
+.hud-threads-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.thread-spool {
+  width: 22px;
+  height: 24px;
+  display: inline-block;
+  background: transparent url('assets/ui/v3_thread_spool.webp') center / contain no-repeat;
+  filter: drop-shadow(0 0 6px rgba(255, 224, 128, 0.85)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.8));
+  transition: transform 0.25s ease, opacity 0.25s ease, filter 0.25s ease;
+}
+
+.thread-spool.broken {
+  filter: grayscale(1) brightness(0.36) contrast(1.1);
+  opacity: 0.45;
+  transform: scale(0.82);
+}
+
+.play-progress-wrap {
+  border-width: 9px 14px;
+  border-image-width: 9px 14px;
+  padding: 2px 14px;
+  flex: 0 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.hud-act-title {
+  font-family: 'CirqueTitle', Georgia, serif;
+  font-size: clamp(13px, 2.2vw, 17px);
+  background: linear-gradient(180deg, #FFF8DC 0%, #EBC066 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 #1B0907) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.95));
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.hud-track {
+  position: relative;
+  width: min(192px, 100%);
+  max-width: 100%;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hud-track-line {
+  position: absolute;
+  left: 6px;
+  right: 16px;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: rgba(236, 192, 103, 0.38);
+}
+
+.hud-track-fill {
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  height: 3px;
+  width: 0%;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, #F6C66A, #FFF4CE);
+  transition: width 0.35s ease;
+}
+
+.hud-nodes {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  width: calc(100% - 20px);
+}
+
+.hud-node {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #23182B;
+  box-shadow: 0 0 0 1.5px #D4A146;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.hud-node.done {
+  background: #EBC067;
+  box-shadow: 0 0 8px rgba(255, 214, 128, 0.9);
+}
+
+.hud-node.active {
+  background: #FFF4CE;
+  transform: scale(1.25);
+  box-shadow: 0 0 10px rgba(255, 224, 145, 0.98);
+}
+
+.hud-flag {
+  position: relative;
+  z-index: 2;
+  font-size: 13px;
+  color: var(--gold-light);
+  text-shadow: 0 2px 3px #000;
+}
+
+.hud-score-wrap {
+  border-width: 9px 14px;
+  border-image-width: 9px 14px;
+  padding: 2px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 84px;
+  flex-shrink: 0;
+}
+
+.hud-score-value {
+  font-family: 'CirqueTitle', Georgia, serif;
+  font-size: clamp(14px, 3vw, 19px);
+  color: var(--gold-light);
+  text-shadow: 0 2px 0 #1C0A08, 0 3px 6px #000;
+  line-height: 1.15;
+}
+
+.hud-subrow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  width: min(740px, 96vw);
+}
+
+.hud-pill-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.78));
+}
+
+.hud-pill-text {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+.hud-active-who,
+.hud-goal-pill {
+  height: 30px;
+  padding: 0 22px;
+  font-family: 'CirqueSerif', Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--gold-light);
+  text-shadow: 0 2px 3px #050812;
+}
+
+.hud-goal-pill {
+  color: #FFE69C;
+}
+
+.hud-feedback-banner {
+  height: 44px;
+  padding: 0 42px;
+  font-family: 'CirqueTitle', Georgia, serif;
+  font-size: clamp(13px, 3.2vw, 17px);
+  color: #FFF6D8;
+  text-shadow: 0 2px 0 #2B070B, 0 3px 8px rgba(0, 0, 0, 0.92);
+}
+
+.play-hud-bottom {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  will-change: transform;
+}
+
+.salto-action-btn {
+  width: min(246px, 68vw);
+  height: 52px;
+  padding: 0 38px;
+  pointer-events: auto;
+  animation: salto-pulse 0.55s ease-in-out infinite alternate;
+}
+
+@keyframes salto-pulse {
+  from { transform: scale(1.0); filter: drop-shadow(0 0 12px rgba(255, 224, 118, 0.85)); }
+  to { transform: scale(1.06); filter: drop-shadow(0 0 22px rgba(255, 238, 156, 1)); }
+}
+
+.figure-cartouche {
+  min-width: min(296px, 82vw);
+  height: 44px;
+  padding: 0 34px;
+}
+
+.figure-cartouche-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.12;
+}
+
+.figure-kicker {
+  font-family: 'CirqueSerif', Georgia, serif;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-mid);
+  text-shadow: 0 1px 2px #000;
+  white-space: nowrap;
+}
+
+.figure-title {
+  font-family: 'CirqueTitle', Georgia, serif;
+  font-size: clamp(13px, 3.6vw, 16.5px);
+  color: var(--gold-light);
+  text-shadow: 0 2px 3px #07050F;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   BARRE DE TIMING ROUGE — VERT — ROUGE DANS SON BOÎTIER 3D
+   ========================================================= */
+.timing-hud-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: min(368px, 92vw);
+}
+
+.combo-steps-row {
+  border-width: 8px 14px;
+  border-image-width: 8px 14px;
+  padding: 1px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.combo-steps-label {
+  font-family: 'CirqueSerif', Georgia, serif;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #FCE6AC;
+  text-shadow: 0 1px 3px #000;
+}
+
+.combo-steps-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.combo-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #2C395A, #0D1428 78%);
+  box-shadow: 0 0 0 1.8px #CFA04B, inset 0 2px 3px rgba(0, 0, 0, 0.85);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.combo-dot.current {
+  background: radial-gradient(circle at 35% 30%, #FFF7D4, #E8B852 65%, #8F5C16 100%);
+  transform: scale(1.16);
+  box-shadow: 0 0 0 2px #FFF2C2, 0 0 10px rgba(255, 224, 130, 0.9);
+}
+
+.combo-dot.done {
+  background: radial-gradient(circle at 35% 30%, #A9FFD0, #23D872 58%, #0E7A3B 100%);
+  transform: scale(1.12);
+  box-shadow: 0 0 0 2px #FFF7D6, 0 0 12px rgba(68, 245, 148, 0.95);
+}
+
+.control-hint {
+  font-family: 'CirqueBody', Georgia, serif;
+  font-size: clamp(11.5px, 3vw, 13.5px);
+  font-weight: 700;
+  color: #FFF5DA;
+  text-shadow: 0 2px 0 #1B0908, 0 3px 8px rgba(0, 0, 0, 0.98);
+  text-align: center;
+  letter-spacing: 0.015em;
+}
+
+.timing-gauge-shell {
+  position: relative;
+  width: min(358px, 90vw);
+  height: 46px;
+  padding: 10px 26px;
+  display: flex;
+  align-items: center;
+  contain: layout style;
+  transition: opacity 0.22s ease, transform 0.14s ease;
+}
+
+.timing-gauge-frame-3d {
+  position: absolute;
+  inset: 0;
+  background: url('assets/ui/v22_gauge_frame_3d.webp') center / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.timing-gauge-shell.inactive {
+  opacity: 0.62;
+}
+
+.timing-gauge-shell.flash-perfect {
+  filter: drop-shadow(0 0 18px rgba(255, 224, 110, 0.98)) brightness(1.15);
+  transform: scale(1.03);
+}
+
+.timing-gauge-shell.flash-good {
+  filter: drop-shadow(0 0 16px rgba(56, 245, 144, 0.96)) brightness(1.1);
+  transform: scale(1.025);
+}
+
+.timing-gauge-shell.flash-miss {
+  filter: drop-shadow(0 0 16px rgba(255, 62, 62, 0.95));
+  animation: gauge-shake 0.26s ease;
+}
+
+@keyframes gauge-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  65% { transform: translateX(6px); }
+}
+
+.timing-gauge-inner {
+  position: relative;
+  width: 100%;
+  height: 24px;
+  z-index: 2;
+}
+
+.timing-gauge-track {
+  position: relative;
+  width: 100%;
+  height: 24px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #F0464C 0%, #C61924 46%, #880C15 100%);
+  box-shadow: inset 0 2px 5px rgba(28, 2, 6, 0.8), inset 0 -2px 4px rgba(48, 4, 10, 0.78);
+}
+
+.timing-gauge-green {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 33%;
+  width: 34%;
+  background: linear-gradient(180deg, #58FA9E 0%, #17C861 48%, #0C833D 100%);
+  box-shadow: inset 0 0 10px rgba(178, 255, 210, 0.58), 0 0 10px rgba(38, 232, 124, 0.65);
+  border-left: 2px solid #FFF2BE;
+  border-right: 2px solid #FFF2BE;
+}
+
+.timing-gauge-perfect {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 44%;
+  width: 12%;
+  background: linear-gradient(180deg, rgba(255, 253, 224, 0.96) 0%, rgba(255, 218, 96, 0.92) 52%, rgba(212, 148, 26, 0.92) 100%);
+  box-shadow: 0 0 8px rgba(255, 240, 168, 0.98);
+}
+
+.timing-gauge-gloss {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  top: 2px;
+  height: 44%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.04) 100%);
+  pointer-events: none;
+}
+
+.timing-gauge-cursor {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 10px;
+  height: 36px;
+  will-change: transform;
+  transform: translate3d(0, -50%, 0);
+  border-radius: 4px;
+  border: 2px solid #2A1205;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF9DC 38%, #F8CB64 78%, #C48826 100%);
+  box-shadow: 0 0 0 1.5px rgba(255, 245, 200, 0.9);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.timing-gauge-cursor::before,
+.timing-gauge-cursor::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: translateX(-50%);
+}
+
+.timing-gauge-cursor::before {
+  top: -6px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 6px solid #FFF7D6;
+}
+
+.timing-gauge-cursor::after {
+  bottom: -6px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid #F6CA66;
+}
+
+/* =========================================================
+   MODALES V3 — GRAND CADRE ROYAL SCULPTÉ 3D OR, RUBIS & VELOURS
+   (ZÉRO filet fin 4-6 px, ZÉRO fond marron plat !)
+   ========================================================= */
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  background: radial-gradient(circle at 50% 45%, rgba(28, 8, 16, 0.62), rgba(4, 5, 14, 0.86));
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.modal-panel {
+  position: relative;
+  /* Ratio fidèle 3:4 de v3_modal_frame_royal.webp (860x1143) -> ZERO étirement ! */
+  width: min(640px, 95vw, calc(96vh * 0.7524));
+  aspect-ratio: 860 / 1143;
+  background: transparent url('assets/ui/v3_modal_frame_royal.webp') center / 100% 100% no-repeat;
+  padding: 0;
+  filter: drop-shadow(0 28px 50px rgba(0, 0, 0, 0.94));
+}
+
+.modal-panel-posters {
+  width: min(660px, 96vw, calc(96vh * 0.7524));
+}
+
+.modal-inner {
+  /* Positionné en % de .modal-panel (jamais du viewport !) strictement dans le velours capitonné cramoisi */
+  position: absolute;
+  top: 22.2%;
+  bottom: 15.6%;
+  left: 20.5%;
+  right: 20.5%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  gap: 4px;
+  padding: 2px 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(236, 192, 103, 0.6) transparent;
+}
+
+.modal-inner-centered {
+  justify-content: center;
+  gap: 10px;
+}
+
+.victory-header-festive {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.victory-trophy-img,
+.modal-crest-img {
+  width: clamp(44px, 6.2vh, 58px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 14px rgba(255, 214, 102, 0.85)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.85));
+  margin-bottom: -2px;
+}
+
+.modal-title {
+  margin: 0;
+  padding: 0 4px;
+  font-family: 'CirqueTitle', Georgia, serif;
+  font-size: clamp(17px, 2.8vh, 23px);
+  line-height: 1.1;
+  background: linear-gradient(180deg, #FFFCE6 0%, #F7D37A 58%, #BD8222 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 #26070A) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.94));
+}
+
+.modal-subtitle {
+  margin: 0;
+  font-family: 'CirqueSerif', Georgia, serif;
+  font-size: clamp(11px, 1.6vh, 13px);
+  color: #FCE09E;
+  text-shadow: 0 2px 4px #180408;
+}
+
+.modal-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.42;
+  color: rgba(252, 240, 220, 0.94);
+  text-shadow: 0 1px 3px #180408;
+}
+
+/* 3 GROSSES ÉTOILES 3D FACETTÉES OR & RUBIS (VICTOIRE FESTIVE !) */
+.victory-stars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  margin: 1px 0;
+}
+
+.star-medal-3d {
+  width: clamp(38px, 5.6vh, 52px);
+  height: clamp(38px, 5.6vh, 52px);
+  display: inline-block;
+  background: transparent url('assets/ui/v3_star_dim.webp') center / contain no-repeat;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.82));
+  transition: transform 0.35s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+.star-medal-center {
+  width: clamp(46px, 6.8vh, 62px);
+  height: clamp(46px, 6.8vh, 62px);
+  transform: translateY(-4px);
+}
+
+.star-medal-3d.earned {
+  background-image: url('assets/ui/v3_star_gold.webp');
+  filter: drop-shadow(0 0 16px rgba(255, 214, 96, 0.95)) drop-shadow(0 5px 8px rgba(0, 0, 0, 0.85));
+}
+
+.defeat-threads-broken {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.defeat-threads-broken .thread-spool {
+  width: 30px;
+  height: 34px;
+}
+
+/* Onglets Chapitres 100 Numéros dans Programme des Galas */
+.posters-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.poster-tab-btn {
+  border: 1.5px solid #D9A443;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #5A1220, #2E0710);
+  color: #FCE29C;
+  font-family: 'CirqueSerif', Georgia, serif;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+.poster-tab-btn.active {
+  background: linear-gradient(180deg, #B52436, #6E0E1D);
+  border-color: #FFF2C2;
+  color: #FFFBE8;
+  box-shadow: 0 0 10px rgba(255, 214, 112, 0.6);
+}
+
+.posters-grid {
+  width: 100%;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 2px;
+}
+
+.poster-card {
+  width: 100%;
+  border-width: 9px 12px;
+  border-image-width: 9px 12px;
+  padding: 4px 6px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.poster-card-interactive {
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.poster-card-interactive:hover {
+  transform: translateY(-1px);
+  filter: drop-shadow(0 6px 14px rgba(255, 210, 110, 0.42)) brightness(1.06);
+}
+
+.poster-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.poster-type {
+  font-family: 'CirqueSerif', Georgia, serif;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #F4CA70;
+}
+
+.poster-stars {
+  font-size: 11.5px;
+  color: #FFE07A;
+  letter-spacing: 1px;
+}
+
+.poster-title {
+  margin: 0;
+  font-family: 'CirqueTitle', Georgia, serif;
+  font-size: 13px;
+  color: var(--gold-light);
+  text-shadow: 0 2px 3px #000;
+}
+
+.poster-desc {
+  margin: 0;
+  font-size: 10.5px;
+  line-height: 1.28;
+  color: rgba(246, 236, 216, 0.90);
+}
+
+.poster-goal {
+  font-family: 'CirqueSerif', Georgia, serif;
+  font-size: 10.5px;
+  color: #9FFFD0;
+}
+
+.poster-footer {
+  padding-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'CirqueSerif', Georgia, serif;
+  font-size: 11px;
+  color: #FFE49E;
+}
+
+.poster-play-tag {
+  font-family: 'CirqueTitle', Georgia, serif;
+  font-size: 10.5px;
+  color: #FFF5D0;
+  background: linear-gradient(180deg, #A31A2E, #5E0A17);
+  padding: 2px 9px;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.settings-list,
+.victory-stats {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.setting-row,
+.stat-line {
+  width: 100%;
+  border-width: 6px 10px;
+  border-image-width: 6px 10px;
+  padding: 1px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+}
+
+.setting-texts {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.setting-name {
+  font-family: 'CirqueSerif', Georgia, serif;
+  font-size: 13px;
+  color: var(--gold-light);
+}
+
+.setting-desc {
+  font-size: 10px;
+  line-height: 1.25;
+  color: rgba(246, 236, 216, 0.88);
+}
+
+.cirque-toggle {
+  width: 22px;
+  height: 22px;
+  accent-color: #D79C3C;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.cirque-lang-select {
+  background: linear-gradient(180deg, #3D0B16, #1F050B);
+  color: #FFF4D4;
+  border: 2px solid #D9A443;
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-family: 'CirqueBody', Georgia, serif;
+  font-size: 12px;
+  max-width: 150px;
+  cursor: pointer;
+}
+
+.playlist-card {
+  width: 100%;
+  padding: 6px 10px;
+}
+
+.playlist-track-name {
+  font-family: 'CirqueSerif', Georgia, serif;
+  font-size: 14px;
+  color: var(--gold-light);
+  margin-bottom: 3px;
+}
+
+.playlist-track-state {
+  font-size: 11.5px;
+  color: var(--gold-mid);
+}
+
+.stat-line span {
+  font-size: clamp(11px, 2.3vw, 12.5px);
+  color: rgba(252, 240, 222, 0.95);
+}
+
+.stat-line strong {
+  font-family: 'CirqueTitle', Georgia, serif;
+  font-size: clamp(12.5px, 2.6vw, 14.5px);
+  color: var(--gold-light);
+  text-shadow: 0 2px 3px #000;
+  white-space: nowrap;
+}
+
+.modal-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.modal-actions-stack {
+  gap: 5px;
+}
+
+/* =========================================================
+   MOBILE PORTRAIT (390x844) — ZERO TRONCATURE & ZERO CHEVAUCHEMENT
+   ========================================================= */
+@media (max-width: 560px) {
+  .screen-play {
+    padding: calc(6px + var(--safe-top)) 8px calc(10px + var(--safe-bottom));
+  }
+
+  .play-hud-header-stack {
+    gap: 4px;
+  }
+
+  /* 2 rangées propres : Rangée 1 = Pause + 3 Fils + Score | Rangée 2 = Titre complet + Progression */
+  .play-hud-top {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    column-gap: 6px;
+  }
+
+  .play-hud-left {
+    order: 1;
+    gap: 6px;
+  }
+
+  .hud-score-wrap {
+    order: 2;
+    border-width: 7px 10px;
+    border-image-width: 7px 10px;
+    min-width: 72px;
+    padding: 1px 6px;
+  }
+
+  .play-progress-wrap {
+    order: 3;
+    flex: 1 0 100%;
+    max-width: 100%;
+    border-width: 8px 12px;
+    border-image-width: 8px 12px;
+    padding: 2px 10px;
+  }
+
+  .hud-act-title {
+    font-size: 13.5px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.15;
+  }
+
+  .hud-track {
+    width: min(210px, 64vw);
+  }
+
+  .icon-medallion-sm {
+    width: 42px;
+    height: 42px;
+  }
+
+  .hud-threads-box {
+    border-width: 7px 9px;
+    border-image-width: 7px 9px;
+    padding: 1px 5px;
+  }
+
+  .thread-spool {
+    width: 18px;
+    height: 20px;
+  }
+
+  .hud-subrow {
+    gap: 4px;
+    width: 100%;
+  }
+
+  .hud-active-who,
+  .hud-goal-pill {
+    height: 26px;
+    padding: 0 16px;
+    font-size: 10.5px;
+  }
+
+  .hud-feedback-banner {
+    height: 38px;
+    padding: 0 32px;
+    font-size: 13px;
+  }
+
+  /* Modale royale 3:4 sur mobile : conserve le ratio royal + tout visible sans couper les boutons */
+  .modal-panel {
+    width: min(382px, 97vw);
+    height: min(620px, 84vh);
+    aspect-ratio: auto;
+    padding: 0;
+  }
+
+  .modal-inner {
+    top: 22.8%;
+    bottom: 15.5%;
+    left: 20.5%;
+    right: 20.5%;
+    gap: 3px;
+  }
+
+  .victory-trophy-img,
+  .modal-crest-img {
+    width: 38px;
+  }
+
+  .modal-title {
+    font-size: 16px;
+  }
+
+  .modal-subtitle {
+    font-size: 10.5px;
+  }
+
+  .star-medal-3d {
+    width: 34px;
+    height: 34px;
+  }
+
+  .star-medal-center {
+    width: 42px;
+    height: 42px;
+  }
+
+  .victory-stats {
+    gap: 2px;
+  }
+
+  .stat-line {
+    border-width: 5px 8px;
+    border-image-width: 5px 8px;
+    padding: 0px 4px;
+  }
+
+  .stat-line span {
+    font-size: 10px;
+  }
+
+  .stat-line strong {
+    font-size: 11px;
+  }
+
+  .modal-actions-stack {
+    gap: 3px;
+  }
+
+  .cirque-btn-modal {
+    height: 34px;
+    padding: 0 22px;
+  }
+
+  .cirque-btn-navy.cirque-btn-modal {
+    height: 30px;
+    padding: 0 18px;
+  }
+
+  .cirque-btn-modal .btn-label-sm {
+    font-size: 12px;
+  }
+}
+
+/* Ajustement PC 16:9 plein écran (1280x720 & 1920x1080) */
+@media (min-aspect-ratio: 1 / 1) {
+  .home-title {
+    font-size: clamp(32px, 5.2vh, 52px);
+  }
+  .home-actions .cirque-btn-crimson {
+    width: 334px;
+    height: 60px;
+  }
+  .home-actions .cirque-btn-navy {
+    width: 288px;
+    height: 46px;
+  }
+  .screen-play {
+    padding: calc(10px + var(--safe-top)) calc(20px + var(--safe-right)) calc(18px + var(--safe-bottom)) calc(20px + var(--safe-left));
+  }
+  .timing-gauge-shell {
+    width: 380px;
+    height: 48px;
+    padding: 11px 28px;
+  }
+}
+
+/* =====================================================================================
+   FINITION FABLE 5.2 — CADRES 100 % ÉPAIS SCULPTÉS OR / GRENAT, ZÉRO TEXTE COUPÉ, ENCOCHE
+   (ce bloc est volontairement en fin de fichier : il a le dernier mot sur tout le reste)
+   ===================================================================================== */
+:root {
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+/* Décor : vignette théâtrale chaude + ombre de lisibilité sous le bandeau */
+.stage-bg-layer::after {
+  background:
+    linear-gradient(180deg, rgba(6, 7, 16, 0.58) 0%, rgba(6, 7, 16, 0) 14%),
+    radial-gradient(ellipse 78% 70% at 50% 46%, rgba(255, 196, 110, 0.07) 0%, rgba(20, 8, 10, 0) 55%, rgba(8, 4, 10, 0.50) 100%);
+}
+
+/* Compteur d'images/s du mode test (?fps=1) */
+.fps-test-badge {
+  position: absolute;
+  left: calc(8px + var(--safe-left));
+  bottom: calc(6px + var(--safe-bottom));
+  z-index: 30;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #9FFFD0;
+  font: 700 12px/1.3 ui-monospace, Consolas, monospace;
+  pointer-events: none;
+}
+
+/* --- Plaques : vraie moulure en relief (tore, gorge perlée, rubis d'angle), découpe en 9 morceaux,
+       côtés répétés (jamais étirés). La moulure déborde vers l'extérieur : la place du texte ne change pas. --- */
+.plaque-3d {
+  border-image: url('assets/ui/f52_plaque_or_grenat.webp') 64 fill / 17px / 6px round;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.78));
+}
+.home-badge-plaque,
+.hud-threads-box,
+.play-progress-wrap,
+.hud-score-wrap,
+.combo-steps-row,
+.playlist-card {
+  border-image-width: 17px;
+  border-image-outset: 6px;
+}
+.play-hud-top { gap: 20px; }
+.play-hud-left { gap: 16px; }
+.home-title-wrap { gap: 14px; }
+.timing-hud-stack { gap: 9px; }
+
+.poster-card {
+  border-image-source: url('assets/ui/f52_plaque_or_nuit.webp');
+  border-image-width: 17px;
+  border-image-outset: 5px;
+}
+.posters-grid {
+  gap: 15px;
+  padding: 7px 8px 7px 6px;
+}
+.setting-row,
+.stat-line {
+  border-image-source: url('assets/ui/f52_plaque_or_nuit.webp');
+  border-image-width: 14px;
+  border-image-outset: 5px;
+}
+.settings-list,
+.victory-stats {
+  gap: 12px;
+  padding: 5px 6px;
+}
+
+/* --- Pilules d'information : tore d'or épais, émail bleu nuit --- */
+.slice-pill .slice-l { background-image: url('assets/ui/f52_pill_l.webp'); }
+.slice-pill .slice-m { background-image: url('assets/ui/f52_pill_m.webp'); }
+.slice-pill .slice-r { background-image: url('assets/ui/f52_pill_r.webp'); }
+
+/* --- Boutons bleu nuit : même sculpture à volutes d'or que les boutons grenat (un seul style par écran) --- */
+.slice-navy .slice-l {
+  aspect-ratio: 300 / 249;
+  background-image: url('assets/ui/f52_btn_navy_l.webp');
+}
+.slice-navy .slice-m { background-image: url('assets/ui/f52_btn_navy_m.webp'); }
+.slice-navy .slice-r {
+  aspect-ratio: 300 / 249;
+  background-image: url('assets/ui/f52_btn_navy_r.webp');
+}
+.cirque-btn-navy { padding: 0 50px; }
+.cirque-btn-navy.cirque-btn-modal { padding: 0 40px; }
+
+/* --- Onglets 1–100 et étiquette « Jouer » : petits cartouches sculptés (plus de boîte CSS plate) --- */
+.poster-tab-btn,
+.poster-play-tag {
+  border: solid transparent;
+  border-width: 6px 9px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  border-image: url('assets/ui/f52_tab_or_nuit.webp') 40 fill / 10px / 2px stretch;
+  padding: 1px 5px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.7));
+}
+.poster-tab-btn.active,
+.poster-play-tag {
+  border-image-source: url('assets/ui/f52_tab_or_grenat.webp');
+  background: transparent;
+  box-shadow: none;
+}
+.poster-tab-btn.active {
+  filter: drop-shadow(0 0 6px rgba(255, 214, 112, 0.75)) brightness(1.12);
+}
+.posters-tabs { gap: 7px; padding: 3px 0; }
+
+/* --- Réglages : case à cocher en médaillon d'or sculpté, liste des langues en cartouche --- */
+.cirque-toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  background: url('assets/ui/btn_round_gold_alt.webp') center / contain no-repeat;
+  position: relative;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.7)) saturate(0.55) brightness(0.8);
+}
+.cirque-toggle:checked {
+  filter: drop-shadow(0 0 5px rgba(255, 214, 112, 0.8));
+}
+.cirque-toggle:checked::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 7px;
+  height: 13px;
+  border: solid #FFF3C4;
+  border-width: 0 3px 3px 0;
+  transform: translate(-50%, -50%) rotate(42deg);
+  filter: drop-shadow(0 1px 1px #2B070B);
+}
+.cirque-lang-select {
+  border: solid transparent;
+  border-width: 6px 10px;
+  border-radius: 0;
+  background: transparent;
+  border-image: url('assets/ui/f52_tab_or_grenat.webp') 40 fill / 10px / 2px stretch;
+  color: #FFF3C4;
+  max-width: 58%;
+}
+.cirque-lang-select option {
+  background: #2A0810;
+  color: #FFF3C4;
+}
+
+/* --- Encoche iPhone / îlot : rien d'important sous l'encoche, portrait comme paysage --- */
+.screen-home {
+  padding-left: calc(16px + var(--safe-left));
+  padding-right: calc(16px + var(--safe-right));
+}
+.screen-play {
+  padding-left: calc(12px + var(--safe-left));
+  padding-right: calc(12px + var(--safe-right));
+}
+.modal-backdrop {
+  padding: calc(12px + var(--safe-top)) calc(12px + var(--safe-right)) calc(12px + var(--safe-bottom)) calc(12px + var(--safe-left));
+}
+
+/* --- Jamais de texte coupé : les libellés rétrécissent d'eux-mêmes (voir fitLabels dans main.js) --- */
+.btn-label,
+.hud-pill-text,
+.studio-badge-text,
+.figure-title,
+.figure-kicker,
+.hud-act-title,
+.control-hint,
+.combo-steps-label,
+.home-act-badge {
+  max-width: 100%;
+}
+.stat-line span,
+.stat-line strong { white-space: nowrap; }
+
+@media (max-width: 560px) {
+  .screen-play {
+    padding-left: calc(8px + var(--safe-left));
+    padding-right: calc(8px + var(--safe-right));
+  }
+  .play-hud-top { gap: 13px; }
+  .play-hud-left { gap: 12px; }
+  .play-hud-header-stack { gap: 9px; }
+  .hud-threads-box,
+  .play-progress-wrap,
+  .hud-score-wrap,
+  .combo-steps-row,
+  .home-badge-plaque {
+    border-image-width: 14px;
+    border-image-outset: 5px;
+  }
+  .stat-line,
+  .setting-row {
+    border-image-width: 12px;
+    border-image-outset: 4px;
+  }
+  .victory-stats,
+  .settings-list { gap: 9px; padding: 4px 5px; }
+
+  /* Cadre royal allongé pour téléphone : ornements, couronne et rubis à leurs vraies proportions
+     (seules les moulures droites sont rallongées, le velours est prolongé, rien n'est étiré) */
+  .modal-panel,
+  .modal-panel-posters {
+    width: min(382px, 97vw, calc((100vh - 24px - var(--safe-top) - var(--safe-bottom)) * 0.616));
+    height: auto;
+    aspect-ratio: 860 / 1396;
+    background-image: url('assets/ui/f52_modal_frame_royal_tall.webp');
+  }
+  .modal-inner {
+    top: 18.4%;
+    bottom: 13.8%;
+    left: 21.6%;
+    right: 21.6%;
+  }
+}
+
+/* --- Grands écrans : la fenêtre et le bandeau grandissent avec l'écran (texte net, jamais minuscule) --- */
+@media (min-aspect-ratio: 1 / 1) and (min-height: 900px) {
+  .modal-panel,
+  .modal-panel-posters {
+    zoom: 1.22;
+    width: min(640px, 95vw, calc(96vh * 0.7524 / 1.22));
+  }
+  .play-hud-header-stack,
+  .play-hud-bottom,
+  .home-topbar,
+  .home-title-wrap,
+  .home-actions { zoom: 1.12; }
+}
+@media (min-aspect-ratio: 1 / 1) and (min-height: 1300px) {
+  .modal-panel,
+  .modal-panel-posters {
+    zoom: 1.7;
+    width: min(640px, 95vw, calc(96vh * 0.7524 / 1.7));
+  }
+  .play-hud-header-stack,
+  .play-hud-bottom,
+  .home-topbar,
+  .home-title-wrap,
+  .home-actions { zoom: 1.5; }
+}
+@media (min-aspect-ratio: 1 / 1) and (min-height: 2000px) {
+  .modal-panel,
+  .modal-panel-posters {
+    zoom: 2.5;
+    width: min(640px, 95vw, calc(96vh * 0.7524 / 2.5));
+  }
+  .play-hud-header-stack,
+  .play-hud-bottom,
+  .home-topbar,
+  .home-title-wrap,
+  .home-actions { zoom: 2.2; }
+}
+
+/* Cartouche « Prochaine figure » : assez haut pour ses deux lignes dans le tore d'or, jamais plus large que l'écran */
+.figure-cartouche {
+  height: 58px;
+  padding: 0 40px;
+  max-width: 94vw;
+}
+.figure-cartouche-inner { line-height: 1.16; }
+.hud-pill-box { max-width: 100%; }
+.hud-subrow { max-width: 100%; }
+.victory-stats { gap: 10px; }
+@media (max-width: 560px) {
+  .figure-cartouche { height: 52px; padding: 0 30px; }
+}
+.hud-active-who,
+.hud-goal-pill { height: 34px; padding: 0 24px; }
+.studio-badge-link { height: 40px; padding: 0 30px; max-width: 94vw; }
+@media (max-width: 560px) {
+  .hud-active-who,
+  .hud-goal-pill { height: 30px; padding: 0 18px; }
+}
+.cirque-lang-select {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 64%;
+  font-size: 12px;
+  padding: 3px 4px;
+  text-overflow: ellipsis;
+}
+
+/* --- Chapiteau vivant : public qui ondule + projecteurs de poursuite (animés par le compositeur, 0 coût par image) --- */
+.stage-fx-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  --crowd-amp: 1px;
+  --beam-c-alpha: 0.3;
+}
+.fx-crowd {
+  position: absolute;
+  left: 0;
+  right: 0;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 20%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 20%, #000 100%);
+}
+.fx-crowd > i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: block;
+  will-change: transform;
+  animation: f52-crowd-wave 2.6s ease-in-out infinite;
+}
+.fx-crowd > i > b {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background-repeat: no-repeat;
+  will-change: transform;
+  animation: f52-crowd-ripple 1.7s ease-in-out infinite;
+}
+@keyframes f52-crowd-wave {
+  0%, 100% { transform: translate3d(0, calc(var(--crowd-amp) * 0.62), 0); }
+  50% { transform: translate3d(0, calc(var(--crowd-amp) * -0.62), 0); }
+}
+@keyframes f52-crowd-ripple {
+  0%, 100% { transform: translate3d(0, calc(var(--crowd-amp) * 0.38), 0); }
+  50% { transform: translate3d(0, calc(var(--crowd-amp) * -0.38), 0); }
+}
+.fx-beam {
+  position: absolute;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  transform-origin: 50% 0;
+  will-change: transform, opacity;
+  opacity: 0.8;
+}
+.fx-beam-a { animation: f52-beam-sway 19s ease-in-out infinite alternate; }
+.fx-beam-b { animation: f52-beam-sway 23s ease-in-out -7s infinite alternate; }
+.fx-beam-c {
+  opacity: var(--beam-c-alpha);
+  transition: opacity 0.6s ease;
+  animation: f52-beam-sway-c 27s ease-in-out -11s infinite alternate;
+}
+@keyframes f52-beam-sway {
+  0% { transform: rotate(calc(var(--beam-a) - 9deg)); opacity: 0.62; }
+  50% { opacity: 0.86; }
+  100% { transform: rotate(calc(var(--beam-a) + 9deg)); opacity: 0.7; }
+}
+@keyframes f52-beam-sway-c {
+  0% { transform: rotate(-12deg); }
+  100% { transform: rotate(12deg); }
+}
+.is-frozen .fx-crowd > i,
+.is-frozen .fx-crowd > i > b,
+.is-frozen .fx-beam { animation-play-state: paused; }
+
+/* Téléphones et tablettes : pas de flou d'arrière-plan (coûteux sur puce mobile), un voile sombre le remplace */
+@media (pointer: coarse), (max-width: 560px) {
+  .modal-backdrop {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: radial-gradient(circle at 50% 45%, rgba(30, 9, 17, 0.84), rgba(4, 5, 14, 0.95));
+  }
+}
+
+/* Téléphone tenu en paysage (écran bas) : accueil réduit pour que tout reste visible, rien de coupé.
+   (La piste et les fenêtres ont leur vraie mise en page couchée tout en bas de ce fichier : passe finale du 08/12.) */
+@media (min-aspect-ratio: 1 / 1) and (max-height: 520px) {
+  .home-topbar,
+  .home-title-wrap,
+  .home-actions { zoom: 0.8; }
+  .home-title-wrap { margin-top: 8px; }
+}
+
+/* =====================================================================================
+   RÈGLE PERMANENTE 5 VIES (DÈS N°5) & ÉCONOMIE SERRÉE — ORFÈVRERIE 3D CIRQUE + RTL
+   ===================================================================================== */
+.home-lives-plaque {
+  border-width: 8px 12px;
+  border-image-width: 14px;
+  border-image-outset: 4px;
+  padding: 2px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--gold-light);
+  font-family: 'CirqueTitle', Georgia, serif;
+  font-size: 13px;
+  line-height: 1.1;
+  transition: transform 0.14s ease, filter 0.14s ease;
+  max-width: calc(100vw - 196px);
+}
+.home-lives-plaque:hover {
+  filter: drop-shadow(0 5px 14px rgba(246, 198, 106, 0.55)) brightness(1.07);
+}
+.home-lives-plaque:active {
+  transform: scale(0.95);
+}
+.home-lives-plaque.unlimited-active {
+  filter: drop-shadow(0 0 12px rgba(255, 224, 128, 0.88));
+}
+.home-lives-plaque.low-lives {
+  filter: drop-shadow(0 0 10px rgba(255, 76, 76, 0.82));
+}
+.home-lives-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.home-lives-sep {
+  color: var(--gold-mid);
+  opacity: 0.78;
+}
+.home-lives-val {
+  color: var(--gold-light);
+  text-shadow: 0 2px 3px #1B0408;
+  font-weight: 700;
+}
+.home-lives-timer {
+  font-family: 'CirqueBody', Georgia, serif;
+  font-size: 11px;
+  color: #FFE49E;
+  text-shadow: 0 1px 3px #1B0408;
+}
+.life-heart-glyph {
+  color: #FF4D63;
+  font-size: 14px;
+  line-height: 1;
+  text-shadow: 0 1px 0 #4A0510, 0 0 8px rgba(255, 77, 99, 0.7);
+}
+.coin-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #FFFCE0 0%, #F8CB5E 52%, #B57518 100%);
+  border: 1.5px solid #5A3106;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.78), inset 0 1px 1px rgba(255, 255, 255, 0.75);
+  color: transparent;
+  font-size: 0;
+  flex-shrink: 0;
+}
+
+.hud-lives-pill {
+  height: 34px;
+  padding: 0 22px;
+  font-family: 'CirqueSerif', Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  color: #FFE9A8;
+  text-shadow: 0 2px 3px #050812;
+}
+.hud-lives-pill.low-lives {
+  filter: drop-shadow(0 0 10px rgba(255, 72, 72, 0.85));
+}
+.hud-lives-pill.unlimited-active {
+  filter: drop-shadow(0 0 10px rgba(255, 226, 128, 0.85));
+}
+
+/* Modale « Plus de vies ! » — 100 % sculptée dans le cadre royal 3D */
+.modal-inner-lives {
+  justify-content: space-evenly;
+  gap: 5px;
+}
+.lives-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.lives-hearts-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 1px 0;
+}
+.life-heart-3d {
+  font-size: clamp(22px, 3.2vh, 28px);
+  line-height: 1;
+  color: #FF4660;
+  text-shadow:
+    0 2px 0 #5C0615,
+    0 0 12px rgba(255, 84, 108, 0.85),
+    0 4px 6px rgba(0, 0, 0, 0.82);
+  transition: transform 0.25s ease, opacity 0.25s ease, filter 0.25s ease;
+}
+.life-heart-3d.empty {
+  color: #7C4E5A;
+  opacity: 0.74;
+  text-shadow: 0 0 2px #F4CA70, 0 2px 4px rgba(0, 0, 0, 0.88);
+  transform: scale(0.88);
+}
+.life-heart-3d.unlimited {
+  color: #FFE484;
+  text-shadow:
+    0 2px 0 #6A3C08,
+    0 0 14px rgba(255, 224, 120, 0.96),
+    0 4px 6px rgba(0, 0, 0, 0.82);
+}
+.lives-info-cards {
+  gap: 8px;
+  padding: 2px 5px;
+}
+.lives-status-msg {
+  margin: 0;
+  font-family: 'CirqueSerif', Georgia, serif;
+  font-size: 11.5px;
+  color: #FFE8A3;
+  text-shadow: 0 1px 3px #180408;
+}
+.lives-actions-stack {
+  gap: 4px;
+}
+.modal-panel-lives .cirque-btn-modal {
+  height: 33px;
+  padding: 0 28px;
+}
+.modal-panel-lives .cirque-btn-navy.cirque-btn-modal {
+  height: 31px;
+  padding: 0 26px;
+}
+.modal-panel-lives .cirque-btn-modal .btn-label-sm {
+  font-size: clamp(11.5px, 2.7vw, 13.5px);
+}
+.cirque-btn.is-disabled {
+  opacity: 0.56;
+  filter: grayscale(0.42) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.7));
+}
+
+/* Ajustements compacts mobile portrait (390×844 & 412×915) */
+@media (max-width: 560px) {
+  .home-lives-plaque {
+    padding: 1px 7px;
+    gap: 5px;
+    font-size: 11.5px;
+    border-image-width: 12px;
+    border-image-outset: 3px;
+    max-width: calc(100vw - 178px);
+  }
+  .home-lives-timer {
+    font-size: 10px;
+  }
+  .hud-lives-pill {
+    height: 30px;
+    padding: 0 16px;
+    font-size: 10.5px;
+  }
+  .modal-panel-lives .cirque-btn-modal {
+    height: 31px;
+    padding: 0 22px;
+  }
+  .modal-panel-lives .cirque-btn-navy.cirque-btn-modal {
+    height: 29px;
+    padding: 0 20px;
+  }
+  .lives-hearts-row {
+    gap: 6px;
+  }
+  .life-heart-3d {
+    font-size: 21px;
+  }
+}
+
+/* Modale Victoire compacte : 6 lignes de stats + 3 boutons 100 % visibles sans défilement */
+.modal-panel-victory .modal-inner {
+  gap: 2px;
+  justify-content: space-evenly;
+}
+.modal-panel-victory .victory-trophy-img {
+  width: clamp(32px, 4.6vh, 44px);
+}
+.modal-panel-victory .star-medal-3d {
+  width: clamp(30px, 4.4vh, 42px);
+  height: clamp(30px, 4.4vh, 42px);
+}
+.modal-panel-victory .star-medal-center {
+  width: clamp(36px, 5.2vh, 50px);
+  height: clamp(36px, 5.2vh, 50px);
+}
+.modal-panel-victory .victory-stats {
+  gap: 6px;
+  padding: 2px 5px;
+}
+.modal-panel-victory .stat-line {
+  border-width: 5px 8px;
+  border-image-width: 11px;
+  border-image-outset: 3px;
+  padding: 0 5px;
+}
+.modal-panel-victory .modal-actions-stack {
+  gap: 3px;
+}
+.modal-panel-victory .cirque-btn-modal {
+  height: 30px;
+}
+.modal-panel-victory .cirque-btn-navy.cirque-btn-modal {
+  height: 28px;
+}
+
+/* Support RTL soigné (Arabe ar & Hébreu iw) */
+html[dir="rtl"] .poster-card,
+html[dir="rtl"] .setting-row,
+html[dir="rtl"] .stat-line {
+  text-align: right;
+}
+html[dir="rtl"] .home-lives-plaque,
+html[dir="rtl"] .hud-lives-pill {
+  direction: ltr;
+}
+
+
+/* =====================================================================================
+   PASSE FINALE 08/12 — TÉLÉPHONE COUCHÉ (844×390) : VRAIE MISE EN PAGE HORIZONTALE
+   Règle permanente du 08/12 : barre du haut sur 1 seule ligne, rien devant les artistes,
+   jauge en bas au centre, fenêtres larges à texte lisible (plus de réduction « zoom »).
+   Cadre des fenêtres couchées : plaque sculptée or/grenat découpée en 9 morceaux (jamais étirée).
+   Vaut aussi pour les petites tablettes couchées (jusqu'à 640 px de haut, ex. 1024×600).
+   ===================================================================================== */
+@media (min-aspect-ratio: 1 / 1) and (max-height: 640px) {
+  /* ---------- PISTE : barre du haut sur une seule ligne ---------- */
+  .screen-play {
+    padding: calc(6px + var(--safe-top)) calc(12px + var(--safe-right)) calc(7px + var(--safe-bottom)) calc(12px + var(--safe-left));
+  }
+  .play-hud-header-stack {
+    position: static;
+    will-change: auto;
+    max-width: none;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+  }
+  .play-hud-top,
+  .play-hud-left,
+  .hud-subrow { display: contents; }
+  #btn-pause { order: 1; flex: 0 0 auto; width: 40px; height: 40px; }
+  .hud-threads-box { order: 2; flex: 0 0 auto; border-width: 6px 9px; border-image-width: 13px; border-image-outset: 5px; padding: 0 5px; gap: 0; }
+  .play-progress-wrap { order: 3; flex: 1 1 200px; max-width: 300px; min-width: 150px; border-width: 6px 11px; border-image-width: 13px; border-image-outset: 5px; padding: 0 8px; gap: 1px; }
+  .hud-goal-pill { order: 4; flex: 0 1 auto; min-width: 0; height: 30px; padding: 0 18px; font-size: 11.5px; }
+  .hud-lives-pill { order: 5; flex: 0 0 auto; height: 30px; padding: 0 16px; font-size: 11px; }
+  .hud-score-wrap { order: 6; flex: 0 0 auto; border-width: 6px 10px; border-image-width: 13px; border-image-outset: 5px; padding: 0 6px; }
+  .hud-act-title { font-size: 12.5px; }
+  .hud-mini-label { font-size: 9px; }
+  /* « Aux commandes » : en bas à droite, au-dessus du compteur de figures (hors de la zone des trapèzes) */
+  .hud-active-who {
+    position: absolute;
+    z-index: 4;
+    right: calc(12px + var(--safe-right));
+    bottom: calc(7px + var(--safe-bottom) + 44px);
+    height: 28px;
+    padding: 0 16px;
+    font-size: 11px;
+    max-width: 30vw;
+  }
+  /* Bandeau d'annonce (PARFAIT !, passage de relais…) : fin, juste sous la barre, il ne reste que le temps de l'annonce */
+  .hud-feedback-banner {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    top: calc(6px + var(--safe-top) + 50px);
+    transform: translateX(-50%);
+    height: 30px;
+    padding: 0 30px;
+    font-size: 12.5px;
+    max-width: 62vw;
+  }
+  /* ---------- PISTE : bas d'écran en 3 colonnes (figure à gauche, jauge au centre, compteur à droite) ---------- */
+  .play-hud-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: end;
+    justify-items: center;
+    column-gap: 14px;
+    row-gap: 3px;
+    width: 100%;
+    will-change: auto;
+  }
+  .timing-hud-stack { display: contents; }
+  .salto-action-btn { grid-column: 1; grid-row: 1; justify-self: start; width: min(214px, 100%); height: 44px; padding: 0 34px; }
+  .figure-cartouche { grid-column: 1; grid-row: 2; justify-self: start; min-width: 0; width: min(232px, 100%); height: 46px; padding: 0 28px; }
+  .control-hint { grid-column: 2; grid-row: 1; max-width: 340px; font-size: 11.5px; }
+  .timing-gauge-shell { grid-column: 2; grid-row: 2; width: 336px; height: 42px; padding: 9px 24px; }
+  .combo-steps-row { grid-column: 3; grid-row: 2; justify-self: end; margin: 0 5px 5px 0; }
+
+  /* ---------- FENÊTRES : larges, texte à taille normale, cadre épais sculpté en 9 morceaux ---------- */
+  .modal-backdrop {
+    padding: calc(7px + var(--safe-top)) calc(12px + var(--safe-right)) calc(7px + var(--safe-bottom)) calc(12px + var(--safe-left));
+  }
+  .modal-panel,
+  .modal-panel-posters {
+    zoom: 1;
+    width: min(700px, 100%);
+    height: auto;
+    max-height: 100%;
+    aspect-ratio: auto;
+    background: none;
+    border-style: solid;
+    border-width: 27px 32px;
+    border-image: url('assets/ui/f52_plaque_or_grenat.webp') 64 fill / 36px / 4px round;
+    filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.9));
+  }
+  .modal-panel-posters { width: min(780px, 100%); }
+  .modal-inner {
+    position: static;
+    width: 100%;
+    max-height: calc(100vh - 14px - 54px - var(--safe-top) - var(--safe-bottom));
+    padding: 2px 6px;
+    gap: 7px;
+  }
+  .modal-title { font-size: 19px; }
+  .modal-subtitle { font-size: 12px; }
+  .victory-trophy-img,
+  .modal-crest-img,
+  .modal-panel-victory .victory-trophy-img { width: 36px; }
+
+  /* Victoire, défaite, vies : deux colonnes (titre et boutons d'un côté, chiffres de l'autre) */
+  .modal-panel-victory .modal-inner,
+  .modal-panel-defeat .modal-inner,
+  .modal-inner-lives {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    align-items: center;
+    justify-items: center;
+    column-gap: 22px;
+    row-gap: 5px;
+  }
+  .modal-panel-victory .modal-inner { grid-template-areas: 'tete chiffres' 'etoiles chiffres' 'boutons chiffres'; }
+  .modal-panel-victory .victory-header-festive { grid-area: tete; }
+  .modal-panel-victory .victory-stars { grid-area: etoiles; margin: 0; }
+  .modal-panel-victory .victory-stats { grid-area: chiffres; gap: 9px; }
+  .modal-panel-victory .modal-actions { grid-area: boutons; }
+  .modal-panel-defeat .modal-inner { grid-template-areas: 'fils chiffres' 'titre chiffres' 'sous chiffres' 'boutons chiffres'; }
+  .modal-panel-defeat .defeat-threads-broken { grid-area: fils; }
+  .modal-panel-defeat .modal-title { grid-area: titre; }
+  .modal-panel-defeat .modal-subtitle { grid-area: sous; }
+  .modal-panel-defeat .victory-stats { grid-area: chiffres; gap: 10px; }
+  .modal-panel-defeat .modal-actions { grid-area: boutons; }
+  .modal-inner-lives { grid-template-areas: 'tete boutons' 'coeurs boutons' 'chiffres boutons' 'message boutons'; }
+  .modal-inner-lives .lives-header { grid-area: tete; }
+  .modal-inner-lives .lives-hearts-row { grid-area: coeurs; }
+  .modal-inner-lives .lives-info-cards { grid-area: chiffres; gap: 10px; }
+  .modal-inner-lives .lives-status-msg { grid-area: message; }
+  .modal-inner-lives .lives-actions-stack { grid-area: boutons; gap: 5px; }
+  .stat-line span { font-size: 12px; }
+  .stat-line strong { font-size: 13.5px; }
+  .life-heart-3d { font-size: 24px; }
+
+  /* Entracte : 4 boutons en 2 × 2 */
+  #modal-pause .modal-actions-stack {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center;
+    gap: 10px 16px;
+    width: 100%;
+  }
+  /* Réglages : 4 plaques en 2 × 2 */
+  .settings-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px 18px;
+  }
+  /* Affiches : onglets sur une ligne, 3 affiches de front, la liste défile dans le cadre */
+  #posters-subtitle { display: none; }
+  .posters-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-content: start;
+    gap: 14px 16px;
+    max-height: calc(100vh - 196px - var(--safe-top) - var(--safe-bottom));
+    min-height: 96px;
+    padding: 7px 8px;
+  }
+}
+
+/* Libellés trop longs dans une langue : plutôt deux lignes lisibles qu'une ligne minuscule (voir fitOne dans main.js) */
+.fit-wrap {
+  white-space: normal !important;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+/* Téléphone couché, suite : accueil (les 3 boutons sur une seule rangée en bas, le duo peint reste visible),
+   arabe/hébreu (colonnes inversées), tailles minimales lisibles, compteur du mode test hors des boutons. */
+@media (min-aspect-ratio: 1 / 1) and (max-height: 520px) {
+  .home-actions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    max-width: none;
+    margin-bottom: 0;
+  }
+  .home-secondary-row { order: -1; width: auto; flex: 0 1 auto; min-width: 0; }
+  .home-actions .cirque-btn-crimson { flex: 0 1 auto; width: 300px; min-width: 0; height: 58px; }
+  .home-actions .cirque-btn-navy { width: 250px; max-width: 100%; min-width: 0; height: 46px; }
+  .studio-badge-link { flex: 0 1 auto; min-width: 0; height: 44px; padding: 0 26px; }
+  .studio-badge-text { font-size: 12.5px; }
+  .home-lives-timer { font-size: 12px; }
+}
+@media (min-aspect-ratio: 1 / 1) and (max-height: 640px) {
+  .hud-mini-label { font-size: 9.5px; }
+  .play-progress-wrap { flex: 1 1 182px; max-width: 268px; min-width: 148px; padding: 0 6px; }
+  .hud-track { width: min(176px, 100%); }
+  .hud-goal-pill { padding: 0 15px; font-size: 11px; letter-spacing: 0; max-width: 29vw; }
+  .hud-lives-pill { padding: 0 13px; font-size: 11px; }
+  .play-hud-header-stack { gap: 9px; }
+  .figure-cartouche { height: 48px; padding: 0 24px; }
+  .figure-cartouche-inner { line-height: 1.08; }
+  .figure-kicker { font-size: 9px; letter-spacing: 0.05em; }
+  .figure-title { font-size: 13px; }
+  html[dir='rtl'] .hud-active-who { right: auto; left: calc(12px + var(--safe-left)); }
+  .fps-test-badge { bottom: auto; top: calc(58px + var(--safe-top)); }
+}
+
+/* =====================================================================================
+   PASSE FINITION 4K OPTIMAL & IPHONE PARFAITE (12/12)
+   - Réactivité tactile instantanée iOS (manipulation + pan-y sur listes modales)
+   - Onglets 1–100 en 2 rangées propres de 5 sur Portrait & PC (1 ligne en Paysage)
+   - Lisibilité bobines brisées (Défaite) & respiration boutons (Victoire)
+   ===================================================================================== */
+.cirque-btn,
+.icon-medallion,
+.home-lives-plaque,
+.poster-tab-btn,
+.poster-card-interactive,
+.studio-badge-link,
+.cirque-toggle,
+.cirque-lang-select {
+  touch-action: manipulation;
+}
+
+.modal-inner,
+.posters-grid {
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.posters-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  padding: 2px 0;
+}
+
+.poster-tab-btn {
+  text-align: center;
+  white-space: nowrap;
+  padding: 1px 2px;
+}
+
+@media (max-width: 560px) {
+  .posters-tabs {
+    gap: 4px;
+  }
+  .poster-tab-btn {
+    border-width: 4px 4px;
+    border-image-width: 8px;
+    border-image-outset: 1px;
+    font-size: 9.5px;
+    padding: 1px 0;
+  }
+}
+
+@media (min-aspect-ratio: 1 / 1) and (max-height: 640px) {
+  .posters-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 6px;
+  }
+  .poster-tab-btn {
+    padding: 1px 5px;
+  }
+}
+
+.defeat-threads-broken .thread-spool.broken {
+  filter: grayscale(0.72) brightness(0.72) contrast(1.15) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.9));
+  opacity: 0.86;
+}
+
+.modal-panel-victory .modal-actions-stack {
+  gap: 5px;
+}
+
+.modal-panel-defeat .cirque-btn-modal,
+#modal-settings .cirque-btn-modal,
+#modal-playlist .cirque-btn-modal,
+#modal-pause .cirque-btn-modal {
+  height: 36px;
+  padding: 0 32px;
+}
+
+.modal-panel-defeat .cirque-btn-navy.cirque-btn-modal,
+#modal-pause .cirque-btn-navy.cirque-btn-modal {
+  height: 34px;
+  padding: 0 30px;
+}
+
+/* Boutiques web sur l’accueil uniquement, hors des commandes de jeu. */
+body:has(#screen-home.hidden) #cg-stores,
+body:has(.modal-backdrop:not(.hidden)) #cg-stores { display: none !important; }
+body:has(#cg-stores) #link-other-apps { visibility: hidden; }
+body #cg-stores { box-sizing: border-box; bottom: calc(6px + env(safe-area-inset-bottom)); }
+body #cg-stores button { min-width: 24px; min-height: 24px; height: auto; width: auto; margin: 0; }
+@media (max-width: 460px), (max-height: 660px) {
+  body #cg-stores { padding: 3px 5px 3px 9px; gap: 4px; font-size: 12px; bottom: calc(3px + env(safe-area-inset-bottom)); }
+  body #cg-stores a { padding: 4px 7px; }
+}
+@media (max-width: 365px) {
+  #cg-stores span { white-space: normal; line-height: 1.05; text-align: center; }
+}

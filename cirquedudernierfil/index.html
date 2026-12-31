@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://contegames.com/cirquedudernierfil/">
+<script src="src/musique_accueil.js?v=3"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Le Cirque du Dernier Fil — Conte Games Studio</title>
+  <link rel="icon" type="image/png" href="assets/art/icone_cirque_1024.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <div id="stage-bg-layer" class="stage-bg-layer" aria-hidden="true"></div>
+    <div id="stage-fx-layer" class="stage-fx-layer" aria-hidden="true"></div>
+    <canvas id="stage-canvas"></canvas>
+    <div id="fps-test-badge" class="fps-test-badge hidden" aria-hidden="true">60 FPS</div>
+
+    <!-- ÉCRAN D'ACCUEIL CINÉMA PLEIN ÉCRAN 16:9 & MOBILE -->
+    <section id="screen-home" class="screen screen-home" aria-label="Accueil">
+      <header class="home-topbar">
+        <button id="btn-home-playlist" class="icon-medallion" type="button" aria-label="Musiques">
+          <span class="glyph-music" aria-hidden="true">♪</span>
+        </button>
+
+        <button id="btn-home-lives" class="plaque-3d home-lives-plaque" type="button" aria-label="Vies et pièces">
+          <span class="home-lives-item">
+            <span class="life-heart-glyph" aria-hidden="true">❤</span>
+            <span id="home-lives-count" class="home-lives-val">5/5</span>
+            <span id="home-lives-timer" class="home-lives-timer hidden">05:00</span>
+          </span>
+          <span class="home-lives-sep" aria-hidden="true">·</span>
+          <span class="home-lives-item">
+            <span class="coin-glyph" aria-hidden="true">●</span>
+            <span id="home-coins-count" class="home-lives-val">0</span>
+          </span>
+        </button>
+
+        <div class="home-topbar-right">
+          <button id="btn-home-lang" class="icon-medallion icon-medallion-lang" type="button">
+            <span class="glyph-lang">FR</span>
+          </button>
+          <button id="btn-home-settings" class="icon-medallion" type="button" aria-label="Réglages">
+            <svg viewBox="0 0 24 24" class="glyph-svg" aria-hidden="true">
+              <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58ZM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2Z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="home-title-wrap">
+        <div class="plaque-3d home-badge-plaque">
+          <p id="home-act-badge" class="home-act-badge">Tournée d’Or — 100 Numéros</p>
+        </div>
+        <h1 id="home-title" class="home-title">Le Cirque du<br/>Dernier Fil</h1>
+      </div>
+
+      <div class="home-spacer"></div>
+
+      <footer class="home-actions">
+        <button id="btn-enter-ring" class="cirque-btn cirque-btn-crimson" type="button">
+          <span class="slice-bg slice-crimson" aria-hidden="true">
+            <span class="slice-l"></span><span class="slice-m"></span><span class="slice-r"></span>
+          </span>
+          <span id="txt-enter-ring" class="btn-label">Entrer en piste</span>
+        </button>
+
+        <div class="home-secondary-row">
+          <button id="btn-tour-posters" class="cirque-btn cirque-btn-navy" type="button">
+            <span class="slice-bg slice-navy" aria-hidden="true">
+              <span class="slice-l"></span><span class="slice-m"></span><span class="slice-r"></span>
+            </span>
+            <span id="txt-tour-posters" class="btn-label btn-label-sm">Programme des Galas</span>
+          </button>
+        </div>
+
+        <a id="link-other-apps" class="studio-badge-link" href="https://contegames.com" target="_blank" rel="noopener noreferrer">
+          <span class="slice-bg slice-pill" aria-hidden="true">
+            <span class="slice-l"></span><span class="slice-m"></span><span class="slice-r"></span>
+          </span>
+          <span id="txt-other-apps" class="studio-badge-text">Découvrir nos autres applications</span>
+        </a>
+      </footer>
+    </section>
+
+    <!-- ÉCRAN DE JEU EN PISTE -->
+    <section id="screen-play" class="screen screen-play hidden" aria-label="Piste de cirque">
+      <div id="play-touch-surface" class="play-touch-surface"></div>
+
+      <div class="play-hud-header-stack">
+        <header class="play-hud-top">
+          <div class="play-hud-left">
+            <button id="btn-pause" class="icon-medallion icon-medallion-sm" type="button" aria-label="Entracte">
+              <span class="glyph-pause" aria-hidden="true">❚❚</span>
+            </button>
+
+            <!-- 3 FILS D'OR (BOBINES SCULPTÉES 3D) -->
+            <div id="hud-threads-box" class="plaque-3d hud-threads-box" aria-label="3 Fils d'Or">
+              <span id="hud-threads-label" class="hud-mini-label">Fils d’Or</span>
+              <div id="hud-threads-icons" class="hud-threads-icons">
+                <span class="thread-spool alive" data-idx="0" aria-hidden="true"></span>
+                <span class="thread-spool alive" data-idx="1" aria-hidden="true"></span>
+                <span class="thread-spool alive" data-idx="2" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="plaque-3d play-progress-wrap">
+            <div id="hud-act-title" class="hud-act-title">N°1 · Passe-moi la Lune</div>
+            <div class="hud-track">
+              <div class="hud-track-line"></div>
+              <div id="hud-track-fill" class="hud-track-fill"></div>
+              <div class="hud-nodes" id="hud-nodes">
+                <span class="hud-node active" data-step="0"></span>
+                <span class="hud-node" data-step="1"></span>
+                <span class="hud-node" data-step="2"></span>
+                <span class="hud-node" data-step="3"></span>
+              </div>
+              <span class="hud-flag" aria-hidden="true">⚑</span>
+            </div>
+          </div>
+
+          <div class="plaque-3d hud-score-wrap">
+            <span id="hud-score-label" class="hud-mini-label">Score</span>
+            <span id="hud-score-value" class="hud-score-value">0</span>
+          </div>
+        </header>
+
+        <div class="hud-subrow">
+          <div id="hud-active-who" class="hud-pill-box hud-active-who">
+            <span class="slice-bg slice-pill" aria-hidden="true">
+              <span class="slice-l"></span><span class="slice-m"></span><span class="slice-r"></span>
+            </span>
+            <span id="hud-active-who-text" class="hud-pill-text">Aux commandes&nbsp;: Alma</span>
+          </div>
+
+          <div id="hud-goal-pill" class="hud-pill-box hud-goal-pill">
+            <span class="slice-bg slice-pill" aria-hidden="true">
+              <span class="slice-l"></span><span class="slice-m"></span><span class="slice-r"></span>
+            </span>
+            <span id="hud-goal-text" class="hud-pill-text">Défi&nbsp;: 4 Étoiles ou 1 Salto en vol</span>
+          </div>
+
+          <div id="hud-lives-pill" class="hud-pill-box hud-lives-pill hidden">
+            <span class="slice-bg slice-pill" aria-hidden="true">
+              <span class="slice-l"></span><span class="slice-m"></span><span class="slice-r"></span>
+            </span>
+            <span id="hud-lives-text" class="hud-pill-text">❤ 5/5 · 0</span>
+          </div>
+        </div>
+
+        <div id="hud-feedback-banner" class="hud-pill-box hud-feedback-banner hidden" aria-live="polite">
+          <span class="slice-bg slice-crimson" aria-hidden="true">
+            <span class="slice-l"></span><span class="slice-m"></span><span class="slice-r"></span>
+          </span>
+          <span id="hud-feedback-text" class="hud-pill-text">PARFAIT&nbsp;!</span>
+        </div>
+      </div>
+
+      <footer class="play-hud-bottom">
+        <!-- Bouton tactile SALTO lumineux en plein vol -->
+        <button id="btn-salto-air" class="cirque-btn cirque-btn-crimson salto-action-btn hidden" type="button">
+          <span class="slice-bg slice-crimson" aria-hidden="true">
+            <span class="slice-l"></span><span class="slice-m"></span><span class="slice-r"></span>
+          </span>
+          <span id="txt-salto-btn" class="btn-label btn-label-sm">★ SALTO ! ★</span>
+        </button>
+
+        <div class="hud-pill-box figure-cartouche">
+          <span class="slice-bg slice-pill" aria-hidden="true">
+            <span class="slice-l"></span><span class="slice-m"></span><span class="slice-r"></span>
+          </span>
+          <div class="figure-cartouche-inner">
+            <span id="hud-next-figure-label" class="figure-kicker">Prochaine figure&nbsp;:</span>
+            <span id="hud-figure-name" class="figure-title">Saisir sa main</span>
+          </div>
+        </div>
+
+        <div class="timing-hud-stack">
+          <div id="hud-combo-row" class="plaque-3d combo-steps-row" aria-live="polite">
+            <span id="hud-combo-label" class="combo-steps-label">Figure 1/1</span>
+            <div id="hud-combo-dots" class="combo-steps-dots" aria-hidden="true"></div>
+          </div>
+
+          <div id="hud-control-hint" class="control-hint">Clique dans le VERT pour t’élancer&nbsp;!</div>
+
+          <!-- BARRE ROUGE-VERT-ROUGE DANS SON BOÎTIER 3D -->
+          <div id="timing-gauge-shell" class="timing-gauge-shell" aria-hidden="true">
+            <div class="timing-gauge-inner">
+              <div class="timing-gauge-track">
+                <div id="timing-gauge-green" class="timing-gauge-green">
+                  <div id="timing-gauge-perfect" class="timing-gauge-perfect"></div>
+                </div>
+                <div class="timing-gauge-gloss"></div>
+              </div>
+              <div id="timing-gauge-cursor" class="timing-gauge-cursor"></div>
+            </div>
+            <div class="timing-gauge-frame-3d"></div>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- MODALE AFFICHES DE TOURNÉE (100 NUMÉROS — CADRE ROYAL ÉPAIS 3D) -->
+    <div id="modal-posters" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-panel modal-panel-posters">
+        <div class="modal-inner">
+          <h2 id="posters-title" class="modal-title">Affiches de tournée</h2>
+          <p id="posters-subtitle" class="modal-subtitle">Grande Tournée — 100 Numéros jouables</p>
+
+          <div id="posters-tabs" class="posters-tabs" role="tablist"></div>
+          <div id="posters-grid" class="posters-grid"></div>
+
+          <div class="modal-actions">
+            <button id="btn-posters-close" class="cirque-btn cirque-btn-navy cirque-btn-modal" type="button">
+              <span class="slice-bg slice-navy" aria-hidden="true">
+                <span class="slice-l"></span><span class="slice-m"></span><span class="slice-r"></span>
+              </span>
+              <span class="btn-label btn-label-sm" id="txt-posters-close">Fermer</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODALE RÉGLAGES (CADRE ROYAL ÉPAIS 3D + 31 LANGUES) -->
+    <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-panel">
+        <div class="modal-inner">
+          <h2 id="settings-title" class="modal-title">Réglages du spectacle</h2>
+
+          <div class="settings-list">
+            <label class="plaque-3d setting-row">
+              <div class="setting-texts">
+                <span id="lbl-comfort" class="setting-name">Mode confort</span>
+                <span id="desc-comfort" class="setting-desc">Zone verte +30&nbsp;% plus large et curseur plus doux</span>
+              </div>
+              <input id="chk-comfort" type="checkbox" class="cirque-toggle" />
+            </label>
+
+            <label class="plaque-3d setting-row">
+              <div class="setting-texts">
+                <span id="lbl-reduced" class="setting-name">Mouvement réduit</span>
+                <span id="desc-reduced" class="setting-desc">Atténue les oscillations de caméra et confettis</span>
+              </div>
+              <input id="chk-reduced" type="checkbox" class="cirque-toggle" />
+            </label>
+
+            <label class="plaque-3d setting-row">
+              <div class="setting-texts">
+                <span id="lbl-mute" class="setting-name">Mode sans son</span>
+                <span id="desc-mute" class="setting-desc">Coupe les bruitages tout en gardant les repères visuels</span>
+              </div>
+              <input id="chk-mute" type="checkbox" class="cirque-toggle" />
+            </label>
+
+            <div class="plaque-3d setting-row">
+              <div class="setting-texts">
+                <span id="lbl-lang" class="setting-name">Langue (31)</span>
+              </div>
+              <select id="sel-lang" class="cirque-lang-select" aria-label="Langue"></select>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button id="btn-settings-close" class="cirque-btn cirque-btn-crimson cirque-btn-modal" type="button">
+              <span class="slice-bg slice-crimson" aria-hidden="true">
+                <span class="slice-l"></span><span class="slice-m"></span><span class="slice-r"></span>
+              </span>
+              <span class="btn-label btn-label-sm" id="txt-settings-close">Fermer</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODALE PLAYLIST MUSIQUES (CADRE ROYAL ÉPAIS 3D) -->
+    <div id="modal-playlist" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-panel">
+        <div class="modal-inner">
+          <img class="modal-crest-img" src="assets/ui/v3_trophy_crest.webp" alt="" aria-hidden="true" />
+          <h2 id="playlist-title" class="modal-title">Programme musical</h2>
+          <div class="plaque-3d playlist-card">
+            <div class="playlist-track-name" id="playlist-track-name">Ouverture sous la Lune (Chapiteau)</div>
+            <div class="playlist-track-state" id="playlist-track-state">Public & bruitages de piste actifs</div>
+          </div>
+          <p id="playlist-note" class="modal-note">Ambiance acoustique de piste & applaudissements du public actifs. Le jeu reste 100&nbsp;% jouable en mode sans son.</p>
+          <div class="modal-actions">
+            <button id="btn-playlist-close" class="cirque-btn cirque-btn-crimson cirque-btn-modal" type="button">
+              <span class="slice-bg slice-crimson" aria-hidden="true">
+                <span class="slice-l"></span><span class="slice-m"></span><span class="slice-r"></span>
+              </span>
+              <span class="btn-label btn-label-sm" id="txt-playlist-close">Fermer</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODALE ENTRACTE / PAUSE (CADRE ROYAL ÉPAIS 3D) -->
+    <div id="modal-pause" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-panel">
+        <div class="modal-inner modal-inner-centered">
+          <h2 id="pause-title" class="modal-title">Entracte</h2>
+          <div class="modal-actions modal-actions-stack">
+            <button id="btn-pause-resume" class="cirque-btn cirque-btn-crimson cirque-btn-modal" type="button">
+              <span class="slice-bg slice-crimson" aria-hidden="true">
+                <span class="slice-l"></span><span class="slice-m"></span><span class="slice-r"></span>
+              </span>
+              <span class="btn-label btn-label-sm" id="txt-pause-resume">Reprendre le numéro</span>
+            </button>
+            <button id="btn-pause-restart" class="cirque-btn cirque-btn-navy cirque-btn-modal" type="button">
+              <span class="slice-bg slice-navy" aria-hidden="true">
+                <span class="slice-l"></span><span class="slice-m"></span><span class="slice-r"></span>
+              </span>
+              <span class="btn-label btn-label-sm" id="txt-pause-restart">Recommencer le numéro</span>
+            </button>
+            <button id="btn-pause-settings" class="cirque-btn cirque-btn-navy cirque-btn-modal" type="button">
+              <span class="slice-bg slice-navy" aria-hidden="true">
+                <span class="slice-l"></span><span class="slice-m"></span><span class="slice-r"></span>
+              </span>
+              <span class="btn-label btn-label-sm" id="txt-pause-settings">Réglages</span>
+            </button>
+            <button id="btn-pause-home" class="cirque-btn cirque-btn-navy cirque-btn-modal" type="button">
+              <span class="slice-bg slice-navy" aria-hidden="true">
+                <span class="slice-l"></span><span class="slice-m"></span><span class="slice-r"></span>
+              </span>
+              <span class="btn-label btn-label-sm" id="txt-pause-home">Retour au programme</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODALE SALUT FINAL / VICTOIRE — GRAND CADRE ROYAL 3D, COUPE OR & 3 GROSSES ÉTOILES 3D -->
+    <div id="modal-victory" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-panel modal-panel-victory">
+        <div class="modal-inner">
+          <div class="victory-header-festive">
+            <img class="victory-trophy-img" src="assets/ui/v3_trophy_crest.webp" alt="" aria-hidden="true" />
+            <h2 id="victory-title" class="modal-title">Bravo au duo&nbsp;!</h2>
+            <p id="victory-sub" class="modal-subtitle">N°1 «&nbsp;Passe-moi la Lune&nbsp;»</p>
+          </div>
+
+          <div id="victory-stars" class="victory-stars" aria-label="Étoiles obtenues">
+            <span class="star-medal-3d earned" data-star="0" aria-hidden="true"></span>
+            <span class="star-medal-3d star-medal-center earned" data-star="1" aria-hidden="true"></span>
+            <span class="star-medal-3d earned" data-star="2" aria-hidden="true"></span>
+          </div>
+
+          <div class="victory-stats">
+            <div class="plaque-3d stat-line"><span id="lbl-stat-score">Score du spectacle</span><strong id="val-stat-score">0</strong></div>
+            <div class="plaque-3d stat-line"><span id="lbl-stat-time">Durée du numéro</span><strong id="val-stat-time">0 s</strong></div>
+            <div class="plaque-3d stat-line"><span id="lbl-stat-catches">Prises & Saltos</span><strong id="val-stat-catches">0</strong></div>
+            <div class="plaque-3d stat-line"><span id="lbl-stat-falls">Fils d’Or rompus</span><strong id="val-stat-falls">0 / 3</strong></div>
+            <div class="plaque-3d stat-line"><span id="lbl-stat-goal">Défi du gala</span><strong id="val-stat-goal">Réussi ★</strong></div>
+            <div class="plaque-3d stat-line"><span id="lbl-stat-coins">Pièces gagnées</span><strong id="val-stat-coins">+25</strong></div>
+          </div>
+
+          <div class="modal-actions modal-actions-stack">
+            <button id="btn-victory-next" class="cirque-btn cirque-btn-crimson cirque-btn-modal" type="button">
+              <span class="slice-bg slice-crimson" aria-hidden="true">
+                <span class="slice-l"></span><span class="slice-m"></span><span class="slice-r"></span>
+              </span>
+              <span class="btn-label btn-label-sm" id="txt-victory-next">Numéro suivant</span>
+            </button>
+            <button id="btn-victory-replay" class="cirque-btn cirque-btn-navy cirque-btn-modal" type="button">
+              <span class="slice-bg slice-navy" aria-hidden="true">
+                <span class="slice-l"></span><span class="slice-m"></span><span class="slice-r"></span>
+              </span>
+              <span class="btn-label btn-label-sm" id="txt-victory-replay">Rejouer le numéro</span>
+            </button>
+            <button id="btn-victory-home" class="cirque-btn cirque-btn-navy cirque-btn-modal" type="button">
+              <span class="slice-bg slice-navy" aria-hidden="true">
+                <span class="slice-l"></span><span class="slice-m"></span><span class="slice-r"></span>
+              </span>
+              <span class="btn-label btn-label-sm" id="txt-victory-home">Retour au programme</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODALE DÉFAITE — 3 FILS D'OR ROMPUS (CADRE ROYAL ÉPAIS 3D) -->
+    <div id="modal-defeat" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-panel modal-panel-defeat">
+        <div class="modal-inner modal-inner-centered">
+          <div class="defeat-threads-broken" aria-hidden="true">
+            <span class="thread-spool broken"></span>
+            <span class="thread-spool broken"></span>
+            <span class="thread-spool broken"></span>
+          </div>
+          <h2 id="defeat-title" class="modal-title">Le Fil s’est rompu…</h2>
+          <p id="defeat-sub" class="modal-subtitle">Les 3 Fils d’Or ont cédé — le filet a protégé le duo</p>
+
+          <div class="victory-stats">
+            <div class="plaque-3d stat-line"><span id="lbl-def-score">Score du spectacle</span><strong id="val-def-score">0</strong></div>
+            <div class="plaque-3d stat-line"><span id="lbl-def-catches">Prises & Saltos</span><strong id="val-def-catches">0</strong></div>
+            <div class="plaque-3d stat-line"><span id="lbl-def-falls">Fils d’Or rompus</span><strong id="val-def-falls">3 / 3</strong></div>
+            <div class="plaque-3d stat-line"><span id="lbl-def-lives">Vies restantes</span><strong id="val-def-lives">❤ 5/5</strong></div>
+            <div class="plaque-3d stat-line"><span id="lbl-def-coins">Pièces gagnées</span><strong id="val-def-coins">0</strong></div>
+          </div>
+
+          <div class="modal-actions modal-actions-stack">
+            <button id="btn-defeat-replay" class="cirque-btn cirque-btn-crimson cirque-btn-modal" type="button">
+              <span class="slice-bg slice-crimson" aria-hidden="true">
+                <span class="slice-l"></span><span class="slice-m"></span><span class="slice-r"></span>
+              </span>
+              <span class="btn-label btn-label-sm" id="txt-defeat-replay">Rejouer le numéro</span>
+            </button>
+            <button id="btn-defeat-home" class="cirque-btn cirque-btn-navy cirque-btn-modal" type="button">
+              <span class="slice-bg slice-navy" aria-hidden="true">
+                <span class="slice-l"></span><span class="slice-m"></span><span class="slice-r"></span>
+              </span>
+              <span class="btn-label btn-label-sm" id="txt-defeat-home">Retour au programme</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODALE 5 VIES DÈS LE N°5 (FAÇON CANDY CRUSH — GRAND CADRE ROYAL SCULPTÉ 3D) -->
+    <div id="modal-lives" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-panel modal-panel-lives">
+        <div class="modal-inner modal-inner-lives">
+          <div class="lives-header">
+            <h2 id="lives-title" class="modal-title">Plus de vies&nbsp;!</h2>
+            <p id="lives-sub" class="modal-subtitle">5 vies dès le N°5. Recharge pour repartir&nbsp;:</p>
+          </div>
+
+          <div id="lives-hearts-row" class="lives-hearts-row" aria-label="Vies restantes">
+            <span class="life-heart-3d alive" data-heart="0" aria-hidden="true">❤</span>
+            <span class="life-heart-3d alive" data-heart="1" aria-hidden="true">❤</span>
+            <span class="life-heart-3d alive" data-heart="2" aria-hidden="true">❤</span>
+            <span class="life-heart-3d alive" data-heart="3" aria-hidden="true">❤</span>
+            <span class="life-heart-3d alive" data-heart="4" aria-hidden="true">❤</span>
+          </div>
+
+          <div class="victory-stats lives-info-cards">
+            <div class="plaque-3d stat-line">
+              <span id="lives-timer-label">Prochaine vie dans</span>
+              <strong id="lives-timer-value">05:00</strong>
+            </div>
+            <div class="plaque-3d stat-line">
+              <span id="lives-coins-label">Tes pièces</span>
+              <strong id="lives-coins-value">0</strong>
+            </div>
+          </div>
+
+          <p id="lives-status-msg" class="lives-status-msg hidden" aria-live="polite"></p>
+
+          <div class="modal-actions modal-actions-stack lives-actions-stack">
+            <button id="btn-lives-gift" class="cirque-btn cirque-btn-crimson cirque-btn-modal" type="button">
+              <span class="slice-bg slice-crimson" aria-hidden="true">
+                <span class="slice-l"></span><span class="slice-m"></span><span class="slice-r"></span>
+              </span>
+              <span class="btn-label btn-label-sm" id="txt-lives-gift">🎁 Cadeau du jour · 30 min ∞</span>
+            </button>
+            <button id="btn-lives-buy1" class="cirque-btn cirque-btn-navy cirque-btn-modal" type="button">
+              <span class="slice-bg slice-navy" aria-hidden="true">
+                <span class="slice-l"></span><span class="slice-m"></span><span class="slice-r"></span>
+              </span>
+              <span class="btn-label btn-label-sm" id="txt-lives-buy1">+1 ❤ · 25 pièces</span>
+            </button>
+            <button id="btn-lives-buy2h" class="cirque-btn cirque-btn-navy cirque-btn-modal" type="button">
+              <span class="slice-bg slice-navy" aria-hidden="true">
+                <span class="slice-l"></span><span class="slice-m"></span><span class="slice-r"></span>
+              </span>
+              <span class="btn-label btn-label-sm" id="txt-lives-buy2h">Pass 2 h ∞ · 350 pièces</span>
+            </button>
+            <button id="btn-lives-close" class="cirque-btn cirque-btn-navy cirque-btn-modal" type="button">
+              <span class="slice-bg slice-navy" aria-hidden="true">
+                <span class="slice-l"></span><span class="slice-m"></span><span class="slice-r"></span>
+              </span>
+              <span class="btn-label btn-label-sm" id="txt-lives-close">Fermer</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+  <script src="stores.js" data-ios="id6846617461" data-play="com.contegames.cirquedudernierfil" data-jeu="cirquedudernierfil"></script>
+</body>
+</html>
