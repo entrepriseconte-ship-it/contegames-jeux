@@ -9,8 +9,8 @@
 - Les jeux de décembre (dossiers D:\ARCHIVES_C_CALIGULA\JEUX_VALIDES_13_12\<Jeu>\appli_iphone\ios\App) sont des applis Capacitor = déjà du HTML/JS : leur dossier web (www / dist / public) tourne presque tel quel dans un navigateur. Ce sont les plus faciles.
 - Jeux Unity (Caligula vs Gladiators, Sauve qui Flèche!/Arrow Escape, et autres projets Unity) : il faut un build WebGL, lourd.
 
-## Où mettre les jeux (proposé, à valider par Anthony)
-Un dépôt GitHub séparé et public « contegames-jeux » publié par GitHub Pages (gratuit), un dossier par jeu : /<cle-du-jeu>/index.html.
+## Où mettre les jeux (validé par Anthony le 31/12)
+Dépôt public entrepriseconte-ship-it/contegames-jeux (celui-ci) publié par GitHub Pages (gratuit), un dossier par jeu : /<cle-du-jeu>/index.html.
 Si ce dépôt approche 900 Mo : un 2e dépôt « contegames-jeux-2 ». Le site contegames.com garde ses pages et met juste le bouton « Jouer gratuitement » vers le jeu.
 
 ## Règles pour chaque jeu (obligatoires)
