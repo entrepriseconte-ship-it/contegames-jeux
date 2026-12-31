@@ -1,0 +1,56 @@
+{
+    "pendingGeminiLyria":  false,
+    "tracks":  [
+                   {
+                       "title":  "Confettis \u0026 Cuivres",
+                       "file":  "assets/audio/music/01_accueil_fete_foraine.mp3",
+                       "id":  "01_accueil_fete_foraine",
+                       "src":  "assets/audio/music/01_accueil_fete_foraine.mp3"
+                   },
+                   {
+                       "title":  "Têtes Farceuses",
+                       "file":  "assets/audio/music/02_tetes_farceuses.mp3",
+                       "id":  "02_tetes_farceuses",
+                       "src":  "assets/audio/music/02_tetes_farceuses.mp3"
+                   },
+                   {
+                       "title":  "Sprint des 9 Trous",
+                       "file":  "assets/audio/music/03_sprint_9_trous.mp3",
+                       "id":  "03_sprint_9_trous",
+                       "src":  "assets/audio/music/03_sprint_9_trous.mp3"
+                   },
+                   {
+                       "title":  "Jardin Fou",
+                       "file":  "assets/audio/music/04_jardin_fou.mp3",
+                       "id":  "04_jardin_fou",
+                       "src":  "assets/audio/music/04_jardin_fou.mp3"
+                   },
+                   {
+                       "title":  "Cirque Délirant",
+                       "file":  "assets/audio/music/05_cirque_delirant.mp3",
+                       "id":  "05_cirque_delirant",
+                       "src":  "assets/audio/music/05_cirque_delirant.mp3"
+                   },
+                   {
+                       "title":  "Manège Emballé",
+                       "file":  "assets/audio/music/06_piege_malin.mp3",
+                       "id":  "06_piege_malin",
+                       "src":  "assets/audio/music/06_piege_malin.mp3"
+                   },
+                   {
+                       "title":  "Boss des Auto-Tamponneuses",
+                       "file":  "assets/audio/music/07_boss_4_trous.mp3",
+                       "id":  "07_boss_4_trous",
+                       "src":  "assets/audio/music/07_boss_4_trous.mp3"
+                   },
+                   {
+                       "title":  "Parade de la Victoire",
+                       "file":  "assets/audio/music/08_fievre_victoire.mp3",
+                       "id":  "08_fievre_victoire",
+                       "src":  "assets/audio/music/08_fievre_victoire.mp3"
+                   }
+               ],
+    "updatedAt":  "2026-12-05T12:08:24.033Z",
+    "count":  8,
+    "shuffleNoRepeat":  true
+}

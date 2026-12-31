@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://contegames.com/colonnesdolympe/">
+  <link rel="icon" type="image/webp" href="assets/branding/app_icon_1024.webp">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#102136" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Les Colonnes d’Olympe — Conte Games Studio</title>
+  
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Dégradés or/saphir/émeraude 3D partagés (toujours rendus, jamais dans display:none) -->
+  <svg aria-hidden="true" focusable="false" style="position:fixed;width:0;height:0;overflow:hidden;pointer-events:none;">
+    <defs>
+      <linearGradient id="ico-gold-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fffbe2"/>
+        <stop offset="36%" stop-color="#f8ce5a"/>
+        <stop offset="76%" stop-color="#c9851a"/>
+        <stop offset="100%" stop-color="#7c4a08"/>
+      </linearGradient>
+      <linearGradient id="ico-poseidon-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e8fdff"/>
+        <stop offset="45%" stop-color="#6ee4ff"/>
+        <stop offset="100%" stop-color="#1484c4"/>
+      </linearGradient>
+      <linearGradient id="ico-hermes-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#dcffed"/>
+        <stop offset="50%" stop-color="#6deca8"/>
+        <stop offset="100%" stop-color="#198c54"/>
+      </linearGradient>
+      <linearGradient id="ico-ruby-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffb8ae"/>
+        <stop offset="35%" stop-color="#ff463a"/>
+        <stop offset="78%" stop-color="#b8101c"/>
+        <stop offset="100%" stop-color="#68040b"/>
+      </linearGradient>
+    </defs>
+  </svg>
+  <div id="desktop-backdrop" aria-hidden="true"></div>
+  <div id="app-frame">
+    <main id="screen-root" class="screen-root"></main>
+    <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true"></div>
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="src/app.js"></script>
+  <script src="stores.js" data-ios="id6846420361" data-play="com.contegames.colonnesdolympe" data-jeu="colonnesdolympe"></script>
+</body>
+</html>

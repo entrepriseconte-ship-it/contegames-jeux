@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://contegames.com/dominoclubriviera/">
+  <link rel="icon" type="image/webp" href="assets/icon_256.webp">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b5a5c" />
+  <title>Domino Club — Riviera 1962</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sculpted Riviera 1962 Gold & Enamel SVG Icon Sprite (ZERO native OS emojis!) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true">
+    <defs>
+      <linearGradient id="riv-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff1b8"/>
+        <stop offset="50%" stop-color="#dfb04e"/>
+        <stop offset="100%" stop-color="#96641b"/>
+      </linearGradient>
+      <linearGradient id="riv-wood" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f5ca7c"/>
+        <stop offset="55%" stop-color="#d88d3a"/>
+        <stop offset="100%" stop-color="#8c4814"/>
+      </linearGradient>
+    </defs>
+    <symbol id="ico-laurel" viewBox="0 0 28 24">
+      <path d="M4 20 Q12 16 24 4" fill="none" stroke="url(#riv-gold)" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="10" cy="14" rx="4.2" ry="2.1" transform="rotate(-38 10 14)" fill="url(#riv-gold)"/>
+      <ellipse cx="15" cy="10" rx="4" ry="2" transform="rotate(-42 15 10)" fill="url(#riv-gold)"/>
+      <ellipse cx="20" cy="6" rx="3.4" ry="1.8" transform="rotate(-45 20 6)" fill="url(#riv-gold)"/>
+      <ellipse cx="14" cy="16.5" rx="3.8" ry="1.9" transform="rotate(14 14 16.5)" fill="url(#riv-gold)"/>
+      <ellipse cx="19" cy="12.5" rx="3.6" ry="1.8" transform="rotate(10 19 12.5)" fill="url(#riv-gold)"/>
+    </symbol>
+    <symbol id="ico-club" viewBox="0 0 24 24">
+      <circle cx="9" cy="8.5" r="3.4" fill="currentColor" stroke="url(#riv-gold)" stroke-width="1"/>
+      <path d="M3.2 19.2c.4-3.4 2.7-5.2 5.8-5.2s5.4 1.8 5.8 5.2Z" fill="currentColor" stroke="url(#riv-gold)" stroke-width="1" stroke-linejoin="round"/>
+      <circle cx="16.4" cy="9.5" r="2.7" fill="currentColor" opacity="0.88"/>
+      <path d="M14.6 19.2h6.4c-.3-2.6-1.9-4.1-4.5-4.1-1 0-1.9.3-2.5.8" fill="currentColor" opacity="0.88"/>
+    </symbol>
+    <symbol id="ico-home" viewBox="0 0 24 24">
+      <path d="M3.5 11.2 L12 4 L20.5 11.2 L18.5 11.2 L18.5 19.5 L14 19.5 L14 14.5 L10 14.5 L10 19.5 L5.5 19.5 L5.5 11.2 Z" fill="currentColor" stroke="url(#riv-gold)" stroke-width="1.2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ico-wood" viewBox="0 0 24 24">
+      <rect x="3" y="6" width="18" height="12" rx="3" fill="url(#riv-wood)" stroke="#6b340e" stroke-width="1.4"/>
+      <line x1="12" y1="7.5" x2="12" y2="16.5" stroke="#4d240b" stroke-width="1.4"/>
+      <circle cx="7.5" cy="12" r="1.5" fill="#1a1009"/>
+      <circle cx="15.2" cy="9.8" r="1.3" fill="#1a1009"/>
+      <circle cx="17.8" cy="14.2" r="1.3" fill="#1a1009"/>
+    </symbol>
+    <symbol id="ico-trophy" viewBox="0 0 24 24">
+      <path d="M7 4h10v5.5a5 5 0 0 1-10 0Z" fill="url(#riv-gold)" stroke="#7c4e12" stroke-width="1.2"/>
+      <path d="M7 6H4.2a2.2 2.2 0 0 0 2.3 3.8M17 6h2.8a2.2 2.2 0 0 1-2.3 3.8" fill="none" stroke="url(#riv-gold)" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M12 14.5v3.5M8.5 19.5h7" stroke="url(#riv-gold)" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ico-bulb" viewBox="0 0 24 24">
+      <path d="M12 3.5a5.8 5.8 0 0 0-3.3 10.6c.7.5 1.1 1.2 1.1 2h4.4c0-.8.4-1.5 1.1-2A5.8 5.8 0 0 0 12 3.5Z" fill="url(#riv-gold)" stroke="#7c4e12" stroke-width="1.2"/>
+      <path d="M9.6 18.2h4.8M10.4 20.4h3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M12 1.4v1.2M4.4 6.2l1 .6M19.6 6.2l-1 .6" stroke="url(#riv-gold)" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ico-pin" viewBox="0 0 24 24">
+      <path d="M12 3a6.5 6.5 0 0 0-6.5 6.5c0 4.6 6.5 11.5 6.5 11.5s6.5-6.9 6.5-11.5A6.5 6.5 0 0 0 12 3Z" fill="url(#riv-gold)" stroke="#7a4c12" stroke-width="1.3"/>
+      <circle cx="12" cy="9.5" r="2.4" fill="#0d6268"/>
+    </symbol>
+    <symbol id="ico-star" viewBox="0 0 24 24">
+      <path d="M12 2.6l2.8 5.7 6.3.9-4.5 4.4 1.1 6.2L12 16.8 6.3 19.8l1.1-6.2-4.5-4.4 6.3-.9Z" fill="url(#riv-gold)" stroke="#7c4e12" stroke-width="1.2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ico-lock" viewBox="0 0 24 24">
+      <rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="url(#riv-gold)" stroke="#7a4c12" stroke-width="1.3"/>
+      <path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7" fill="none" stroke="#7a4c12" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="12" cy="15.3" r="1.4" fill="#4f2d08"/>
+    </symbol>
+    <symbol id="ico-history" viewBox="0 0 24 24">
+      <path d="M4.5 12a7.5 7.5 0 1 0 2.1-5.2L4.5 8.8M4.5 4.5v4.3h4.3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 8.2v4.1l2.8 1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ico-menu-bars" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ico-undo" viewBox="0 0 24 24">
+      <path d="M9 7L4 12l5 5M5 12h9.5a5 5 0 1 1 0 10H12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ico-rematch" viewBox="0 0 24 24">
+      <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9M19.5 4.5V9H15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ico-leave" viewBox="0 0 24 24">
+      <path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10M15 16l4-4-4-4M19 12H9" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ico-check" viewBox="0 0 24 24">
+      <path d="M4.5 12.5l5 5 10-10.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ico-note" viewBox="0 0 24 24">
+      <path d="M9 18V6.5l10-2v11.5" fill="none" stroke="url(#riv-gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="6.5" cy="18" r="2.5" fill="url(#riv-gold)"/>
+      <circle cx="16.5" cy="16" r="2.5" fill="url(#riv-gold)"/>
+    </symbol>
+    <symbol id="ico-token" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5" fill="url(#riv-gold)" stroke="#7b4d12" stroke-width="1.5"/>
+      <circle cx="12" cy="12" r="6.4" fill="none" stroke="#fff2bc" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+      <path d="M12 7.5l1.3 2.8 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4Z" fill="#7b4d12"/>
+    </symbol>
+    <symbol id="ico-rotate" viewBox="0 0 24 24">
+      <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M19.5 4.2V9.2H14.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ico-heart" viewBox="0 0 24 24">
+      <path d="M12 20.6l-1.3-1.2C5.6 14.9 2.5 12.1 2.5 8.5A4.9 4.9 0 0 1 7.5 3.6c1.8 0 3.5.9 4.5 2.2 1-1.3 2.7-2.2 4.5-2.2a4.9 4.9 0 0 1 5 4.9c0 3.6-3.1 6.4-8.2 10.9L12 20.6Z" fill="#d93226" stroke="url(#riv-gold)" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M6.8 7.5a2.1 2.1 0 0 1 2.2-1.4" fill="none" stroke="#ffd8c2" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ico-heart-empty" viewBox="0 0 24 24">
+      <path d="M12 20.6l-1.3-1.2C5.6 14.9 2.5 12.1 2.5 8.5A4.9 4.9 0 0 1 7.5 3.6c1.8 0 3.5.9 4.5 2.2 1-1.3 2.7-2.2 4.5-2.2a4.9 4.9 0 0 1 5 4.9c0 3.6-3.1 6.4-8.2 10.9L12 20.6Z" fill="rgba(78,44,18,0.22)" stroke="#b38236" stroke-width="1.6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ico-gift" viewBox="0 0 24 24">
+      <rect x="3.5" y="10" width="17" height="10.5" rx="2" fill="url(#riv-gold)" stroke="#6d3e0d" stroke-width="1.4"/>
+      <rect x="2.5" y="6.5" width="19" height="4" rx="1.2" fill="#e55a3c" stroke="#6d2312" stroke-width="1.3"/>
+      <line x1="12" y1="6.5" x2="12" y2="20.5" stroke="#fff3c4" stroke-width="2.2"/>
+      <path d="M12 6.5C10.5 3.6 7.5 3.4 7.5 5.2c0 1.3 2 1.3 4.5 1.3Zm0 0c1.5-2.9 4.5-3.1 4.5-1.3 0 1.3-2 1.3-4.5 1.3Z" fill="none" stroke="#fff3c4" stroke-width="1.5" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ico-video" viewBox="0 0 24 24">
+      <rect x="2.5" y="4.5" width="19" height="15" rx="3.2" fill="#4f170c" stroke="url(#riv-gold)" stroke-width="1.6"/>
+      <polygon points="10,8.2 16.8,12 10,15.8" fill="#fff1b8"/>
+    </symbol>
+    <symbol id="ico-apps" viewBox="0 0 24 24">
+      <rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="url(#riv-gold)" stroke="#6d430c" stroke-width="1.2"/>
+      <rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="url(#riv-gold)" stroke="#6d430c" stroke-width="1.2"/>
+      <rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="url(#riv-gold)" stroke="#6d430c" stroke-width="1.2"/>
+      <rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="url(#riv-gold)" stroke="#6d430c" stroke-width="1.2"/>
+    </symbol>
+  </svg>
+
+  <div id="ambient-backdrop" class="ambient-backdrop" aria-hidden="true"></div>
+
+  <div id="app-shell" class="app-shell">
+    <!-- Persistent Living Riviera Scene Backdrop + 60 FPS Ambient Light Canvas -->
+    <div id="scene-bg" class="scene-bg" aria-hidden="true"></div>
+    <div id="scene-tint" class="scene-tint" aria-hidden="true"></div>
+    <canvas id="ambiance-canvas" class="ambiance-canvas" aria-hidden="true"></canvas>
+
+    <!-- ================================================================ -->
+    <!-- SCREEN 01 : ACCUEIL 4K PIXAR (signboard_riviera_3d + btn_*.webp)  -->
+    <!-- ================================================================ -->
+    <section id="screen-home" class="screen screen-home active" aria-label="Accueil Domino Club" data-i18n-aria="app_title">
+      <header class="top-utility-row">
+        <button id="btn-home-menu" class="btn-round-enamel" type="button" aria-label="Menu" data-i18n-aria="menu">
+          <svg viewBox="0 0 24 24" class="ico-svg"><use href="#ico-menu-bars"/></svg>
+        </button>
+        <div class="top-center-pills">
+          <button id="home-lives-pill" class="lives-status-pill" type="button" aria-label="Vies et jetons" data-i18n-aria="aria_lives_tokens">
+            <svg class="ui-ico xs" aria-hidden="true"><use href="#ico-heart"/></svg>
+            <span id="home-lives-text">5/5</span>
+            <span class="pill-sep">·</span>
+            <svg class="ui-ico xs" aria-hidden="true"><use href="#ico-token"/></svg>
+            <span id="home-tokens-text">20</span>
+          </button>
+          <div id="home-music-pill" class="music-pill hidden" aria-live="polite">
+            <svg class="ui-ico sm" aria-hidden="true"><use href="#ico-note"/></svg>
+            <span id="home-music-title">Riviera 1962</span>
+          </div>
+        </div>
+        <button id="btn-home-help" class="btn-round-enamel" type="button" aria-label="Règles" data-i18n-aria="rules_title">
+          <svg viewBox="0 0 24 24" class="ico-svg"><path d="M9.5 9a2.8 2.8 0 0 1 5.4.9c0 1.8-2.4 2.2-2.4 4.1M12 17.5h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+        </button>
+      </header>
+
+      <!-- REAL 4K Wrought-Iron & Enamel Signboard (aspect-ratio 1244/630, NEVER stretched!) -->
+      <div class="signboard-hero-wrap">
+        <div class="signboard-3d-box">
+          <img src="assets/ui/signboard_riviera_3d.webp" alt="" class="signboard-3d-img" aria-hidden="true" />
+          <div class="signboard-3d-text">
+            <h1 class="signboard-main-title" data-i18n="app_title">DOMINO CLUB</h1>
+            <div class="signboard-sub-title" data-i18n="app_subtitle">RIVIERA 1962</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 4K Wood Domino Showcase resting on the Marble Café Table -->
+      <div class="home-table-showcase">
+        <canvas id="home-preview-canvas" class="home-preview-canvas" aria-label="Table de dominos en bois" data-i18n-aria="aria_wood_table"></canvas>
+      </div>
+
+      <!-- Authentic 4K Riviera Sculpted Buttons Dock (exact ~3:1 ratio!) -->
+      <div class="home-dock-v2">
+        <div class="home-primary-row">
+          <button id="btn-home-play" class="riv-btn riv-btn-coral riv-btn-hero" type="button">
+            <span class="riv-btn-inner">
+              <svg viewBox="0 0 34 22" class="hero-domino-svg" aria-hidden="true">
+                <rect x="2" y="2.5" width="30" height="17" rx="4" fill="#f7ce80" stroke="#70390f" stroke-width="1.9"/>
+                <line x1="17" y1="4.5" x2="17" y2="17.5" stroke="#d8a23d" stroke-width="2.2"/>
+                <circle cx="7.5" cy="7.5" r="1.9" fill="#1b1109"/><circle cx="12.5" cy="14.5" r="1.9" fill="#1b1109"/>
+                <circle cx="21.5" cy="7.5" r="1.9" fill="#1b1109"/><circle cx="26.5" cy="7.5" r="1.9" fill="#1b1109"/>
+                <circle cx="21.5" cy="14.5" r="1.9" fill="#1b1109"/><circle cx="26.5" cy="14.5" r="1.9" fill="#1b1109"/>
+              </svg>
+              <span data-i18n="play">JOUER</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="home-secondary-row-v2">
+          <button id="btn-home-puzzle" class="riv-btn riv-btn-turquoise riv-btn-pair" type="button">
+            <span class="riv-btn-inner">
+              <svg class="ui-ico sm" aria-hidden="true"><use href="#ico-history"/></svg>
+              <span data-i18n="daily_puzzle">Le dernier domino</span>
+            </span>
+          </button>
+          <button id="btn-home-club" class="riv-btn riv-btn-cream riv-btn-pair" type="button">
+            <span class="riv-btn-inner">
+              <svg class="ui-ico sm" aria-hidden="true"><use href="#ico-club"/></svg>
+              <span data-i18n="my_club">Mon club</span>
+            </span>
+          </button>
+        </div>
+
+        <div id="home-progress-ribbon" class="home-progress-ribbon"></div>
+
+        <a id="link-discover-apps" class="discover-apps-link" href="https://contegames.com" target="_blank" rel="noopener noreferrer">
+          <svg class="ui-ico xs" aria-hidden="true"><use href="#ico-apps"/></svg>
+          <span data-i18n="discover_apps">Découvrir nos autres applications</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SCREEN 02 : TABLE DE JEU 4K (table_riviera_4k.webp + Pixar HUD)   -->
+    <!-- ================================================================ -->
+    <section id="screen-table" class="screen screen-table" aria-label="Table de jeu" data-i18n-aria="aria_game_table">
+      <!-- Top Riviera Terrace Strip with Pixar 4K Portraits & Brass Medallions -->
+      <header class="table-scenic-header-v2">
+        <div class="table-place-strip-v2">
+          <button id="btn-table-menu" class="btn-round-enamel btn-round-sm" type="button" aria-label="Menu" data-i18n-aria="menu">
+            <svg viewBox="0 0 24 24" class="ico-svg"><use href="#ico-menu-bars"/></svg>
+          </button>
+          <div class="table-place-center">
+            <span id="table-challenge-badge" class="badge-brass-mini">Défi 1 / 100</span>
+            <span id="table-place-name" class="table-place-name">Terrasse de Villefranche-sur-Mer</span>
+          </div>
+          <button id="table-lives-pill" class="lives-status-pill lives-pill-compact" type="button" aria-label="Vies et jetons" data-i18n-aria="aria_lives_tokens">
+            <svg class="ui-ico xs" aria-hidden="true"><use href="#ico-heart"/></svg>
+            <span id="table-lives-text">5/5</span>
+            <span class="pill-sep">·</span>
+            <svg class="ui-ico xs" aria-hidden="true"><use href="#ico-token"/></svg>
+            <span id="table-tokens-text">20</span>
+          </button>
+          <button id="btn-table-club" class="btn-round-enamel btn-round-sm" type="button" aria-label="Club" data-i18n-aria="club">
+            <svg viewBox="0 0 24 24" class="ico-svg"><use href="#ico-club"/></svg>
+          </button>
+        </div>
+
+        <div class="table-scoreboard-bar-v2">
+          <div class="score-side score-player">
+            <div id="table-player-avatar" class="brass-avatar-frame"></div>
+            <div class="score-stack">
+              <span class="score-who" data-i18n="you">Toi</span>
+              <span id="score-player-val" class="score-num">0</span>
+            </div>
+          </div>
+
+          <div class="score-center-meta-v2">
+            <div id="turn-plaque" class="turn-plaque-v2">
+              <svg class="ui-ico laurel mirror" aria-hidden="true"><use href="#ico-laurel"/></svg>
+              <span id="turn-plaque-text" data-i18n="your_turn">À toi de jouer</span>
+              <svg class="ui-ico laurel" aria-hidden="true"><use href="#ico-laurel"/></svg>
+            </div>
+            <div class="score-sub-meta">
+              <span class="score-target"><svg class="ui-ico xs" aria-hidden="true"><use href="#ico-star"/></svg><strong id="score-target-val">60</strong></span>
+              <span class="meta-dot">•</span>
+              <span id="score-round-label" class="score-round">M1</span>
+            </div>
+          </div>
+
+          <div class="score-side score-opponent">
+            <div class="score-stack right">
+              <span id="table-opp-name" class="score-who">Mireille</span>
+              <span id="score-opp-val" class="score-num">0</span>
+            </div>
+            <div id="table-opp-avatar" class="brass-avatar-frame"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Carved Mahogany & Brass Framed 4K Felt Table (9-slice table_riviera_4k.webp in Canvas!) -->
+      <div class="felt-table-stage-v2">
+        <canvas id="game-canvas" class="game-canvas-v2"></canvas>
+        <div id="table-toast" class="table-toast hidden" role="status" aria-live="polite"></div>
+        <!-- Boneyard Pill floating cleanly above bottom carved mahogany rail -->
+        <div class="boneyard-pill-wrap">
+          <div id="boneyard-pill" class="boneyard-pill">
+            <svg viewBox="0 0 28 18" width="22" height="14" aria-hidden="true">
+              <rect x="1" y="2" width="26" height="14" rx="3" fill="#e8ab54" stroke="#6c3912" stroke-width="1.6"/>
+              <line x1="14" y1="3.5" x2="14" y2="14.5" stroke="#d8a23d" stroke-width="1.8"/>
+              <circle cx="7.5" cy="9" r="1.7" fill="#1a1009"/><circle cx="19" cy="6.2" r="1.5" fill="#1a1009"/><circle cx="22.5" cy="11.8" r="1.5" fill="#1a1009"/>
+            </svg>
+            <span id="boneyard-text">Pioche : 14</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Authentic Unstretched 3:1 Riviera Buttons (Piocher | ↻ Tourner | Poser | Annuler) -->
+      <footer class="table-bottom-dock-v2 table-bottom-dock-4">
+        <button id="btn-table-draw" class="riv-btn riv-btn-cream riv-btn-dock-4" type="button">
+          <span class="riv-btn-inner">
+            <svg class="ui-ico xs" aria-hidden="true"><use href="#ico-wood"/></svg>
+            <span id="btn-table-draw-label" data-i18n="draw">Piocher</span>
+          </span>
+        </button>
+        <button id="btn-table-rotate" class="riv-btn riv-btn-coral riv-btn-dock-4-accent" type="button" title="Tourner (R / clic droit)" data-i18n-title="rotate_tooltip">
+          <span class="riv-btn-inner">
+            <svg class="ui-ico xs" aria-hidden="true"><use href="#ico-rotate"/></svg>
+            <span id="btn-table-rotate-label" data-i18n="rotate">Tourner</span>
+          </span>
+        </button>
+        <button id="btn-table-play" class="riv-btn riv-btn-turquoise riv-btn-dock-4" type="button">
+          <span class="riv-btn-inner">
+            <span id="btn-table-play-label" data-i18n="place">Poser</span>
+          </span>
+        </button>
+        <button id="btn-table-undo" class="riv-btn riv-btn-cream riv-btn-dock-4" type="button">
+          <span class="riv-btn-inner">
+            <svg class="ui-ico xs" aria-hidden="true"><use href="#ico-undo"/></svg>
+            <span data-i18n="undo">Annuler</span>
+          </span>
+        </button>
+      </footer>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SCREEN 03 : LE DERNIER DOMINO (DAILY PUZZLE 4K)                  -->
+    <!-- ================================================================ -->
+    <section id="screen-puzzle" class="screen screen-puzzle" aria-label="Le dernier domino" data-i18n-aria="daily_puzzle">
+      <header class="top-utility-row compact">
+        <button id="btn-puzzle-back" class="btn-round-enamel btn-round-sm" type="button" aria-label="Accueil" data-i18n-aria="home_tab">
+          <svg viewBox="0 0 24 24" class="ico-svg"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </button>
+        <div class="puzzle-header-plaque-v2">
+          <div class="puzzle-daily-kicker">
+            <svg class="ui-ico laurel mirror" aria-hidden="true"><use href="#ico-laurel"/></svg>
+            <span id="puzzle-kicker-text" data-i18n="puzzle_daily_badge">PUZZLE QUOTIDIEN</span>
+            <span id="puzzle-num-badge">#1</span>
+            <svg class="ui-ico laurel" aria-hidden="true"><use href="#ico-laurel"/></svg>
+          </div>
+          <h2 class="puzzle-main-title" data-i18n="puzzle_title">LE DERNIER DOMINO</h2>
+          <div id="puzzle-goal-subtitle" class="puzzle-goal-subtitle">Gagne en deux poses</div>
+        </div>
+        <button id="btn-puzzle-menu" class="btn-round-enamel btn-round-sm" type="button" aria-label="Menu" data-i18n-aria="menu">
+          <svg viewBox="0 0 24 24" class="ico-svg"><use href="#ico-menu-bars"/></svg>
+        </button>
+      </header>
+
+      <div class="felt-table-stage-v2 puzzle-felt-stage">
+        <div class="open-end-badge open-end-left" aria-live="polite">
+          <span class="oe-label" data-i18n="open_end">Extrémité ouverte</span>
+          <span id="puzzle-open-left" class="oe-num">6</span>
+        </div>
+        <div class="open-end-badge open-end-right" aria-live="polite">
+          <span class="oe-label" data-i18n="open_end">Extrémité ouverte</span>
+          <span id="puzzle-open-right" class="oe-num">0</span>
+        </div>
+
+        <canvas id="puzzle-canvas" class="game-canvas-v2"></canvas>
+
+        <!-- Post-attempt Result & 1-Sentence Explanation + Step Replay -->
+        <div id="puzzle-result-card" class="puzzle-result-card hidden">
+          <div id="puzzle-result-title" class="pr-title">Coup de maître !</div>
+          <p id="puzzle-result-explain" class="pr-explain"></p>
+          <div id="puzzle-replay-steps" class="pr-replay-steps hidden"></div>
+          <div class="pr-actions">
+            <button id="btn-puzzle-replay" class="riv-btn riv-btn-cream riv-btn-mini" type="button"><span class="riv-btn-inner" data-i18n="puzzle_replay">Revoir</span></button>
+            <button id="btn-puzzle-retry" class="riv-btn riv-btn-turquoise riv-btn-mini" type="button"><span class="riv-btn-inner" data-i18n="puzzle_retry">Réessayer</span></button>
+            <button id="btn-puzzle-next" class="riv-btn riv-btn-coral riv-btn-mini" type="button"><span class="riv-btn-inner" data-i18n="puzzle_next">Suivant</span></button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="table-bottom-dock-v2 table-bottom-dock-4">
+        <button id="btn-puzzle-history" class="riv-btn riv-btn-cream riv-btn-dock-4" type="button">
+          <span class="riv-btn-inner">
+            <svg class="ui-ico xs" aria-hidden="true"><use href="#ico-history"/></svg>
+            <span data-i18n="history">Historique</span>
+          </span>
+        </button>
+        <button id="btn-puzzle-rotate" class="riv-btn riv-btn-coral riv-btn-dock-4-accent" type="button">
+          <span class="riv-btn-inner">
+            <svg class="ui-ico xs" aria-hidden="true"><use href="#ico-rotate"/></svg>
+            <span data-i18n="rotate">Tourner</span>
+          </span>
+        </button>
+        <button id="btn-puzzle-place" class="riv-btn riv-btn-turquoise riv-btn-dock-4" type="button">
+          <span class="riv-btn-inner">
+            <span data-i18n="place">Poser</span>
+          </span>
+        </button>
+        <button id="btn-puzzle-hint" class="riv-btn riv-btn-cream riv-btn-dock-4" type="button">
+          <span class="riv-btn-inner">
+            <svg class="ui-ico xs" aria-hidden="true"><use href="#ico-bulb"/></svg>
+            <span data-i18n="hint">Indice</span>
+          </span>
+        </button>
+      </footer>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SCREEN 04 : LE CLUB (framed inside REAL frame_riviera_modal.webp) -->
+    <!-- ================================================================ -->
+    <section id="screen-club" class="screen screen-club" aria-label="Mon club et les habitués" data-i18n-aria="my_club">
+      <header class="top-utility-row compact">
+        <button id="btn-club-back" class="btn-round-enamel btn-round-sm" type="button" aria-label="Accueil" data-i18n-aria="home_tab">
+          <svg viewBox="0 0 24 24" class="ico-svg"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </button>
+        <div class="mini-club-header-sign">
+          <span class="mini-sign-top" data-i18n="my_club">MON CLUB</span>
+          <span class="mini-sign-sub" data-i18n="app_subtitle">Riviera 1962</span>
+        </div>
+        <button id="btn-club-menu" class="btn-round-enamel btn-round-sm" type="button" aria-label="Menu" data-i18n-aria="menu">
+          <svg viewBox="0 0 24 24" class="ico-svg"><use href="#ico-menu-bars"/></svg>
+        </button>
+      </header>
+
+      <!-- Real Carved Walnut & Sunburst Brass Modal Frame (strict 792/1108 ratio!) -->
+      <div class="riviera-frame-stage">
+        <div class="riviera-frame-box">
+          <img src="assets/ui/frame_riviera_modal.webp" alt="" class="riviera-frame-img" aria-hidden="true" />
+          <div class="riviera-frame-content club-frame-content">
+            <!-- 3 Compact Sculpted Tabs inside the Cream Linen Parchment -->
+            <nav class="club-tabs-row-v2" role="tablist">
+              <button class="club-tab-v2 active" data-club-tab="regulars" type="button">
+                <svg class="ui-ico xs" aria-hidden="true"><use href="#ico-club"/></svg>
+                <span data-i18n="regulars_tab">Habitués</span>
+              </button>
+              <button class="club-tab-v2" data-club-tab="woods" type="button">
+                <svg class="ui-ico xs" aria-hidden="true"><use href="#ico-wood"/></svg>
+                <span data-i18n="woods_tab">Bois</span>
+              </button>
+              <button class="club-tab-v2" data-club-tab="challenges" type="button">
+                <svg class="ui-ico xs" aria-hidden="true"><use href="#ico-trophy"/></svg>
+                <span data-i18n="challenges_tab">Défis 1–100</span>
+              </button>
+            </nav>
+
+            <!-- TAB A: LES HABITUÉS (100 Unique Pixar Opponents Carousel) -->
+            <div id="club-panel-regulars" class="club-panel active">
+              <div class="chapter-jump-bar" id="regulars-chapter-bar">
+                <button class="chapter-pill active" data-jump="1" type="button">1–20</button>
+                <button class="chapter-pill" data-jump="21" type="button">21–40</button>
+                <button class="chapter-pill" data-jump="41" type="button">41–60</button>
+                <button class="chapter-pill" data-jump="61" type="button">61–80</button>
+                <button class="chapter-pill" data-jump="81" type="button">81–100</button>
+              </div>
+
+              <div class="regulars-stage-v2">
+                <button id="btn-opp-prev" class="btn-round-enamel btn-round-sm carousel-arrow" type="button" aria-label="Précédent" data-i18n-aria="aria_prev">‹</button>
+                <div class="regular-portrait-showcase">
+                  <div id="club-opp-portrait" class="club-portrait-frame-v2"></div>
+                  <div id="club-opp-rank-badge" class="club-rank-badge">#1 / 100</div>
+                </div>
+                <button id="btn-opp-next" class="btn-round-enamel btn-round-sm carousel-arrow" type="button" aria-label="Suivant" data-i18n-aria="aria_next">›</button>
+              </div>
+
+              <div class="regular-bio-parchment">
+                <div id="club-opp-name" class="regular-name-v2">Mireille</div>
+                <div id="club-opp-tagline" class="regular-tagline-v2">Elle aime fermer le jeu.</div>
+                <div class="regular-meta-line-v2">
+                  <span id="club-opp-place" class="inline-meta"><svg class="ui-ico xs" aria-hidden="true"><use href="#ico-pin"/></svg><span>Terrasse de Villefranche-sur-Mer</span></span>
+                  <span id="club-opp-stats" class="inline-meta"><svg class="ui-ico xs" aria-hidden="true"><use href="#ico-star"/></svg><span>0 V · 0 D</span></span>
+                </div>
+              </div>
+
+              <div class="club-cta-wrap-v2">
+                <button id="btn-sit-at-table" class="riv-btn riv-btn-coral riv-btn-frame-cta" type="button">
+                  <span class="riv-btn-inner">
+                    <span data-i18n="sit_at_table">S’asseoir à sa table</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <!-- TAB B: COFFRETS BOIS (4 Pure Wood Essences) -->
+            <div id="club-panel-woods" class="club-panel">
+              <div id="woods-grid" class="woods-grid-v2"></div>
+            </div>
+
+            <!-- TAB C: 100 DÉFIS / 100 PAYSAGES -->
+            <div id="club-panel-challenges" class="club-panel">
+              <div id="challenges-list" class="challenges-list-v2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SCREEN 05 : RÉSULTAT & REVANCHE (frame_riviera_modal + btn_*.webp)-->
+    <!-- ================================================================ -->
+    <section id="screen-result" class="screen screen-result" aria-label="Résultat du match" data-i18n-aria="aria_match_result">
+      <header class="top-utility-row compact">
+        <button id="btn-result-menu" class="btn-round-enamel btn-round-sm" type="button" aria-label="Menu" data-i18n-aria="menu">
+          <svg viewBox="0 0 24 24" class="ico-svg"><use href="#ico-menu-bars"/></svg>
+        </button>
+        <div class="mini-club-header-sign">
+          <span class="mini-sign-top" data-i18n="app_title">DOMINO CLUB</span>
+          <span class="mini-sign-sub" data-i18n="app_subtitle">Riviera 1962</span>
+        </div>
+        <button id="btn-result-settings" class="btn-round-enamel btn-round-sm" type="button" aria-label="Options" data-i18n-aria="aria_options">
+          <svg viewBox="0 0 24 24" class="ico-svg"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <div class="riviera-frame-stage">
+        <div class="riviera-frame-box">
+          <img src="assets/ui/frame_riviera_modal.webp" alt="" class="riviera-frame-img" aria-hidden="true" />
+          <div class="riviera-frame-content result-frame-content">
+            <div class="result-head-v2">
+              <div id="result-banner" class="result-title-v2">
+                <svg class="ui-ico laurel mirror" aria-hidden="true"><use href="#ico-laurel"/></svg>
+                <span id="result-banner-text" data-i18n="match_won">MATCH GAGNÉ</span>
+                <svg class="ui-ico laurel" aria-hidden="true"><use href="#ico-laurel"/></svg>
+              </div>
+              <div id="result-score-pill" class="result-score-sub">Toi 64 • Mireille 52</div>
+              <div id="result-tokens-pill" class="result-tokens-badge">
+                <svg class="ui-ico xs" aria-hidden="true"><use href="#ico-token"/></svg>
+                <span id="result-tokens-text">+60 jetons club</span>
+              </div>
+            </div>
+
+            <!-- Pixar Opponent Medallion + Authentic Paper Score Ticket -->
+            <div class="result-body-split">
+              <div class="result-opp-col">
+                <div id="result-opp-portrait" class="result-portrait-frame-v2"></div>
+                <div id="result-place-caption" class="result-place-caption-v2">Terrasse de Villefranche-sur-Mer</div>
+              </div>
+
+              <div class="paper-score-ticket-v2" aria-label="Ticket de score" data-i18n-aria="score_ticket">
+                <div class="ticket-header" data-i18n="score_ticket">Score</div>
+                <div class="ticket-cols-head">
+                  <span data-i18n="you">Toi</span>
+                  <span id="ticket-opp-name">Mireille</span>
+                </div>
+                <div id="ticket-rows" class="ticket-rows"></div>
+              </div>
+            </div>
+
+            <!-- Sculpted Riviera Buttons Stack (REVANCHE coral | SUIVANT turquoise + QUITTER cream) -->
+            <div class="result-actions-v2">
+              <button id="btn-result-rematch" class="riv-btn riv-btn-coral riv-btn-frame-cta" type="button">
+                <span class="riv-btn-inner">
+                  <svg class="ui-ico sm" aria-hidden="true"><use href="#ico-rematch"/></svg>
+                  <span data-i18n="rematch">REVANCHE</span>
+                </span>
+              </button>
+              <div class="result-sub-pair">
+                <button id="btn-result-next" class="riv-btn riv-btn-turquoise" type="button">
+                  <span class="riv-btn-inner">
+                    <span data-i18n="next_challenge">Défi suivant</span>
+                  </span>
+                </button>
+                <button id="btn-result-leave" class="riv-btn riv-btn-cream" type="button">
+                  <span class="riv-btn-inner">
+                    <span data-i18n="leave_table">Quitter la table</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SCULPTED OVERLAY MODALS (ALL framed in frame_riviera_modal.webp!) -->
+    <!-- ================================================================ -->
+    <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <!-- Menu & Settings Modal -->
+      <div id="modal-menu" class="riviera-modal-wrap hidden">
+        <div class="riviera-frame-box modal-frame-box">
+          <img src="assets/ui/frame_riviera_modal.webp" alt="" class="riviera-frame-img" aria-hidden="true" />
+          <div class="riviera-frame-content modal-inner-scroll">
+            <div class="modal-heading-v2" data-i18n="menu">Menu</div>
+            <div class="modal-body-stack">
+              <label class="toggle-row">
+                <span data-i18n="music_label">Musique cubaine</span>
+                <input id="opt-music" type="checkbox" checked />
+              </label>
+              <label class="toggle-row">
+                <span data-i18n="sfx_label">Bruits du bois</span>
+                <input id="opt-sfx" type="checkbox" checked />
+              </label>
+              <label class="toggle-row">
+                <span data-i18n="digits_label">Chiffres discrets</span>
+                <input id="opt-digits" type="checkbox" />
+              </label>
+              <label class="toggle-row">
+                <span data-i18n="help_label">Aide : dominos jouables</span>
+                <input id="opt-help" type="checkbox" />
+              </label>
+              <label class="select-row">
+                <span data-i18n="language_label">Langue</span>
+                <select id="opt-lang" class="sculpted-select"></select>
+              </label>
+              <div class="modal-btn-pair">
+                <button id="btn-open-rules" class="riv-btn riv-btn-turquoise riv-btn-mini" type="button"><span class="riv-btn-inner" data-i18n="rules_title">Règles</span></button>
+                <button id="btn-menu-home" class="riv-btn riv-btn-cream riv-btn-mini" type="button"><span class="riv-btn-inner" data-i18n="home_tab">Accueil</span></button>
+              </div>
+              <button id="btn-close-menu" class="riv-btn riv-btn-coral riv-btn-frame-sub" type="button"><span class="riv-btn-inner" data-i18n="close">Fermer</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rules Modal -->
+      <div id="modal-rules" class="riviera-modal-wrap hidden">
+        <div class="riviera-frame-box modal-frame-box">
+          <img src="assets/ui/frame_riviera_modal.webp" alt="" class="riviera-frame-img" aria-hidden="true" />
+          <div class="riviera-frame-content modal-inner-scroll">
+            <div class="modal-heading-v2" data-i18n="rules_title">Règles de la table</div>
+            <div class="modal-body-stack">
+              <p class="rules-text" data-i18n="rules_body"></p>
+              <p class="rules-controls-hint" data-i18n="controls_hint">Clic / glisser-déposer · ↻ Tourner (bouton, clic droit, touche R ou re-clic) · 1/2 côté gauche/droite · D piocher · U annuler.</p>
+              <button id="btn-close-rules" class="riv-btn riv-btn-coral riv-btn-frame-sub" type="button"><span class="riv-btn-inner" data-i18n="close">Fermer</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Intermediate Round Summary Modal -->
+      <div id="modal-round" class="riviera-modal-wrap hidden">
+        <div class="riviera-frame-box modal-frame-box">
+          <img src="assets/ui/frame_riviera_modal.webp" alt="" class="riviera-frame-img" aria-hidden="true" />
+          <div class="riviera-frame-content modal-inner-scroll">
+            <div id="modal-round-title" class="modal-heading-v2">MANCHE GAGNÉE</div>
+            <div class="modal-body-stack">
+              <p id="modal-round-detail" class="round-detail-text"></p>
+              <div id="modal-round-scores" class="round-scores-summary"></div>
+              <button id="btn-continue-round" class="riv-btn riv-btn-coral riv-btn-frame-cta" type="button"><span class="riv-btn-inner" data-i18n="continue_round">Manche suivante</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Puzzle History Modal -->
+      <div id="modal-history" class="riviera-modal-wrap hidden">
+        <div class="riviera-frame-box modal-frame-box">
+          <img src="assets/ui/frame_riviera_modal.webp" alt="" class="riviera-frame-img" aria-hidden="true" />
+          <div class="riviera-frame-content modal-inner-scroll">
+            <div class="modal-heading-v2" data-i18n="history">Historique</div>
+            <div id="puzzle-history-list" class="puzzle-history-list"></div>
+            <button id="btn-close-history" class="riv-btn riv-btn-coral riv-btn-frame-sub" type="button"><span class="riv-btn-inner" data-i18n="close">Fermer</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wise Ad Sponsor Card (only triggered per strict GDD rules) -->
+      <div id="modal-ad" class="riviera-modal-wrap hidden">
+        <div class="riviera-frame-box modal-frame-box">
+          <img src="assets/ui/frame_riviera_modal.webp" alt="" class="riviera-frame-img" aria-hidden="true" />
+          <div class="riviera-frame-content modal-inner-scroll">
+            <div id="modal-ad-title" class="modal-heading-v2">Domino Club — Riviera 1962</div>
+            <div class="modal-body-stack">
+              <p id="modal-ad-text" class="rules-text"></p>
+              <div class="modal-btn-pair">
+                <button id="btn-ad-cancel" class="riv-btn riv-btn-cream riv-btn-mini hidden" type="button"><span class="riv-btn-inner" data-i18n="close">Fermer</span></button>
+                <button id="btn-ad-confirm" class="riv-btn riv-btn-coral riv-btn-mini" type="button"><span class="riv-btn-inner">OK</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sculpted 3D Bois/Or 5-Lives & 5-Min Timer Modal (Active from Challenge 5) -->
+      <div id="modal-lives" class="riviera-modal-wrap hidden">
+        <div class="riviera-frame-box modal-frame-box">
+          <img src="assets/ui/frame_riviera_modal.webp" alt="" class="riviera-frame-img" aria-hidden="true" />
+          <div class="riviera-frame-content modal-inner-scroll lives-modal-content">
+            <div id="modal-lives-title" class="modal-heading-v2" data-i18n="lives_title">PLUS DE VIES !</div>
+            <div class="modal-body-stack lives-modal-stack">
+              <div id="lives-hearts-row" class="lives-hearts-row" aria-label="Vies" data-i18n-aria="aria_lives"></div>
+              <div id="lives-timer-plaque" class="lives-timer-plaque">
+                <span id="lives-timer-label" data-i18n="lives_wait_label">Prochaine vie gratuite dans</span>
+                <strong id="lives-timer-clock" class="lives-timer-clock">05:00</strong>
+              </div>
+              <p id="modal-lives-sub" class="lives-sub-text" data-i18n="lives_sub"></p>
+              <div id="lives-balance-pill" class="result-tokens-badge">
+                <svg class="ui-ico xs" aria-hidden="true"><use href="#ico-token"/></svg>
+                <span id="lives-balance-text">Tes jetons : 20</span>
+              </div>
+
+              <div class="lives-actions-stack">
+                <button id="btn-lives-gift" class="lives-action-plaque lives-plaque-gold" type="button">
+                  <svg class="ui-ico sm" aria-hidden="true"><use href="#ico-gift"/></svg>
+                  <span id="btn-lives-gift-text" data-i18n="lives_gift_btn">Cadeau du jour · 30 min ∞</span>
+                </button>
+                <button id="btn-lives-buy-1" class="lives-action-plaque lives-plaque-teal" type="button">
+                  <svg class="ui-ico sm" aria-hidden="true"><use href="#ico-heart"/></svg>
+                  <span id="btn-lives-buy-1-text">+1 vie · 100 jetons</span>
+                </button>
+                <button id="btn-lives-buy-2h" class="lives-action-plaque lives-plaque-wood" type="button">
+                  <svg class="ui-ico sm" aria-hidden="true"><use href="#ico-token"/></svg>
+                  <span id="btn-lives-buy-2h-text">Pass 2 h ∞ · 350 jetons</span>
+                </button>
+                <button id="btn-lives-ad" class="lives-action-plaque lives-plaque-coral" type="button">
+                  <svg class="ui-ico sm" aria-hidden="true"><use href="#ico-video"/></svg>
+                  <span id="btn-lives-ad-text" data-i18n="lives_ad_btn">Vidéo pub · +1 vie</span>
+                </button>
+              </div>
+
+              <div id="lives-modal-msg" class="lives-modal-msg hidden"></div>
+
+              <button id="btn-close-lives" class="riv-btn riv-btn-cream riv-btn-frame-sub" type="button">
+                <span class="riv-btn-inner" data-i18n="close">Fermer</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/app.js"></script>
+  <script src="stores.js" data-ios="id6846421029" data-play="com.contegames.dominoclubriviera" data-jeu="dominoclubriviera"></script>
+</body>
+</html>

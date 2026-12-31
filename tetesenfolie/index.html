@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://contegames.com/tetesenfolie/">
+  <link rel="icon" type="image/webp" href="assets/ui/icon.webp">
+<script src="src/musique_accueil.js?v=3"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Têtes en Folie ! — Le jeu où les têtes se vengent</title>
+  
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Icônes vectorielles dorées 3D (ZÉRO emoji natif OS !) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <linearGradient id="icoGold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fffce6"/>
+        <stop offset="48%" stop-color="#ffd54f"/>
+        <stop offset="100%" stop-color="#d47a08"/>
+      </linearGradient>
+      <linearGradient id="icoHeartRed" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ff859d"/>
+        <stop offset="45%" stop-color="#ff1e4d"/>
+        <stop offset="100%" stop-color="#8f0422"/>
+      </linearGradient>
+      <linearGradient id="star3d" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fffce8"/>
+        <stop offset="42%" stop-color="#ffe047"/>
+        <stop offset="100%" stop-color="#d67806"/>
+      </linearGradient>
+      <symbol id="ico-star" viewBox="0 0 64 64">
+        <path d="M32 4l8.4 17 18.8 2.7-13.6 13.3 3.2 18.7L32 46.8 15.2 55.7l3.2-18.7L4.8 23.7 23.6 21z" fill="url(#star3d)" stroke="#612204" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M32 10l5.6 11.4 12.6 1.8-9.1 8.9 2.1 12.5L32 38.8" fill="rgba(255,255,255,0.28)"/>
+      </symbol>
+      <symbol id="ico-heart" viewBox="0 0 24 24">
+        <path d="M12 21s-7.5-4.7-9.6-9.1C.8 8.3 3 4.5 6.8 4.5c2.1 0 3.9 1.1 5.2 2.8 1.3-1.7 3.1-2.8 5.2-2.8 3.8 0 6 3.8 4.4 7.4C19.5 16.3 12 21 12 21z" fill="url(#icoHeartRed)" stroke="#4a0715" stroke-width="1.8" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ico-coin" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.2" fill="url(#icoGold)" stroke="#5c2404" stroke-width="1.8"/>
+        <circle cx="12" cy="12" r="6" fill="none" stroke="#a65206" stroke-width="1.4"/>
+        <path d="M12 7.8v8.4M9.5 10.2h5M9.5 13.8h5" stroke="#5c2404" stroke-width="1.6" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="ico-gift" viewBox="0 0 24 24">
+        <rect x="3" y="9" width="18" height="12" rx="2" fill="url(#icoGold)" stroke="#4a1905" stroke-width="1.8"/>
+        <rect x="2" y="6" width="20" height="4" rx="1.2" fill="url(#icoHeartRed)" stroke="#4a1905" stroke-width="1.6"/>
+        <path d="M12 6v15" stroke="#4a1905" stroke-width="2"/>
+        <path d="M12 6c-1.5-3-5-3-5-1s3.5 1 5 1zm0 0c1.5-3 5-3 5-1s-3.5 1-5 1z" fill="url(#icoGold)" stroke="#4a1905" stroke-width="1.4"/>
+      </symbol>
+      <symbol id="ico-apps" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7.5" height="7.5" rx="2" fill="url(#icoGold)" stroke="#4a1905" stroke-width="1.6"/>
+        <rect x="13.5" y="3" width="7.5" height="7.5" rx="2" fill="url(#icoGold)" stroke="#4a1905" stroke-width="1.6"/>
+        <rect x="3" y="13.5" width="7.5" height="7.5" rx="2" fill="url(#icoGold)" stroke="#4a1905" stroke-width="1.6"/>
+        <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" fill="url(#icoGold)" stroke="#4a1905" stroke-width="1.6"/>
+      </symbol>
+      <symbol id="ico-play" viewBox="0 0 24 24">
+        <path d="M6 4.5v15l13-7.5z" fill="url(#icoGold)" stroke="#4a1905" stroke-width="2" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ico-map" viewBox="0 0 24 24">
+        <path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z" fill="url(#icoGold)" stroke="#4a1905" stroke-width="1.8" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ico-album" viewBox="0 0 24 24">
+        <rect x="4" y="3" width="16" height="18" rx="3" fill="url(#icoGold)" stroke="#4a1905" stroke-width="1.8"/>
+        <path d="M8 3v18M11 8h6M11 12h6" stroke="#5c2308" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="ico-gear" viewBox="0 0 24 24">
+        <path d="M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zm9 2.3l-2.1-.6a7.3 7.3 0 00-.7-1.7l1.1-1.9-1.7-1.7-1.9 1.1a7.3 7.3 0 00-1.7-.7L13.2 3h-2.4l-.6 2.1a7.3 7.3 0 00-1.7.7L6.6 4.7 4.9 6.4 6 8.3a7.3 7.3 0 00-.7 1.7l-2.1.6v2.4l2.1.6c.2.6.4 1.2.7 1.7l-1.1 1.9 1.7 1.7 1.9-1.1c.5.3 1.1.5 1.7.7l.6 2.1h2.4l.6-2.1c.6-.2 1.2-.4 1.7-.7l1.9 1.1 1.7-1.7-1.1-1.9c.3-.5.5-1.1.7-1.7l2.1-.6z" fill="url(#icoGold)" stroke="#4a1905" stroke-width="1.6" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ico-home" viewBox="0 0 24 24">
+        <path d="M3 11.5L12 4l9 7.5v8.5h-6v-5.5h-6V20H3z" fill="url(#icoGold)" stroke="#4a1905" stroke-width="1.8" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ico-sound-on" viewBox="0 0 24 24">
+        <path d="M4 9.5h4.5l5.5-4.5v14l-5.5-4.5H4z" fill="url(#icoGold)" stroke="#4a1905" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M17 8.5c1.5 1.5 1.5 5.5 0 7" fill="none" stroke="#fff3b0" stroke-width="2.2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="ico-music" viewBox="0 0 24 24">
+        <path d="M9 17.5a2.5 2.5 0 11-2.5-2.5c.3 0 .6.1.9.2V6l11-2v11.5a2.5 2.5 0 11-2.5-2.5c.3 0 .6.1.9.2V7.6l-7.8 1.4z" fill="url(#icoGold)" stroke="#4a1905" stroke-width="1.6" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ico-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="url(#icoGold)" stroke="#4a1905" stroke-width="1.8"/>
+        <ellipse cx="12" cy="12" rx="4.2" ry="9" fill="none" stroke="#5c2308" stroke-width="1.6"/>
+      </symbol>
+      <symbol id="ico-retry" viewBox="0 0 24 24">
+        <path d="M19 8a8 8 0 101.8 6.5" fill="none" stroke="url(#icoGold)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M19.5 3.5v5.5H14" fill="none" stroke="url(#icoGold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ico-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="url(#icoGold)" stroke="#4a1905" stroke-width="1.8"/>
+        <path d="M12 7v5l3.5 2.5" fill="none" stroke="#4a1905" stroke-width="2.2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="ico-crown" viewBox="0 0 24 24">
+        <path d="M3 18L5 7l4.5 4.5L12 5l2.5 6.5L19 7l2 11z" fill="url(#icoGold)" stroke="#4a1905" stroke-width="1.8" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="app-shell">
+    <div id="bg-layer" aria-hidden="true"><div id="bg-tint"></div></div>
+    <canvas id="game-canvas" aria-label="Têtes en Folie"></canvas>
+    <button id="btn-pause" type="button" aria-label="Pause" hidden>❚❚</button>
+    <dialog id="pause-dialog"><h2>Pause</h2><button id="resume-game" type="button" class="btn-pixar green"></button></dialog>
+
+    <!-- ==================== ÉCRAN D'ACCUEIL PIXAR 4K ==================== -->
+    <section id="screen-home" class="screen-backdrop">
+      <div class="carnival-frame">
+        <div class="frame-stars-row" aria-hidden="true">
+          <svg class="niche-star left on"><use href="#ico-star"/></svg>
+          <svg class="niche-star center on"><use href="#ico-star"/></svg>
+          <svg class="niche-star right on"><use href="#ico-star"/></svg>
+        </div>
+        <img class="home-mallet-badge" src="assets/pixar_4k/ui/mallet_forain_3d.webp" alt="" aria-hidden="true" />
+
+        <div class="frame-body home-body">
+          <div style="text-align:center;width:100%">
+            <h1 id="ui-title" class="carnival-title">TÊTES EN FOLIE !</h1>
+            <p id="ui-subtitle" class="carnival-subtitle">Le jeu où les têtes se vengent</p>
+          </div>
+
+          <!-- Bandeau sculpté Vies (5/5 dès Niv.5) & Pièces -->
+          <div class="wallet-strip">
+            <button id="btn-open-lives" class="wallet-chip" type="button">
+              <svg class="ico-svg"><use href="#ico-heart"/></svg>
+              <span id="home-lives-val" dir="ltr">5/5</span>
+              <span id="home-lives-timer" class="wallet-sub hidden" dir="ltr"></span>
+            </button>
+            <div class="wallet-chip coins">
+              <svg class="ico-svg"><use href="#ico-coin"/></svg>
+              <span id="home-coins-val" dir="ltr">20</span>
+            </div>
+          </div>
+
+          <div class="home-rules-mini">
+            <div class="mini-rule">
+              <img src="assets/pixar_4k/head_gamin.webp" alt="" />
+              <span id="ui-rule-tap">TAPER !</span>
+            </div>
+            <div class="mini-rule">
+              <img src="assets/pixar_4k/head_bombe.webp" alt="" />
+              <span id="ui-rule-ignore">NE PAS TAPER !</span>
+            </div>
+            <div class="mini-rule">
+              <img src="assets/pixar_4k/head_roi_or.webp" alt="" />
+              <span id="ui-rule-hold">MAINTENIR !</span>
+            </div>
+          </div>
+
+          <div class="home-buttons-stack side-col">
+            <button id="btn-play" class="btn-pixar green" style="width:82%" type="button">
+              <svg class="ico-svg"><use href="#ico-play"/></svg>
+              <span id="ui-play">JOUER</span>
+            </button>
+            <div class="btn-row-2">
+              <button id="btn-levels" class="btn-pixar amber sm" type="button">
+                <svg class="ico-svg"><use href="#ico-map"/></svg>
+                <span id="ui-levels">NIVEAUX</span>
+              </button>
+              <button id="btn-album" class="btn-pixar amber sm" type="button">
+                <svg class="ico-svg"><use href="#ico-album"/></svg>
+                <span id="ui-album">ALBUM 100</span>
+              </button>
+            </div>
+            <button id="btn-settings" class="btn-pixar red sm" style="width:52%" type="button">
+              <svg class="ico-svg"><use href="#ico-gear"/></svg>
+              <span id="ui-settings-btn">OPTIONS</span>
+            </button>
+            <a id="btn-other-apps" class="discover-apps-ribbon" href="https://contegames.com" target="_blank" rel="noopener noreferrer">
+              <svg class="ico-svg"><use href="#ico-apps"/></svg>
+              <span id="ui-discover-apps">Découvrir nos autres applications</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODALE VIES (5 VIES DÈS NIVEAU 5) ==================== -->
+    <div id="modal-lives" class="modal-backdrop hidden">
+      <div class="carnival-frame">
+        <div class="frame-stars-row" aria-hidden="true">
+          <svg class="niche-star left on"><use href="#ico-star"/></svg>
+          <svg class="niche-star center on"><use href="#ico-star"/></svg>
+          <svg class="niche-star right on"><use href="#ico-star"/></svg>
+        </div>
+        <div class="frame-body home-body">
+          <div style="text-align:center;width:100%">
+            <h2 id="ui-lives-title" class="carnival-title" style="font-size:clamp(1.05rem,3.6cqw,1.45rem)">VIES</h2>
+            <div id="lives-hearts-row" class="lives-hearts-row"></div>
+            <div id="lives-status-text" class="carnival-subtitle">5 / 5 • Niveaux 1–4 : vies libres</div>
+          </div>
+
+          <div class="wallet-strip" style="justify-content:center">
+            <div class="wallet-chip coins">
+              <svg class="ico-svg"><use href="#ico-coin"/></svg>
+              <span id="lives-coins-val" dir="ltr">20</span>
+              <span id="ui-lives-coins-lbl" class="wallet-sub">PIÈCES</span>
+            </div>
+          </div>
+
+          <div id="lives-feedback" class="lives-feedback hidden"></div>
+
+          <div class="lives-actions-stack side-col">
+            <button id="btn-daily-gift" class="lives-opt-btn green" type="button">
+              <svg class="ico-svg"><use href="#ico-gift"/></svg>
+              <span id="ui-daily-gift">Cadeau du jour : 30 min ∞</span>
+            </button>
+            <button id="btn-buy-life-coins" class="lives-opt-btn amber" type="button">
+              <svg class="ico-svg"><use href="#ico-coin"/></svg>
+              <span id="ui-buy-life-coins">+1 Vie (100 pièces)</span>
+            </button>
+            <button id="btn-buy-unlimited-2h" class="lives-opt-btn amber" type="button">
+              <svg class="ico-svg"><use href="#ico-crown"/></svg>
+              <span id="ui-buy-unlimited-2h">Pass 2 h ∞ (350 pièces)</span>
+            </button>
+            <button id="btn-watch-ad-life" class="lives-opt-btn green" type="button">
+              <svg class="ico-svg"><use href="#ico-heart"/></svg>
+              <span id="ui-watch-ad-life">+1 Vie (Pub)</span>
+            </button>
+            <button class="btn-pixar red sm" style="width:58%;margin-top:0.4cqw" data-close="modal-lives" type="button">
+              <span id="ui-close-lives">FERMER</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODALE NIVEAUX (1..100) ==================== -->
+    <div id="modal-levels" class="modal-backdrop hidden">
+      <div class="carnival-frame">
+        <div class="frame-stars-row" aria-hidden="true">
+          <svg class="niche-star left on"><use href="#ico-star"/></svg>
+          <svg class="niche-star center on"><use href="#ico-star"/></svg>
+          <svg class="niche-star right on"><use href="#ico-star"/></svg>
+        </div>
+        <div class="frame-body">
+          <h2 id="ui-levels-title" class="carnival-title" style="font-size:clamp(1.1rem,3.8cqw,1.5rem)">NIVEAUX (100)</h2>
+          <div id="levels-list" class="frame-scroll"></div>
+          <button class="btn-pixar red sm side-col" style="width:72%" data-close="modal-levels" type="button">
+            <span id="ui-close-levels">FERMER</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODALE COLLECTION / ALBUM 100 ==================== -->
+    <div id="modal-album" class="modal-backdrop hidden">
+      <div class="carnival-frame">
+        <div class="frame-stars-row" aria-hidden="true">
+          <svg class="niche-star left on"><use href="#ico-star"/></svg>
+          <svg class="niche-star center on"><use href="#ico-star"/></svg>
+          <svg class="niche-star right on"><use href="#ico-star"/></svg>
+        </div>
+        <div class="frame-body">
+          <div style="text-align:center">
+            <h2 id="ui-album-title" class="carnival-title" style="font-size:clamp(1.1rem,3.8cqw,1.5rem)">ALBUM 100</h2>
+            <div id="album-counter" class="carnival-subtitle" dir="ltr">3 / 100</div>
+          </div>
+          <div id="album-grid" class="frame-scroll album-grid"></div>
+          <button class="btn-pixar red sm side-col" style="width:72%" data-close="modal-album" type="button">
+            <span id="ui-close-album">FERMER</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODALE OPTIONS & 31 LANGUES ==================== -->
+    <div id="modal-settings" class="modal-backdrop hidden">
+      <div class="carnival-frame">
+        <div class="frame-stars-row" aria-hidden="true">
+          <svg class="niche-star left on"><use href="#ico-star"/></svg>
+          <svg class="niche-star center on"><use href="#ico-star"/></svg>
+          <svg class="niche-star right on"><use href="#ico-star"/></svg>
+        </div>
+        <div class="frame-body">
+          <h2 id="ui-settings-title" class="carnival-title" style="font-size:clamp(1.15rem,4cqw,1.6rem)">OPTIONS</h2>
+          <div style="width:100%;display:flex;flex-direction:column;gap:2.2cqw">
+            <div class="opt-item">
+              <span class="opt-lbl"><svg class="ico-svg"><use href="#ico-music"/></svg><span id="ui-opt-music">Musique</span></span>
+              <button id="btn-toggle-music" class="btn-pixar amber sm" style="width:38%" type="button">ON</button>
+            </div>
+            <div class="opt-item">
+              <span class="opt-lbl"><svg class="ico-svg"><use href="#ico-sound-on"/></svg><span id="ui-opt-sfx">Effets</span></span>
+              <button id="btn-toggle-sfx" class="btn-pixar amber sm" style="width:38%" type="button">ON</button>
+            </div>
+            <div class="opt-item" style="flex-direction:column;align-items:stretch;">
+              <label class="opt-lbl" for="lang-select"><svg class="ico-svg"><use href="#ico-globe"/></svg><span id="ui-opt-lang">Langue (31)</span></label>
+              <select id="lang-select" class="lang-select"></select>
+            </div>
+          </div>
+          <button class="btn-pixar red sm side-col" style="width:72%" data-close="modal-settings" type="button">
+            <span id="ui-close-settings">FERMER</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODALE VICTOIRE / DÉFAITE PIXAR 4K ==================== -->
+    <div id="modal-end" class="modal-backdrop hidden">
+      <div class="carnival-frame">
+        <!-- Les 3 vraies étoiles dorées PILE dans les 3 niches sculptées en haut ! -->
+        <div class="frame-stars-row" aria-hidden="true">
+          <svg id="end-star-1" class="niche-star left off"><use href="#ico-star"/></svg>
+          <svg id="end-star-2" class="niche-star center off"><use href="#ico-star"/></svg>
+          <svg id="end-star-3" class="niche-star right off"><use href="#ico-star"/></svg>
+        </div>
+        <div class="frame-body home-body">
+          <div style="text-align:center;width:100%">
+            <h2 id="end-title" class="carnival-title">VICTOIRE !</h2>
+            <p id="end-reason" class="carnival-subtitle hidden"></p>
+          </div>
+
+          <!-- Récapitulatif visuel des missions du niveau -->
+          <div id="end-mission-row" class="end-mission-row"></div>
+
+          <div id="end-unlock" class="end-unlock-row hidden">
+            <img id="end-unlock-img" src="assets/heads/head_001.webp" alt="" />
+            <div style="min-width:0">
+              <div id="end-unlock-badge" style="font-size:clamp(0.55rem,1.9cqw,0.74rem);color:#ffe26a;font-weight:900">NOUVELLE TÊTE !</div>
+              <div id="end-unlock-name" style="font-size:clamp(0.72rem,2.5cqw,0.98rem);font-weight:900;color:#fff7dc">Papy Bouffon</div>
+            </div>
+          </div>
+
+          <div class="end-stats-row">
+            <div class="end-stat">
+              <span id="end-score-val" class="val" dir="ltr">0</span>
+              <span id="end-score-lbl" class="lbl">SCORE</span>
+            </div>
+            <div class="end-stat">
+              <span id="end-time-val" class="val" dir="ltr">14s</span>
+              <span id="end-time-lbl" class="lbl">TEMPS</span>
+            </div>
+            <div class="end-stat">
+              <span id="end-coins-val" class="val" dir="ltr">+25</span>
+              <span id="end-coins-lbl" class="lbl">PIÈCES</span>
+            </div>
+          </div>
+
+          <div class="home-buttons-stack side-col">
+            <button id="btn-end-revive" class="btn-pixar amber sm hidden" type="button">
+              <svg class="ico-svg"><use href="#ico-clock"/></svg>
+              <span id="ui-revive">+10s (PUB)</span>
+            </button>
+            <button id="btn-end-primary" class="btn-pixar green sm" style="width:86%" type="button">
+              <svg class="ico-svg"><use href="#ico-play"/></svg>
+              <span id="ui-end-primary">NIVEAU SUIVANT</span>
+            </button>
+            <div class="btn-row-2">
+              <button id="btn-end-retry" class="btn-pixar amber sm" type="button">
+                <svg class="ico-svg"><use href="#ico-retry"/></svg>
+                <span id="ui-retry">REJOUER</span>
+              </button>
+              <button id="btn-end-home" class="btn-pixar red sm" type="button">
+                <svg class="ico-svg"><use href="#ico-home"/></svg>
+                <span id="ui-menu">ACCUEIL</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+  <script src="stores.js" data-ios="" data-play="com.contegames.tetesenfolie" data-jeu="tetesenfolie"></script>
+</body>
+</html>

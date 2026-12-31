@@ -1,0 +1,64 @@
+{
+    "updatedAt":  "2026-12-05T15:10:21.645Z",
+    "tracks":  [
+                   {
+                       "title":  "Son de Villefranche",
+                       "genre":  "Son cubano",
+                       "id":  "01",
+                       "file":  "assets/audio/music/01_terrasse_riviera_accueil.mp3"
+                   },
+                   {
+                       "title":  "Brise du Malecón",
+                       "genre":  "Son cubano",
+                       "id":  "02",
+                       "file":  "assets/audio/music/02_son_du_port.mp3"
+                   },
+                   {
+                       "title":  "Terrasse 1962",
+                       "genre":  "Boléro",
+                       "id":  "03",
+                       "file":  "assets/audio/music/03_bolero_coucher_soleil.mp3"
+                   },
+                   {
+                       "title":  "Cha-cha des Palmiers",
+                       "genre":  "Cha-cha-chá",
+                       "id":  "04",
+                       "file":  "assets/audio/music/04_chachacha_palmiers.mp3"
+                   },
+                   {
+                       "title":  "Guajira de Menton",
+                       "genre":  "Guajira",
+                       "id":  "05",
+                       "file":  "assets/audio/music/05_guajira_terrasse.mp3"
+                   },
+                   {
+                       "title":  "Danzón Riviera 1962",
+                       "genre":  "Danzón",
+                       "id":  "06",
+                       "file":  "assets/audio/music/06_danzon_riviera_62.mp3"
+                   },
+                   {
+                       "title":  "Son d\u0027Été à la Havane",
+                       "genre":  "Son cubano",
+                       "id":  "07",
+                       "file":  "assets/audio/music/07_son_havane_ete.mp3"
+                   },
+                   {
+                       "title":  "Boléro des Étoiles",
+                       "genre":  "Boléro",
+                       "id":  "08",
+                       "file":  "assets/audio/music/08_bolero_etoiles_club.mp3"
+                   }
+               ],
+    "mode":  "shuffle",
+    "available":  [
+                      "01_terrasse_riviera_accueil.mp3",
+                      "02_son_du_port.mp3",
+                      "03_bolero_coucher_soleil.mp3",
+                      "04_chachacha_palmiers.mp3",
+                      "05_guajira_terrasse.mp3",
+                      "06_danzon_riviera_62.mp3",
+                      "07_son_havane_ete.mp3",
+                      "08_bolero_etoiles_club.mp3"
+                  ]
+}

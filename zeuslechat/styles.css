@@ -1,0 +1,1521 @@
+/* Zeus le Chat — Le Dragon des Royaumes : Orfèvrerie 3D Bijou & Ailes d'Or (9-Slice, Portrait, Paysage Encoche 47px, Android, PC, RTL) */
+:root {
+  --gold-1: #fff6c2;
+  --gold-2: #f7c645;
+  --gold-3: #b36b0e;
+  --violet-1: #7b35c8;
+  --violet-2: #3d1873;
+  --violet-3: #1b0b38;
+  --cyan-glow: #6ef3ff;
+  --font-royal: 'Palatino Linotype', 'Book Antiqua', Georgia, 'Times New Roman', serif;
+  --relief-gold: 0 1.5px 0 #6b2d00, 0 3px 0 #2e0d00, 0 0 10px rgba(255, 222, 115, 0.55), 0 4px 9px rgba(0, 0, 0, 0.82);
+  --relief-dark: 0 1px 0 rgba(255, 248, 212, 0.85), 0 -1px 0 rgba(88, 36, 0, 0.45);
+  --safe-top: max(10px, env(safe-area-inset-top));
+  --safe-bottom: max(12px, env(safe-area-inset-bottom));
+  --safe-left: max(12px, env(safe-area-inset-left));
+  --safe-right: max(12px, env(safe-area-inset-right));
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #140a2c;
+  color: #fff8e8;
+  font-family: var(--font-royal);
+  touch-action: none;
+}
+
+.app-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==================== ICÔNES SVG OR SCULPTÉ ==================== */
+.ico-svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  filter: drop-shadow(0 2px 3px rgba(20, 6, 40, 0.75));
+}
+
+.paw-svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+  filter: drop-shadow(0 0 6px rgba(255, 224, 120, 0.85));
+}
+
+.paw-svg.sm {
+  width: 17px;
+  height: 17px;
+}
+
+.paw-svg.knob-paw {
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 0 8px rgba(255, 240, 180, 0.95));
+}
+
+/* ==================== BOUTONS & PILLS SCULPTÉS 3D (0 FILET PLAT) ==================== */
+.orb-icon-btn {
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: url('assets/ui/ui_orb_gold.webp') center / contain no-repeat;
+  color: #ffe89a;
+  font-size: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  filter: drop-shadow(0 5px 10px rgba(8, 2, 24, 0.62));
+  transition: transform 0.14s ease, filter 0.14s ease;
+  flex-shrink: 0;
+}
+
+.orb-icon-btn.sm {
+  width: 38px;
+  height: 38px;
+}
+
+.orb-icon-btn.sm .ico-svg {
+  width: 18px;
+  height: 18px;
+}
+
+.orb-icon-btn:active {
+  transform: scale(0.92);
+}
+
+/* Pill sculptée 9-slice orfèvrerie violet/or (ui_hud_bar_purple 474x221 -> slice 70 112) */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 5px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 11px 22px;
+  border-image-source: url('assets/ui/ui_hud_bar_purple.webp');
+  border-image-slice: 70 112 70 112 fill;
+  border-image-width: 13px 25px;
+  border-image-repeat: stretch;
+  background: transparent;
+  color: #fff3b8;
+  font-family: var(--font-royal);
+  font-weight: 900;
+  font-size: 13.5px;
+  letter-spacing: 0.03em;
+  text-shadow: var(--relief-gold);
+  filter: drop-shadow(0 5px 10px rgba(8, 2, 24, 0.65));
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.coins-pill {
+  cursor: default;
+}
+
+/* ==================== ÉCRAN D'ACCUEIL ==================== */
+.home-topbar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--safe-top) var(--safe-right) 4px var(--safe-left);
+}
+
+.home-status-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-logo-wrap {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 10px;
+  margin-top: -6px;
+}
+
+.logo-paw-crest {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: url('assets/ui/ui_orb_gold.webp') center / contain no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 14px rgba(255, 212, 100, 0.72));
+  margin-bottom: -14px;
+  z-index: 4;
+}
+
+.winged-crest-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 98vw;
+}
+
+.crest-wing {
+  width: clamp(34px, 9.5vw, 66px);
+  height: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 10px rgba(32, 10, 68, 0.72));
+  margin: 0 -14px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.logo-title {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: 2px 12px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 15px 34px;
+  border-image-source: url('assets/ui/ui_hud_bar_purple.webp');
+  border-image-slice: 70 112 70 112 fill;
+  border-image-width: 18px 38px;
+  border-image-repeat: stretch;
+  background: transparent;
+  font-family: var(--font-royal);
+  font-size: clamp(22px, 5.6vw, 46px);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: #ffef9c;
+  text-shadow: 0 2px 0 #9a4c00, 0 4px 0 #4d1900, 0 5.5px 0 #1f0600, 0 0 16px rgba(255, 224, 120, 0.72), 0 8px 16px rgba(0, 0, 0, 0.85);
+  filter: drop-shadow(0 12px 24px rgba(10, 2, 28, 0.75));
+  line-height: 1.06;
+  max-width: min(80vw, 580px);
+}
+
+.logo-ribbon {
+  position: relative;
+  z-index: 3;
+  margin-top: -11px;
+  padding: 1px 10px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 10px 16px;
+  border-image-source: url('assets/ui/ui_btn_gold_action.webp');
+  border-image-slice: 56 76 56 76 fill;
+  border-image-width: 12px 18px;
+  border-image-repeat: stretch;
+  background: transparent;
+  color: #361200;
+  font-family: var(--font-royal);
+  font-weight: 900;
+  font-size: clamp(10.5px, 2.5vw, 14.5px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: var(--relief-dark);
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.58));
+  max-width: 90vw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-hero-spacer {
+  flex: 1 1 auto;
+  min-height: 60px;
+}
+
+.home-bottom {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 4px var(--safe-right) calc(var(--safe-bottom) + 6px) var(--safe-left);
+}
+
+.play-winged-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 96vw;
+  padding: 2px 0 8px;
+}
+
+/* Vrai bouton JOUER peint HD ailé & diamant 3D (ratio strict 859/347, ZÉRO étirement !) */
+.btn-play-gem {
+  position: relative;
+  z-index: 2;
+  width: clamp(280px, 80vw, 405px);
+  aspect-ratio: 859 / 347;
+  border: none;
+  background: url('assets/ui/ui_btn_play_winged.webp') center / contain no-repeat;
+  padding: 14px 22% 8px;
+  color: #fff6bf;
+  font-family: var(--font-royal);
+  font-size: clamp(23px, 5.8vw, 35px);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-shadow: 0 2px 0 #9a4c00, 0 4px 0 #4d1700, 0 5.5px 0 #1e0500, 0 0 16px rgba(255, 224, 120, 0.82), 0 6px 12px rgba(0, 0, 0, 0.78);
+  filter: drop-shadow(0 12px 24px rgba(10, 2, 30, 0.72)) drop-shadow(0 0 20px rgba(195, 110, 255, 0.56));
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.btn-play-text {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: translateY(3px);
+}
+
+.gem-paw-bottom {
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: url('assets/ui/ui_orb_gold.webp') center / contain no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+.btn-play-gem:hover {
+  filter: brightness(1.08) drop-shadow(0 12px 24px rgba(10, 2, 30, 0.7)) drop-shadow(0 0 24px rgba(210, 130, 255, 0.7));
+  transform: translateY(-2px);
+}
+
+.btn-play-gem:active {
+  transform: scale(0.96);
+}
+
+.home-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 96vw;
+}
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 1px 6px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 11px 22px;
+  border-image-source: url('assets/ui/ui_hud_bar_purple.webp');
+  border-image-slice: 70 112 70 112 fill;
+  border-image-width: 13px 25px;
+  border-image-repeat: stretch;
+  background: transparent;
+  color: #fff2b5;
+  font-family: var(--font-royal);
+  font-weight: 900;
+  font-size: clamp(11.5px, 2.9vw, 13.5px);
+  letter-spacing: 0.04em;
+  text-shadow: var(--relief-gold);
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.62));
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s ease;
+}
+
+.badge-pill:active {
+  transform: scale(0.95);
+}
+
+.other-apps-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 1px 8px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 10px 20px;
+  border-image-source: url('assets/ui/ui_hud_bar_purple.webp');
+  border-image-slice: 70 112 70 112 fill;
+  border-image-width: 12px 23px;
+  border-image-repeat: stretch;
+  background: transparent;
+  color: #ffefa8;
+  font-family: var(--font-royal);
+  font-size: clamp(11px, 2.7vw, 13px);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  text-shadow: var(--relief-gold);
+  filter: drop-shadow(0 5px 9px rgba(0, 0, 0, 0.55));
+  max-width: 94vw;
+  text-align: center;
+}
+
+/* ==================== HUD EN VOL (100 % CADRES 3D SCULPTÉS) ==================== */
+.game-hud {
+  position: relative;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 6px;
+  padding: var(--safe-top) var(--safe-right) 0 var(--safe-left);
+  pointer-events: none;
+}
+
+.game-hud button {
+  pointer-events: auto;
+}
+
+.hud-left {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.zeus-medallion {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #2b1354;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+  flex-shrink: 0;
+  padding: 5px;
+}
+
+.zeus-medallion img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.zeus-medallion::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('assets/ui/ui_ring_medallion.webp') center / contain no-repeat;
+  pointer-events: none;
+}
+
+.hud-hearts {
+  padding: 0 3px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 10px 20px;
+  border-image-source: url('assets/ui/ui_hud_bar_purple.webp');
+  border-image-slice: 70 112 70 112 fill;
+  border-image-width: 12px 23px;
+  border-image-repeat: stretch;
+  background: transparent;
+  font-size: 14px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.58));
+}
+
+.hud-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.hud-level-banner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 1px 6px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 11px 22px;
+  border-image-source: url('assets/ui/ui_hud_bar_purple.webp');
+  border-image-slice: 70 112 70 112 fill;
+  border-image-width: 13px 25px;
+  border-image-repeat: stretch;
+  background: transparent;
+  color: #fff3b8;
+  font-family: var(--font-royal);
+  font-weight: 900;
+  font-size: clamp(11px, 2.7vw, 14.5px);
+  letter-spacing: 0.04em;
+  text-shadow: var(--relief-gold);
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.62));
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-speed-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #68f0ff 0%, #1988e6 65%, #0c4b9c 100%);
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 10.5px;
+  text-shadow: 0 1px 2px rgba(0, 20, 60, 0.8);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.75), 0 0 8px rgba(90, 230, 255, 0.65);
+}
+
+.hud-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: min(100%, 270px);
+}
+
+/* Rail orfèvrerie 3D biseauté or pour barre de progression */
+.hud-progress-track {
+  position: relative;
+  flex: 1;
+  height: 13px;
+  border-radius: 999px;
+  padding: 2.5px;
+  background: linear-gradient(180deg, #fff1aa 0%, #dca028 45%, #7d460a 100%);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.58), inset 0 1px 1px rgba(255, 252, 224, 0.85);
+  overflow: visible;
+}
+
+.hud-progress-track::before {
+  content: '';
+  position: absolute;
+  inset: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #160933 0%, #2a1158 100%);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.75);
+}
+
+.hud-progress-fill {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #a6f8ff 0%, #2dc9ff 48%, #ffdc62 100%);
+  box-shadow: 0 0 8px rgba(90, 232, 255, 0.85);
+  transition: width 0.08s linear;
+}
+
+.hud-progress-icon {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 0%;
+  transform: translate(-50%, -55%);
+  font-size: 16px;
+  filter: drop-shadow(0 0 5px #ffe066);
+}
+
+.hud-flag {
+  font-size: 15px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+}
+
+.hud-boss-bar-wrap {
+  width: min(100%, 310px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.hud-boss-name {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #ffebb0;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.92), 0 0 10px rgba(60, 15, 110, 0.9);
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-boss-track {
+  position: relative;
+  width: 100%;
+  height: 16px;
+  border-radius: 999px;
+  padding: 3px;
+  background: linear-gradient(180deg, #fff2b2 0%, #e1a22a 48%, #774108 100%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 252, 230, 0.85);
+  overflow: hidden;
+}
+
+.hud-boss-track::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #1d0424 0%, #34083a 100%);
+}
+
+.hud-boss-fill {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ff8f6b 0%, #ff3355 52%, #b80f30 100%);
+  box-shadow: 0 0 10px rgba(255, 92, 92, 0.75), inset 0 1px 2px rgba(255, 235, 210, 0.75);
+  transition: width 0.16s ease;
+}
+
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hud-counter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 5px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 10px 20px;
+  border-image-source: url('assets/ui/ui_hud_bar_purple.webp');
+  border-image-slice: 70 112 70 112 fill;
+  border-image-width: 12px 23px;
+  border-image-repeat: stretch;
+  background: transparent;
+  color: #fff3b8;
+  font-family: var(--font-royal);
+  font-weight: 900;
+  font-size: 13.5px;
+  text-shadow: var(--relief-gold);
+  filter: drop-shadow(0 5px 9px rgba(0, 0, 0, 0.58));
+  white-space: nowrap;
+}
+
+.hud-pause-btn {
+  width: 44px;
+  height: 44px;
+}
+
+/* ==================== BANNIÈRE MISSION (ORFÈVRERIE 3D MAINE COONS & DRAGONS) ==================== */
+.mission-banner {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 7;
+  padding: 8px 16px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 34px 32px 32px 32px;
+  border-image-source: url('assets/ui/ui_modal_frame.webp');
+  border-image-slice: 195 155 185 155 fill;
+  border-image-width: 46px 40px 42px 40px;
+  border-image-repeat: stretch;
+  background: transparent;
+  text-align: center;
+  filter: drop-shadow(0 16px 30px rgba(6, 2, 22, 0.82));
+  max-width: min(92vw, 460px);
+  pointer-events: none;
+  animation: bannerPop 0.25s ease;
+}
+
+@keyframes bannerPop {
+  from { opacity: 0; transform: translate(-50%, -10px) scale(0.95); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+.mission-banner-tag {
+  font-family: var(--font-royal);
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: #ffe98a;
+  text-shadow: var(--relief-gold);
+}
+
+.mission-banner-text {
+  font-family: var(--font-royal);
+  font-size: clamp(15px, 3.8vw, 20px);
+  font-weight: 900;
+  color: #fff9e0;
+  margin-top: 3px;
+  text-shadow: var(--relief-gold);
+}
+
+.mission-banner-sub {
+  font-size: 12px;
+  color: #cfe8ff;
+  margin-top: 3px;
+}
+
+/* ==================== COMMANDES AÉRIENNES (ANNEAUX ORFÈVRERIE 3D + SAPHIRS) ==================== */
+.flight-controls {
+  position: relative;
+  z-index: 7;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 calc(var(--safe-right) + 8px) calc(var(--safe-bottom) + 8px) calc(var(--safe-left) + 8px);
+  pointer-events: none;
+}
+
+.virtual-joystick {
+  position: relative;
+  width: clamp(118px, 29vw, 144px);
+  height: clamp(118px, 29vw, 144px);
+  border: none;
+  border-radius: 50%;
+  background: url('assets/ui/ui_ring_joystick.webp') center / contain no-repeat;
+  filter: drop-shadow(0 8px 18px rgba(6, 2, 24, 0.62));
+  pointer-events: auto;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.joy-arrows {
+  position: absolute;
+  inset: 16px;
+  pointer-events: none;
+}
+
+.ja {
+  position: absolute;
+  color: rgba(255, 244, 200, 0.9);
+  font-size: 10.5px;
+  line-height: 1;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+}
+.ja-n { top: 0; left: 50%; transform: translateX(-50%); }
+.ja-s { bottom: 0; left: 50%; transform: translateX(-50%); }
+.ja-w { left: 0; top: 50%; transform: translateY(-50%); }
+.ja-e { right: 0; top: 50%; transform: translateY(-50%); }
+.ja-ne { top: 14%; right: 14%; transform: rotate(45deg); opacity: 0.65; }
+.ja-se { bottom: 14%; right: 14%; transform: rotate(-45deg); opacity: 0.65; }
+.ja-sw { bottom: 14%; left: 14%; transform: rotate(45deg); opacity: 0.65; }
+.ja-nw { top: 14%; left: 14%; transform: rotate(-45deg); opacity: 0.65; }
+
+.joy-knob {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: url('assets/ui/ui_ring_elan.webp') center / contain no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 12px rgba(110, 232, 255, 0.85));
+  pointer-events: none;
+  will-change: transform;
+}
+
+.btn-elan {
+  position: relative;
+  width: clamp(98px, 24vw, 120px);
+  height: clamp(98px, 24vw, 120px);
+  border: none;
+  border-radius: 50%;
+  background: url('assets/ui/ui_ring_elan.webp') center / contain no-repeat;
+  color: #fff8dc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  filter: drop-shadow(0 8px 18px rgba(6, 2, 24, 0.62)) drop-shadow(0 0 14px rgba(78, 210, 255, 0.55));
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.btn-elan:active {
+  transform: scale(0.92);
+}
+
+.btn-elan.cooling {
+  opacity: 0.78;
+}
+
+.btn-elan.reflect-ready {
+  animation: elanReflectPulse 0.45s ease-in-out infinite alternate;
+  filter: drop-shadow(0 8px 18px rgba(6, 2, 24, 0.62)) drop-shadow(0 0 22px rgba(255, 225, 100, 0.95));
+}
+
+@keyframes elanReflectPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+
+.btn-elan.disabled-mission {
+  opacity: 0.35;
+  filter: grayscale(0.8);
+}
+
+.elan-ring {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.elan-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 4.5;
+}
+
+.elan-ring-fg {
+  fill: none;
+  stroke: #ffe57a;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-dasharray: 282.74;
+  stroke-dashoffset: 0;
+  filter: drop-shadow(0 0 5px #ffe57a);
+}
+
+.elan-wing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.elan-wing-svg {
+  width: clamp(32px, 8vw, 42px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 8px rgba(130, 242, 255, 0.9));
+}
+
+.elan-label {
+  font-family: var(--font-royal);
+  font-weight: 900;
+  font-size: clamp(12.5px, 3.2vw, 15.5px);
+  letter-spacing: 0.08em;
+  color: #fff3b0;
+  text-shadow: var(--relief-gold);
+  max-width: 78%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==================== FPS BADGE (?fps=1) ==================== */
+.fps-badge {
+  position: fixed;
+  bottom: 4px;
+  right: 8px;
+  z-index: 40;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(8, 12, 28, 0.85);
+  border: 1px solid rgba(110, 243, 255, 0.65);
+  color: #88f7ff;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+/* ==================== PORTRAIT MOBILE HUD 2 LIGNES (ZÉRO TRONCATURE !) ==================== */
+@media (max-width: 640px) and (orientation: portrait) {
+  .game-hud {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    row-gap: 4px;
+    align-items: center;
+  }
+  .hud-left {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .hud-right {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .hud-center {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+  }
+  .hud-level-banner {
+    font-size: 12.5px;
+    border-width: 9px 24px;
+    border-image-width: 10px 26px;
+  }
+  .hud-progress-wrap {
+    width: min(84vw, 310px);
+  }
+  .hud-boss-bar-wrap {
+    width: min(86vw, 330px);
+  }
+  .hud-boss-name {
+    font-size: 13px;
+  }
+  .home-bottom {
+    padding-bottom: calc(var(--safe-bottom) + 18px);
+  }
+}
+
+/* ==================== MODALES : VRAI CADRE 3D SCULPTÉ AILÉ SAPHIRS (9-SLICE) ==================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(8, 3, 24, 0.74);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
+
+.modal-card {
+  width: min(94vw, 464px);
+  max-height: 90vh;
+  overflow-y: auto;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 50px 42px 46px 42px;
+  border-image-source: url('assets/ui/ui_modal_frame.webp');
+  border-image-slice: 195 155 185 155 fill;
+  border-image-width: 66px 54px 62px 54px;
+  border-image-repeat: stretch;
+  background: transparent;
+  padding: 6px 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  filter: drop-shadow(0 24px 48px rgba(5, 1, 18, 0.90));
+}
+
+.modal-wide {
+  width: min(95vw, 690px);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: clamp(19px, 4.6vw, 25px);
+  color: #ffef9a;
+  font-family: var(--font-royal);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-shadow: 0 2px 0 #7c3800, 0 4px 0 #340e00, 0 0 12px rgba(255, 222, 115, 0.65), 0 5px 10px rgba(0, 0, 0, 0.85);
+}
+
+.modal-close {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: url('assets/ui/ui_orb_gold.webp') center / contain no-repeat;
+  color: #fff2be;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+  flex-shrink: 0;
+}
+
+.worlds-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.world-tab {
+  flex: 0 0 auto;
+  padding: 1px 5px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 9px 16px;
+  border-image-source: url('assets/ui/ui_hud_bar_purple.webp');
+  border-image-slice: 70 112 70 112 fill;
+  border-image-width: 10px 18px;
+  border-image-repeat: stretch;
+  background: transparent;
+  color: #fff2c2;
+  font-family: var(--font-royal);
+  font-weight: 900;
+  font-size: 12px;
+  text-shadow: var(--relief-gold);
+  cursor: pointer;
+  opacity: 0.84;
+}
+
+.world-tab.active {
+  opacity: 1;
+  border-width: 9px 14px;
+  border-image-source: url('assets/ui/ui_btn_gold_action.webp');
+  border-image-slice: 56 76 56 76 fill;
+  border-image-width: 11px 16px;
+  color: #361200;
+  text-shadow: var(--relief-dark);
+}
+
+.worlds-banner {
+  padding: 2px 8px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 11px 20px;
+  border-image-source: url('assets/ui/ui_hud_bar_purple.webp');
+  border-image-slice: 70 112 70 112 fill;
+  border-image-width: 13px 23px;
+  border-image-repeat: stretch;
+  background: transparent;
+  font-family: var(--font-royal);
+  font-weight: 900;
+  font-size: 13.5px;
+  color: #fff3b8;
+  text-shadow: var(--relief-gold);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.levels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 6px;
+}
+
+.level-cell {
+  padding: 2px 2px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 11px 14px;
+  border-image-source: url('assets/ui/ui_btn_purple_action.webp');
+  border-image-slice: 62 88 62 88 fill;
+  border-image-width: 13px 16px;
+  border-image-repeat: stretch;
+  background: transparent;
+  color: #fff3bd;
+  font-family: var(--font-royal);
+  font-weight: 900;
+  font-size: 15px;
+  text-shadow: var(--relief-gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  filter: drop-shadow(0 4px 7px rgba(0, 0, 0, 0.52));
+}
+
+.level-cell.boss-cell {
+  border-image-source: url('assets/ui/ui_btn_gold_action.webp');
+  border-image-slice: 56 76 56 76 fill;
+  border-image-width: 13px 16px;
+  color: #361200;
+  text-shadow: var(--relief-dark);
+}
+
+.level-cell.boss-cell .level-stars {
+  color: #6b2200;
+}
+
+.level-cell.locked {
+  opacity: 0.42;
+  cursor: not-allowed;
+  filter: grayscale(0.5);
+}
+
+.level-stars {
+  font-size: 11px;
+  color: #ffd750;
+}
+
+.modal-body-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.sub-heading {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #ffe285;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+  gap: 8px;
+}
+
+.col-card {
+  padding: 3px 6px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 12px 15px;
+  border-image-source: url('assets/ui/ui_btn_purple_action.webp');
+  border-image-slice: 62 88 62 88 fill;
+  border-image-width: 14px 17px;
+  border-image-repeat: stretch;
+  background: transparent;
+  text-align: center;
+  font-family: var(--font-royal);
+  font-size: 12px;
+  font-weight: 900;
+  color: #fff2c2;
+  text-shadow: var(--relief-gold);
+}
+
+.col-card.locked {
+  opacity: 0.48;
+  filter: grayscale(0.75);
+}
+
+.col-ico {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.lives-modal-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  text-align: center;
+}
+
+.lives-hearts-big {
+  font-size: 28px;
+  letter-spacing: 4px;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+}
+
+.lives-timer-box {
+  padding: 1px 8px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 10px 20px;
+  border-image-source: url('assets/ui/ui_hud_bar_purple.webp');
+  border-image-slice: 70 112 70 112 fill;
+  border-image-width: 12px 23px;
+  border-image-repeat: stretch;
+  background: transparent;
+  color: #a8f4ff;
+  font-family: var(--font-royal);
+  font-weight: 900;
+  font-size: 13.5px;
+  text-shadow: 0 2px 4px rgba(8, 2, 26, 0.9);
+}
+
+.lives-actions, .modal-stack-btns {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* ==================== BOUTONS D'ACTION 3D ORFÈVRERIE SCULPTÉS 9-SLICE ==================== */
+.btn-gold-action, .btn-purple-action, .btn-teal-action, .btn-secondary-sm, .btn-danger-sm {
+  font-family: var(--font-royal);
+  font-weight: 900;
+  font-size: 14.5px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  background: transparent;
+  border-style: solid;
+  border-color: transparent;
+  border-image-repeat: stretch;
+  transition: transform 0.12s ease, filter 0.12s ease;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.58));
+}
+
+.btn-gold-action {
+  padding: 2px 12px;
+  border-width: 13px 18px;
+  border-image-source: url('assets/ui/ui_btn_gold_action.webp');
+  border-image-slice: 56 76 56 76 fill;
+  border-image-width: 16px 22px;
+  color: #361200;
+  text-shadow: var(--relief-dark);
+}
+
+.btn-purple-action {
+  padding: 2px 12px;
+  border-width: 14px 26px;
+  border-image-source: url('assets/ui/ui_btn_purple_action.webp');
+  border-image-slice: 62 88 62 88 fill;
+  border-image-width: 17px 30px;
+  color: #fff3b8;
+  text-shadow: var(--relief-gold);
+}
+
+.btn-teal-action {
+  padding: 2px 12px;
+  border-width: 14px 26px;
+  border-image-source: url('assets/ui/ui_btn_purple_action.webp');
+  border-image-slice: 62 88 62 88 fill;
+  border-image-width: 17px 30px;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 20, 42, 0.9);
+  filter: hue-rotate(-85deg) saturate(1.25) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+}
+
+.btn-secondary-sm {
+  padding: 1px 8px;
+  border-width: 11px 22px;
+  border-image-source: url('assets/ui/ui_hud_bar_purple.webp');
+  border-image-slice: 70 112 70 112 fill;
+  border-image-width: 13px 25px;
+  color: #ffefa8;
+  font-size: 13px;
+  text-shadow: var(--relief-gold);
+  filter: brightness(0.95) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+}
+
+.btn-danger-sm {
+  padding: 1px 8px;
+  border-width: 11px 22px;
+  border-image-source: url('assets/ui/ui_hud_bar_purple.webp');
+  border-image-slice: 70 112 70 112 fill;
+  border-image-width: 13px 25px;
+  color: #fff2f4;
+  font-size: 13px;
+  text-shadow: 0 2px 4px rgba(50, 0, 12, 0.9);
+  filter: hue-rotate(48deg) saturate(1.35) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+}
+
+.btn-gold-action:active, .btn-purple-action:active, .btn-teal-action:active, .btn-secondary-sm:active, .btn-danger-sm:active {
+  transform: scale(0.96);
+}
+
+button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.settings-body {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.lang-select {
+  max-width: 62%;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 2px solid var(--gold-2);
+  background: linear-gradient(180deg, #3c1878, #1f0a42);
+  color: #fff6dc;
+  font-weight: 700;
+  box-shadow: inset 0 1px 3px rgba(255, 240, 180, 0.35), 0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+.settings-links {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.modal-desc {
+  margin: 0;
+  font-size: 13.5px;
+  color: #efe2ff;
+  text-align: center;
+}
+
+.modal-warn {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(165, 22, 58, 0.45);
+  border: 2px solid #f4be41;
+  color: #ffe2ea;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.result-stars {
+  text-align: center;
+  font-size: 36px;
+  color: #ffd740;
+  letter-spacing: 6px;
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.65);
+}
+
+.result-coins {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 900;
+  color: #ffe788;
+}
+
+.lives-coins-footer {
+  font-weight: 900;
+  font-size: 15px;
+  color: #ffe788;
+}
+
+/* ==================== PAYSAGE MOBILE (844x390 + ENCOCHE 47px) ==================== */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --safe-left: max(47px, env(safe-area-inset-left));
+    --safe-right: max(47px, env(safe-area-inset-right));
+    --safe-top: 6px;
+    --safe-bottom: 6px;
+  }
+
+  .home-logo-wrap {
+    margin-top: -16px;
+  }
+  .logo-paw-crest {
+    width: 34px;
+    height: 34px;
+    margin-bottom: -10px;
+  }
+  .logo-paw-crest .paw-svg {
+    width: 17px;
+    height: 17px;
+  }
+  .crest-wing {
+    width: 34px;
+    margin: 0 -10px;
+  }
+  .logo-title {
+    font-size: 21px;
+    border-width: 10px 26px;
+    border-image-width: 11px 28px;
+  }
+  .logo-ribbon {
+    font-size: 10.5px;
+    margin-top: -8px;
+    border-width: 7px 11px;
+    border-image-width: 9px 12px;
+  }
+  .home-hero-spacer {
+    min-height: 18px;
+  }
+  .home-bottom {
+    gap: 4px;
+    padding-bottom: 5px;
+  }
+  .play-winged-wrap {
+    padding: 0 0 4px;
+  }
+  .btn-play-gem {
+    width: 224px;
+    font-size: 20px;
+    padding: 10px 20% 6px;
+  }
+  .gem-paw-bottom {
+    width: 24px;
+    height: 24px;
+    bottom: -7px;
+  }
+  .badge-pill {
+    border-width: 8px 20px;
+    border-image-width: 9px 22px;
+    font-size: 11.5px;
+  }
+  .other-apps-link {
+    border-width: 7px 18px;
+    border-image-width: 8px 20px;
+    font-size: 10.5px;
+  }
+
+  /* Barre HUD ultra-compacte 1 ligne en couché (respect strict encoche 47px) */
+  .game-hud {
+    align-items: center;
+    padding-top: 6px;
+    gap: 6px;
+  }
+  .zeus-medallion {
+    width: 38px;
+    height: 38px;
+    padding: 4px;
+  }
+  .hud-hearts {
+    font-size: 12.5px;
+    border-width: 8px 18px;
+    border-image-width: 9px 20px;
+  }
+  .hud-center {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+  .hud-level-banner {
+    font-size: 11.5px;
+    border-width: 8px 20px;
+    border-image-width: 9px 22px;
+  }
+  .hud-progress-wrap {
+    width: 135px;
+  }
+  .hud-boss-bar-wrap {
+    width: 185px;
+  }
+  .hud-boss-name {
+    font-size: 11px;
+  }
+  .hud-counter-pill {
+    font-size: 12px;
+    border-width: 8px 18px;
+    border-image-width: 9px 20px;
+  }
+  .hud-pause-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .hud-pause-btn .ico-svg {
+    width: 17px;
+    height: 17px;
+  }
+  .virtual-joystick {
+    width: 100px;
+    height: 100px;
+  }
+  .joy-arrows {
+    inset: 13px;
+  }
+  .joy-knob {
+    width: 44px;
+    height: 44px;
+  }
+  .paw-svg.knob-paw {
+    width: 22px;
+    height: 22px;
+  }
+  .btn-elan {
+    width: 88px;
+    height: 88px;
+  }
+  .elan-wing-svg {
+    width: 28px;
+  }
+  .elan-label {
+    font-size: 11px;
+  }
+  .modal-card {
+    max-height: 90vh;
+    border-width: 26px 28px 24px 28px;
+    border-image-width: 28px 32px 26px 32px;
+    padding: 4px 6px;
+    gap: 7px;
+  }
+  .btn-gold-action {
+    border-width: 10px 14px;
+    border-image-width: 12px 16px;
+    font-size: 13px;
+  }
+  .btn-purple-action {
+    border-width: 10px 24px;
+    border-image-width: 11px 26px;
+    font-size: 13px;
+  }
+}
+
+/* ==================== GRAND ÉCRAN PC (1920x1080) ==================== */
+@media (min-width: 1100px) and (min-height: 680px) {
+  .virtual-joystick {
+    width: 138px;
+    height: 138px;
+  }
+  .btn-elan {
+    width: 118px;
+    height: 118px;
+  }
+}
+
+/* Les boutiques restent accessibles sur l’accueil. */
+body:not(:has(#screen-home.active)) #cg-stores,
+body:has(:is(.modal-backdrop, .modal-layer, .modal-root, .modal-overlay, .riviera-modal-wrap, .modal-card):not(.hidden)) #cg-stores { display: none !important; }
+body #cg-stores { box-sizing: border-box; }
+body #cg-stores button { min-width: 24px; min-height: 24px; height: auto; width: auto; margin: 0; }
+@media (max-width: 365px) { #cg-stores span { white-space: normal; line-height: 1.05; text-align: center; } }
+
+body:has(#cg-stores) #btn-other-apps { visibility: hidden; }

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://contegames.com/grimoiredestroislunes/">
+  <link rel="icon" type="image/webp" href="assets/branding/app_icon_1024.webp">
+<script src="src/musique_accueil.js?v=3"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Le Grimoire des Trois Lunes — Conte Games Studio</title>
+  
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="mode-home layout-portrait">
+  <div id="desktop-backdrop" aria-hidden="true"></div>
+  <div id="desktop-backdrop-next" aria-hidden="true"></div>
+  <div id="scene-shade" aria-hidden="true"></div>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <main id="app-frame">
+    <!-- L'interface sculptée et le plateau sont montés dynamiquement par src/app.js -->
+  </main>
+
+  <div id="modal-layer" class="modal-layer hidden" aria-live="polite"></div>
+
+  <script type="module" src="src/app.js"></script>
+  <script src="stores.js" data-ios="id6846617292" data-play="com.contegames.grimoiredestroislunes" data-jeu="grimoiredestroislunes"></script>
+</body>
+</html>

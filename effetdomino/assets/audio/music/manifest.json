@@ -1,0 +1,18 @@
+{
+  "studio": "CONTE GAMES STUDIO",
+  "game": "L'Effet Domino",
+  "version": 2,
+  "shuffleNoImmediateRepeat": true,
+  "tracks": [
+    { "id": "track_01", "file": "track_01.mp3", "title": "Atelier du Bois Clair" },
+    { "id": "track_02", "file": "track_02.mp3", "title": "Chaîne de Chêne" },
+    { "id": "track_03", "file": "track_03.mp3", "title": "Soleil sur l'Établi" },
+    { "id": "track_04", "file": "track_04.mp3", "title": "Mécanique Dorée" },
+    { "id": "track_05", "file": "track_05.mp3", "title": "Cascade d'Ivoire" },
+    { "id": "track_06", "file": "track_06.mp3", "title": "Équilibre de Noyer" },
+    { "id": "track_07", "file": "track_07.mp3", "title": "Domino d'Ébène" },
+    { "id": "track_08", "file": "track_08.mp3", "title": "Balancier de Laiton" },
+    { "id": "track_09", "file": "track_09.mp3", "title": "Rythme de l'Ébéniste" },
+    { "id": "track_10", "file": "track_10.mp3", "title": "Grande Réaction en Chaîne" }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "game": "Le Sous-Marin de Corail",
+  "shuffle": true,
+  "noConsecutiveRepeat": true,
+  "updatedAt": "2026-12-13T01:34:31.958Z",
+  "tracks": [
+    {
+      "file": "corail_01.mp3",
+      "title": "Lagon de Corail",
+      "src": "./assets/audio/music/corail_01.mp3"
+    },
+    {
+      "file": "corail_02.mp3",
+      "title": "Rayons Turquoise",
+      "src": "./assets/audio/music/corail_02.mp3"
+    },
+    {
+      "file": "corail_03.mp3",
+      "title": "Danse du Récif",
+      "src": "./assets/audio/music/corail_03.mp3"
+    },
+    {
+      "file": "corail_04.mp3",
+      "title": "Galion Englouti",
+      "src": "./assets/audio/music/corail_04.mp3"
+    },
+    {
+      "file": "corail_05.mp3",
+      "title": "Canyon des Méduses",
+      "src": "./assets/audio/music/corail_05.mp3"
+    },
+    {
+      "file": "corail_06.mp3",
+      "title": "Forêt de Kelp",
+      "src": "./assets/audio/music/corail_06.mp3"
+    },
+    {
+      "file": "corail_07.mp3",
+      "title": "Sanctuaire des Baleines",
+      "src": "./assets/audio/music/corail_07.mp3"
+    },
+    {
+      "file": "corail_08.mp3",
+      "title": "Grotte aux Perles",
+      "src": "./assets/audio/music/corail_08.mp3"
+    },
+    {
+      "file": "corail_09.mp3",
+      "title": "Courants Profonds",
+      "src": "./assets/audio/music/corail_09.mp3"
+    },
+    {
+      "file": "corail_10.mp3",
+      "title": "Trésor des Abysses",
+      "src": "./assets/audio/music/corail_10.mp3"
+    }
+  ]
+}

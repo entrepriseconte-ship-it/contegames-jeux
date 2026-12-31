@@ -1,0 +1,2720 @@
+/* Les Colonnes d'Olympe — Charte Visuelle V3 ORFÈVRERIE AAA (Marbre Carrare Sculpté, Or Martelé, Lapis-Lazuli, Porphyre & Saphir Divin)
+   CONTE GAMES STUDIO — 100% PNG sculptés HD en 3-slice / 9-slice, ZÉRO boîte CSS clip-path plate, ZÉRO cadre étiré 100% 100%,
+   Mobile Portrait (360..430px) + PC Plein Écran 16:9 (1280x720+) + 31 Langues LTR & AR RTL */
+
+@font-face {
+  font-family: 'CinzelDeco';
+  src: url('assets/fonts/CinzelDecorative-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CormorantSC';
+  src: url('assets/fonts/CormorantSC.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lora';
+  src: url('assets/fonts/Lora-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --active-bg: url('assets/backgrounds/bg_home_olympus_wide.webp');
+  --gold-hi: #fff8d4;
+  --gold-mid: #f0be4d;
+  --gold-deep: #9c6a16;
+  --gold-dark: #452804;
+  --marble-hi: #fcf4e4;
+  --marble-mid: #e2cfa9;
+  --marble-lo: #a98e62;
+  --ink-light: #fff8e4;
+  --ink-dark: #2c1702;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --font-title: 'CinzelDeco', 'CormorantSC', Georgia, serif;
+  --font-ui: 'Lora', Georgia, serif;
+}
+
+html[dir="rtl"] {
+  --font-title: 'Traditional Arabic', 'Amiri', 'Sakkal Majalla', 'Tahoma', 'Segoe UI', serif;
+  --font-ui: 'Traditional Arabic', 'Amiri', 'Tahoma', 'Segoe UI', serif;
+}
+
+html[dir="rtl"] .home-title-h1 {
+  font-weight: 900;
+  letter-spacing: 0;
+  filter:
+    drop-shadow(0 1.5px 0 rgba(68, 34, 4, 1))
+    drop-shadow(0 3px 2px rgba(18, 8, 1, 0.98))
+    drop-shadow(0 6px 12px rgba(0, 0, 0, 0.78));
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0a182b;
+  color: var(--ink-light);
+  font-family: var(--font-ui);
+}
+
+/* Arrière-plan panoramique dynamique (lumineux AAA sans voile gris sur l'accueil) */
+#desktop-backdrop {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(255, 224, 140, 0.08), rgba(6, 15, 28, 0.48) 76%),
+    var(--active-bg) center/cover no-repeat;
+  filter: saturate(1.1) contrast(1.04);
+  z-index: 0;
+  transition: background-image 0.35s ease;
+}
+
+body.mode-home #desktop-backdrop {
+  background: var(--active-bg) center/cover no-repeat;
+  filter: saturate(1.08) contrast(1.04) brightness(1.03);
+}
+
+body.is-storm-theme #desktop-backdrop {
+  background:
+    radial-gradient(circle at 50% 32%, rgba(90, 200, 255, 0.14), rgba(5, 14, 28, 0.62) 78%),
+    var(--active-bg) center/cover no-repeat;
+}
+
+#app-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100dvh;
+  max-width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
+.screen-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==================== TYPOGRAPHIE 3D GRAVÉE & ICÔNES OR MÉTALLIQUE ==================== */
+.gold-relief-text {
+  font-family: var(--font-title);
+  background: linear-gradient(180deg, #fffef0 0%, #ffe68e 34%, #e8ac30 70%, #a2640c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 1px 0 rgba(72, 38, 4, 0.98))
+    drop-shadow(0 2.5px 1px rgba(24, 11, 2, 0.96))
+    drop-shadow(0 5px 10px rgba(0, 0, 0, 0.72));
+  letter-spacing: 0.04em;
+}
+
+.gold-ico-svg {
+  filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.82));
+  flex-shrink: 0;
+}
+
+.laurel-svg {
+  display: inline-flex;
+  width: 24px;
+  height: 34px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.82));
+}
+
+.laurel-svg svg,
+.laurel-mini svg {
+  width: 100%;
+  height: 100%;
+}
+
+.laurel-mini {
+  display: inline-flex;
+  width: 13px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+button {
+  font-family: var(--font-ui);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1.5px) scale(0.978);
+}
+
+button:disabled {
+  opacity: 0.46;
+  cursor: not-allowed;
+}
+
+/* ==================== PANNEAUX SCULPTÉS 3 TRANCHES VERTICALES (ZERO ÉTIREMENT) ==================== */
+.ornate-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.62));
+}
+
+.panel-slice-top,
+.panel-slice-bot {
+  width: 100%;
+  flex: 0 0 auto;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  pointer-events: none;
+  position: relative;
+  z-index: 3;
+}
+
+.panel-slice-top {
+  aspect-ratio: 580 / 146;
+}
+
+.panel-slice-bot {
+  aspect-ratio: 580 / 88;
+}
+
+.panel-slice-mid {
+  width: 100%;
+  background-repeat: repeat-y;
+  background-position: center top;
+  background-size: 100% auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Variante Marbre Blanc Veinée Carrare (Accueil) */
+.ornate-panel-marble .panel-slice-top {
+  background-image: url('assets/ui/panel_marble_ornate_top.webp');
+}
+.ornate-panel-marble .panel-slice-mid {
+  background-image: url('assets/ui/panel_marble_ornate_mid.webp');
+  padding: 2px 7.4% 4px;
+  margin-top: -2px;
+  margin-bottom: -2px;
+}
+.ornate-panel-marble .panel-slice-bot {
+  background-image: url('assets/ui/panel_marble_ornate_bot.webp');
+}
+
+/* Variante Lapis-Lazuli Profond & Or Sculpté (Modales & Panneaux PC — alignement millimétré sans décroché !) */
+.ornate-panel-lapis .panel-slice-top {
+  background-image: url('assets/ui/panel_lapis_ornate_top.webp');
+}
+.ornate-panel-lapis .panel-slice-mid {
+  background-image: url('assets/ui/panel_lapis_ornate_mid.webp');
+  padding: 4px 8.6% 6px;
+  margin-top: -2px;
+  margin-bottom: -2px;
+}
+.ornate-panel-lapis .panel-slice-bot {
+  background-image: url('assets/ui/panel_lapis_ornate_bot.webp');
+}
+
+/* ==================== BOUTONS SCULPTÉS 3 TRANCHES HORIZONTALES (sl-l / sl-m / sl-r) ==================== */
+.sl-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  isolation: isolate;
+  text-decoration: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.52));
+  transition: transform 0.12s ease, filter 0.16s ease;
+}
+
+.sl-btn:hover:not(:disabled) {
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.64)) brightness(1.07);
+}
+
+.sl-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: stretch;
+  direction: ltr; /* Garantit sl-l à gauche et sl-r à droite même en Arabe RTL */
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sl-l,
+.sl-r {
+  height: 100%;
+  flex: 0 0 auto;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+}
+
+.sl-m {
+  flex: 1 1 auto;
+  min-width: 1px;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  margin-inline: -1px;
+}
+
+.sl-content {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+
+/* 1) Grand bouton principal JOUER • N : Or martelé + Colonnes Ioniques & Lauriers 3D */
+.sl-play {
+  height: 60px;
+}
+.sl-play .sl-l {
+  aspect-ratio: 173 / 180;
+  background-image: url('assets/ui/btn_play_gold_ionic_l.webp');
+}
+.sl-play .sl-m {
+  background-image: url('assets/ui/btn_play_gold_ionic_m.webp');
+}
+.sl-play .sl-r {
+  aspect-ratio: 173 / 180;
+  background-image: url('assets/ui/btn_play_gold_ionic_r.webp');
+}
+.sl-play .sl-content {
+  padding-inline: 54px;
+  font-family: var(--font-title);
+  font-size: clamp(1.18rem, 5.4vw, 1.48rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #2b1401;
+  text-shadow:
+    0 1px 0 rgba(255, 250, 214, 0.94),
+    0 -1px 1px rgba(68, 32, 2, 0.25);
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.modal-actions .sl-play .sl-content {
+  padding-inline: 48px;
+  font-size: clamp(0.84rem, 3.7vw, 1.06rem);
+  white-space: nowrap;
+}
+.sl-play .sl-content svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* 2) Boutons secondaires Bleu Lapis-Lazuli cerclés de Marbre Sculpté & Lauriers Dorés */
+.sl-lapis {
+  height: 49px;
+}
+.sl-lapis .sl-l {
+  aspect-ratio: 189 / 229;
+  background-image: url('assets/ui/btn_lapis_marble_l.webp');
+}
+.sl-lapis .sl-m {
+  background-image: url('assets/ui/btn_lapis_marble_m.webp');
+}
+.sl-lapis .sl-r {
+  aspect-ratio: 189 / 229;
+  background-image: url('assets/ui/btn_lapis_marble_r.webp');
+}
+.sl-lapis .sl-content {
+  padding-inline: 36px;
+  font-family: var(--font-title);
+  font-size: clamp(0.82rem, 3.6vw, 1.02rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fffbf0;
+  text-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.95),
+    0 0 8px rgba(255, 224, 150, 0.2);
+  line-height: 1.08;
+}
+.sl-lapis .sl-content svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Variante compacte 2 colonnes (DÉFI DU JOUR, OFFRANDE, TRÉSORS, MUSIQUES, modales) */
+.sl-lapis.sl-compact {
+  height: 45px;
+}
+.sl-lapis.sl-compact .sl-content {
+  padding-inline: 20px;
+  gap: 4px;
+  font-size: clamp(0.5rem, 2.25vw, 0.72rem);
+  letter-spacing: 0.015em;
+  line-height: 1.05;
+  white-space: normal;
+  word-break: keep-all;
+}
+.sl-lapis.sl-compact .sl-content svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* 3) Rubans Lapis & Or flanqués de Lauriers Dorés Externes 3D (Stats 0/100 | ★ 0 & Pied de page) */
+.sl-ribbon {
+  width: auto;
+  height: 36px;
+}
+.sl-ribbon .sl-l {
+  aspect-ratio: 128 / 156;
+  background-image: url('assets/ui/ribbon_laurel_lapis_l.webp');
+}
+.sl-ribbon .sl-m {
+  background-image: url('assets/ui/ribbon_laurel_lapis_m.webp');
+}
+.sl-ribbon .sl-r {
+  aspect-ratio: 128 / 156;
+  background-image: url('assets/ui/ribbon_laurel_lapis_r.webp');
+}
+.sl-ribbon .sl-content {
+  width: auto;
+  padding-inline: 36px;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #fff7dd;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.95);
+  white-space: nowrap;
+}
+.sl-ribbon .sl-content svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ==================== BOUTONS OCTOGONAUX 9-SLICE OR MARTELÉ & PERLES ANTIQUES ==================== */
+.marble-icon-btn {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: url('assets/ui/btn_oct_gold_lapis.webp') center / contain no-repeat;
+  color: #ffe89c;
+  font-weight: 700;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.58));
+  transition: transform 0.12s ease, filter 0.16s ease;
+}
+.marble-icon-btn:hover:not(:disabled) {
+  filter: drop-shadow(0 5px 11px rgba(0, 0, 0, 0.68)) brightness(1.09);
+}
+.marble-icon-btn svg {
+  width: 21px;
+  height: 21px;
+}
+
+.lang-pill-btn {
+  height: 44px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-style: solid;
+  border-width: 11px;
+  border-image-source: url('assets/ui/btn_oct_gold_lapis.webp');
+  border-image-slice: 66 fill;
+  border-image-repeat: stretch;
+  color: #fff3cc;
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.95);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.58));
+  transition: transform 0.12s ease, filter 0.16s ease;
+}
+.lang-pill-btn:hover {
+  filter: drop-shadow(0 5px 11px rgba(0, 0, 0, 0.68)) brightness(1.09);
+}
+.lang-pill-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ==================== ÉCRAN D'ACCUEIL ORFÈVRERIE (REF 0) ==================== */
+.home-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(10px + var(--safe-top)) 10px calc(10px + var(--safe-bottom));
+  background: url('assets/backgrounds/bg_home_olympus.webp') center top / cover no-repeat;
+}
+
+.home-top-bar,
+.home-hero-crest,
+.home-actions-panel,
+.home-bottom-strip {
+  position: relative;
+  z-index: 2;
+}
+
+.home-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline: 2px;
+}
+
+.home-top-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.home-hero-crest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: -10px;
+}
+
+/* Vrai Cartouche Sculpté Lapis + Médaillon Temple + Lauriers 3D (ratio natif exact 1238/672) */
+.home-title-cartouche {
+  position: relative;
+  width: min(96%, 364px);
+  aspect-ratio: 1238 / 672;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.62));
+}
+
+.cartouche-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.cartouche-overlay {
+  position: absolute;
+  top: 34.5%;
+  bottom: 10%;
+  left: 18.5%;
+  right: 18.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.home-title-h1 {
+  margin: 0;
+  font-size: clamp(1.18rem, 5.5vw, 1.56rem);
+  line-height: 1.18;
+  padding-block: 2px;
+  text-wrap: balance;
+}
+
+.home-subtitle-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.sub-rule {
+  flex: 1 1 10px;
+  max-width: 26px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #f5cd64, transparent);
+  opacity: 0.88;
+}
+
+.home-subtitle {
+  margin: 0;
+  font-size: clamp(0.68rem, 2.9vw, 0.84rem);
+  font-style: italic;
+  font-weight: 700;
+  color: #fff9e8;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.96);
+  white-space: nowrap;
+}
+
+.home-stats-ribbon {
+  margin-top: 2px;
+  height: 36px;
+}
+
+.stat-chunk {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.stat-chunk svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.stat-sep {
+  color: rgba(247, 206, 102, 0.72);
+  font-weight: 400;
+}
+
+/* Panneau marbre blanc veiné sculpté à fronton acanthe & frise méandre */
+.home-actions-panel {
+  width: 100%;
+  max-width: 410px;
+  margin: 0 auto;
+}
+
+.home-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.home-secondary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+}
+
+/* Gemme rubis cerclée d'or 3D (notification OFFRANDE, calée dans le lapis sans mordre sur la volute) */
+.notif-pip {
+  position: absolute;
+  top: 7px;
+  inset-inline-end: 16px;
+  z-index: 4;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #ffd1c7 0%, #ff4733 38%, #9c0d0d 82%, #590404 100%);
+  border: 1.8px solid #f7cf68;
+  box-shadow: 0 0 0 1px #4e2d04, 0 0 8px rgba(255, 76, 52, 0.92), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+}
+
+.home-bottom-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 2px;
+}
+
+.more-apps-btn {
+  height: 38px;
+  max-width: 96%;
+}
+.more-apps-btn .sl-content {
+  padding-inline: 36px;
+  font-size: clamp(0.68rem, 3vw, 0.79rem);
+}
+
+/* ==================== CARTE GRECQUE HD DES 7 RÉGIONS (REF 3) ==================== */
+.map-shell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #0b192c;
+}
+
+.map-header {
+  position: relative;
+  z-index: 6;
+  padding: calc(7px + var(--safe-top)) 10px 15px;
+  background:
+    linear-gradient(180deg, rgba(255, 248, 232, 0.48) 0%, rgba(196, 166, 114, 0.42) 100%),
+    url('assets/ui/marble_veined_tile.webp') center / 280px auto repeat;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 252, 238, 0.72);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.map-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 9px;
+  background: url('assets/sprites/frieze_meander.webp') repeat-x center / auto 100%;
+  border-top: 1.5px solid #e6be60;
+  border-bottom: 1.5px solid #6b4810;
+}
+
+.map-header-crest {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.god-bust {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2.5px solid #e8bd5d;
+  box-shadow: 0 0 0 2px #583b0f, 0 4px 10px rgba(0, 0, 0, 0.5);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.map-title-block {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.sculpted-logo-mini {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-family: var(--font-title);
+  font-size: clamp(0.75rem, 3.2vw, 0.94rem);
+  color: #362005;
+  text-shadow: 0 1px 0 rgba(255, 250, 232, 0.9);
+  line-height: 1.1;
+}
+.sculpted-logo-mini .laurel-svg { width: 16px; height: 22px; }
+
+.map-sub-bar {
+  margin-top: 3px;
+  padding: 0 6px;
+  border-style: solid;
+  border-width: 7px;
+  border-image-source: url('assets/ui/btn_oct_gold_lapis.webp');
+  border-image-slice: 66 fill;
+  border-image-repeat: stretch;
+  color: #fff2c6;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: inline-block;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+.map-main-layout {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  width: 100%;
+  position: relative;
+}
+
+.map-pc-sidebar {
+  display: none;
+}
+
+.map-viewport {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+.map-canvas-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.map-bg-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  filter: contrast(1.04) saturate(1.08);
+}
+
+.map-pillar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  background:
+    linear-gradient(90deg, rgba(58, 38, 16, 0.62) 0%, rgba(255, 250, 232, 0.36) 28%, rgba(210, 186, 144, 0.16) 65%, rgba(44, 28, 10, 0.66) 100%),
+    url('assets/ui/marble_veined_tile.webp') center top / 120px auto repeat-y;
+  border-left: 1.5px solid #e3b95c;
+  border-right: 1.5px solid #e3b95c;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.45);
+  z-index: 3;
+  pointer-events: none;
+}
+.map-pillar-left { left: 0; }
+.map-pillar-right { right: 0; }
+
+.map-trail-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.trail-base {
+  fill: none;
+  stroke: rgba(34, 24, 12, 0.34);
+  stroke-width: 0.6;
+  stroke-dasharray: 0.7 0.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trail-gold {
+  fill: none;
+  stroke: #ffd966;
+  stroke-width: 0.52;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 2px rgba(255, 214, 86, 0.95));
+}
+
+.region-plaque {
+  position: absolute;
+  transform: translateY(-50%);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 3px;
+  border-style: solid;
+  border-width: 9px;
+  border-image-source: url('assets/ui/plaque_marble_gold.webp');
+  border-image-slice: 66 fill;
+  border-image-repeat: stretch;
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.62));
+  max-width: 47%;
+  pointer-events: none;
+}
+.region-plaque.badge-left { left: 16px; }
+.region-plaque.badge-right { right: 16px; }
+.region-plaque.is-locked { filter: saturate(0.75) brightness(0.94) drop-shadow(0 5px 12px rgba(0, 0, 0, 0.62)); }
+
+.region-num-medal {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffe58c, #b77b16);
+  border: 2px solid #57380b;
+  color: #2d1802;
+  font-family: var(--font-title);
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.region-plaque-name {
+  font-family: var(--font-title);
+  font-size: 0.67rem;
+  color: #2b1904;
+  line-height: 1.12;
+}
+
+.region-plaque-range {
+  font-size: 0.59rem;
+  color: #5b3e14;
+  margin-top: 1px;
+}
+
+.map-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ui);
+  font-size: 0.56rem;
+  font-weight: 700;
+  background: linear-gradient(180deg, #2d4d75, #182c48);
+  color: #fff4d2;
+  border: 1.6px solid #d4a64a;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+  transition: transform 0.14s ease;
+  padding: 0;
+}
+
+.map-node.node-trial {
+  width: 24px;
+  height: 24px;
+  font-size: 0.63rem;
+  border-width: 2px;
+  border-color: #ffe78f;
+  box-shadow: 0 0 11px rgba(255, 212, 86, 0.78), 0 3px 9px rgba(0, 0, 0, 0.75);
+}
+
+.map-node.node-done {
+  background: linear-gradient(180deg, #47be5f, #1c7231);
+  color: #fffbe4;
+  border-color: #f6d578;
+}
+
+.map-node.node-current {
+  width: 32px;
+  height: 32px;
+  font-size: 0.78rem;
+  background: linear-gradient(180deg, #fff2a6, #e29818);
+  color: #2c1702;
+  border: 2.5px solid #fffbe0;
+  box-shadow: 0 0 20px rgba(255, 214, 72, 0.95), 0 4px 12px rgba(0, 0, 0, 0.65);
+  z-index: 6;
+  animation: pulseGold 1.8s infinite ease-in-out;
+}
+
+.map-node.node-locked {
+  background: linear-gradient(180deg, #4b5a6d, #273240);
+  color: #d8e1ec;
+  border-color: #8797ab;
+  opacity: 0.94;
+}
+
+.node-badge-ok, .node-badge-lock {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.node-badge-ok { background: #22883b; border: 1px solid #fff5cf; color: #ffffff; }
+.node-badge-lock { background: #19222e; border: 1px solid #96a5b8; color: #dce5f0; }
+.node-badge-ok svg, .node-badge-lock svg { width: 6px; height: 6px; }
+
+@keyframes pulseGold {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.09); }
+}
+
+.map-footer {
+  position: relative;
+  z-index: 6;
+  padding: 15px 12px calc(10px + var(--safe-bottom));
+  background:
+    linear-gradient(180deg, rgba(255, 248, 232, 0.45) 0%, rgba(188, 158, 108, 0.48) 100%),
+    url('assets/ui/marble_veined_tile.webp') center / 280px auto repeat;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 252, 238, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.map-footer::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 9px;
+  background: url('assets/sprites/frieze_meander.webp') repeat-x center / auto 100%;
+  border-top: 1.5px solid #6b4810;
+  border-bottom: 1.5px solid #e6be60;
+}
+
+.map-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 6px;
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: #352108;
+}
+.legend-item { display: inline-flex; align-items: center; gap: 4px; }
+.leg-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.leg-dot svg { width: 9px; height: 9px; }
+.leg-done { background: #2c9644; color: #fff; }
+.leg-cur { background: #f3b530; border: 2px solid #fff5cf; }
+.leg-lock { background: #485668; color: #e2eaf2; }
+.map-resume-btn { width: 100%; }
+
+/* ==================== ÉCRAN DE JEU (REF 1 TEMPLE D'ATHÉNA + REF 2 POSÉIDON) ==================== */
+.game-screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #0b192c;
+  position: relative;
+}
+
+.game-hud-top {
+  position: relative;
+  z-index: 6;
+  padding: calc(5px + var(--safe-top)) 8px 13px;
+  background:
+    linear-gradient(180deg, rgba(255, 248, 232, 0.46) 0%, rgba(190, 160, 108, 0.46) 100%),
+    url('assets/ui/marble_veined_tile.webp') center / 280px auto repeat;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 252, 238, 0.7);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.game-hud-top::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8px;
+  background: url('assets/sprites/frieze_meander.webp') repeat-x center / auto 100%;
+  border-top: 1.5px solid #e6be60;
+  border-bottom: 1.5px solid #6b4810;
+}
+
+.game-hud-top.storm-hud {
+  background: linear-gradient(180deg, #16304e 0%, #0b1c32 100%);
+}
+.game-hud-top.storm-hud::after {
+  background: linear-gradient(90deg, #0b2644 0%, #50bdf0 50%, #0b2644 100%);
+  height: 3px;
+  border: none;
+}
+
+.hud-row-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+/* Bannière de titre 9-slice Porphyre Pourpre & Or (Ref 1) / Saphir Tempête (Ref 2) */
+.hud-title-banner {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 4px;
+  border-style: solid;
+  border-width: 9px;
+  border-image-source: url('assets/ui/btn_crimson_gold.webp');
+  border-image-slice: 66 fill;
+  border-image-repeat: stretch;
+  filter: drop-shadow(0 3px 7px rgba(0, 0, 0, 0.55));
+}
+.storm-hud .hud-title-banner {
+  border-image-source: url('assets/ui/btn_storm_cyan.webp');
+}
+
+.hud-medallion {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #f6d06d;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+}
+
+.hud-trident-crest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #24679e, #0c2645);
+}
+.hud-trident-crest svg { width: 19px; height: 19px; }
+
+.hud-trial-text { min-width: 0; flex: 1; }
+
+.hud-region-tag {
+  font-size: 0.58rem;
+  color: #ffe8ad;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+.hud-level-name {
+  font-family: var(--font-title);
+  font-size: clamp(0.74rem, 3.1vw, 0.92rem);
+  color: #fff9e4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.95);
+}
+
+.hud-row-counters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+.hud-row-counters-v4 {
+  grid-template-columns: 1.05fr 0.78fr 1.17fr;
+  gap: 4px;
+}
+
+.hud-counter-plaque {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 4px;
+  min-width: 0;
+  border-style: solid;
+  border-width: 8px;
+  border-image-source: url('assets/ui/btn_oct_gold_lapis.webp');
+  border-image-slice: 66 fill;
+  border-image-repeat: stretch;
+  color: #ffefc4;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-shadow: 0 1.5px 2px rgba(0, 0, 0, 0.95);
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.48));
+  transition: filter 0.2s ease;
+}
+.hud-counter-plaque svg { width: 15px; height: 15px; flex-shrink: 0; }
+.hud-counter-plaque strong { color: #fffbe4; font-size: 0.78rem; }
+
+.hearts-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+.hearts-row svg {
+  width: 16px;
+  height: 16px;
+}
+.shield-mini-pip {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: 2px;
+  filter: drop-shadow(0 0 5px rgba(255, 224, 102, 0.95));
+}
+.shield-mini-pip svg {
+  width: 14px;
+  height: 14px;
+}
+
+.hud-plan-plaque.is-glow-active {
+  border-image-source: url('assets/ui/btn_oct_gold_solid.webp');
+  color: #ffffff;
+  filter: drop-shadow(0 0 10px rgba(255, 214, 92, 0.85)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+}
+.hud-plan-plaque.is-glow-active strong {
+  color: #ffffff;
+  text-shadow: 0 1.5px 3px rgba(56, 26, 0, 0.96);
+}
+
+.hud-tools-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.hud-tool-btn {
+  padding: 0 2px;
+  min-height: 32px;
+  min-width: 0;
+  border-style: solid;
+  border-width: 8px;
+  border-image-source: url('assets/ui/btn_oct_gold_lapis.webp');
+  border-image-slice: 66 fill;
+  border-image-repeat: stretch;
+  color: #fff2cc;
+  font-size: 0.62rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  white-space: nowrap;
+  text-shadow: 0 1.5px 2px rgba(0, 0, 0, 0.95);
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
+  transition: transform 0.12s ease, filter 0.16s ease;
+}
+.hud-tool-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
+.hud-tool-btn.is-empty { opacity: 0.65; }
+
+.tool-count-badge {
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe792, #c9861b);
+  border: 1px solid #fff7d6;
+  color: #291602;
+  font-size: 0.61rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-shadow: none;
+}
+
+/* Barre Vision d'Athéna intégrée proprement dans le HUD mobile */
+.athena-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 4px;
+  border-style: solid;
+  border-width: 7px;
+  border-image-source: url('assets/ui/btn_oct_gold_lapis.webp');
+  border-image-slice: 66 fill;
+  border-image-repeat: stretch;
+}
+
+.athena-preview-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.64rem;
+  font-family: var(--font-title);
+  color: #ffe89e;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+.athena-preview-title svg { width: 14px; height: 14px; }
+
+.athena-preview-items { display: flex; gap: 5px; }
+
+.mini-piece-badge {
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: rgba(246, 224, 174, 0.18);
+  border: 1.5px solid rgba(245, 200, 96, 0.78);
+  color: #fff6d8;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.game-stage-shell {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  position: relative;
+}
+
+.pc-side-panel { display: none; }
+
+.board-stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+#temple-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.board-banner-float {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  padding: 2px 8px;
+  border-style: solid;
+  border-width: 8px;
+  border-image-source: url('assets/ui/btn_storm_cyan.webp');
+  border-image-slice: 66 fill;
+  border-image-repeat: stretch;
+  color: #fff8de;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  max-width: 92%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.95);
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.68));
+}
+.board-banner-float.is-warning {
+  border-image-source: url('assets/ui/btn_crimson_gold.webp');
+}
+
+/* Bandeau Phase 1 V4 : "MÉMORISE LE PLAN · 5s" + bouton sculpté "PRÊT !" */
+.memorize-banner-float {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 5px;
+  max-width: 92%;
+  border-style: solid;
+  border-width: 8px;
+  border-image-source: url('assets/ui/btn_oct_gold_lapis.webp');
+  border-image-slice: 66 fill;
+  border-image-repeat: stretch;
+  color: #fff8de;
+  font-family: var(--font-title);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  text-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.96);
+  filter: drop-shadow(0 0 14px rgba(255, 214, 92, 0.72)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.7));
+}
+.memorize-banner-float svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.memorize-ready-btn {
+  padding: 0 4px;
+  min-height: 26px;
+  border-style: solid;
+  border-width: 6px;
+  border-image-source: url('assets/ui/btn_oct_gold_solid.webp');
+  border-image-slice: 66 fill;
+  border-image-repeat: stretch;
+  color: #ffffff;
+  font-family: var(--font-title);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1.5px 2px rgba(64, 30, 0, 0.95);
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55));
+  flex-shrink: 0;
+}
+.memorize-ready-btn:active {
+  transform: scale(0.95);
+}
+
+/* ==================== BARRE DE POUVOIRS + COMMANDES TACTILES BAS (9-SLICE SCULPTÉ) ==================== */
+.game-controls-dock {
+  position: relative;
+  z-index: 6;
+  padding: 12px 8px calc(7px + var(--safe-bottom));
+  background:
+    linear-gradient(180deg, rgba(255, 246, 226, 0.44) 0%, rgba(178, 146, 94, 0.50) 100%),
+    url('assets/ui/marble_veined_tile.webp') center / 280px auto repeat;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 252, 238, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.game-controls-dock::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 8px;
+  background: url('assets/sprites/frieze_meander.webp') repeat-x center / auto 100%;
+  border-top: 1.5px solid #6b4810;
+  border-bottom: 1.5px solid #e6be60;
+}
+
+.game-controls-dock.storm-dock {
+  background: linear-gradient(180deg, #132842 0%, #091526 100%);
+  padding-top: 8px;
+}
+.game-controls-dock.storm-dock::before {
+  background: linear-gradient(90deg, #0a2442 0%, #55c4f5 50%, #0a2442 100%);
+  height: 3px;
+  border: none;
+}
+
+.powers-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.power-chip-btn {
+  min-height: 42px;
+  min-width: 0;
+  padding: 0 2px;
+  border-style: solid;
+  border-width: 8px;
+  border-image-source: url('assets/ui/btn_oct_gold_lapis.webp');
+  border-image-slice: 66 fill;
+  border-image-repeat: stretch;
+  color: #fff4d2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  font-size: 0.61rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-shadow: 0 1.5px 2px rgba(0, 0, 0, 0.95);
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.52));
+  transition: transform 0.12s ease, filter 0.16s ease;
+}
+.power-chip-btn:disabled {
+  opacity: 1;
+  filter: saturate(0.42) brightness(0.74) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
+}
+
+.pow-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.pow-label {
+  font-size: 0.6rem;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+}
+.power-chip-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+/* Bouton VAGUE bleu saphir tempête sculpté 9-slice (Ref 2) */
+.power-chip-btn.is-storm-wave:not(:disabled) {
+  border-image-source: url('assets/ui/btn_storm_cyan.webp');
+  filter: drop-shadow(0 0 10px rgba(72, 214, 255, 0.78)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
+}
+.power-chip-btn.is-storm-wave .pow-label {
+  font-family: var(--font-title);
+  color: #edfcff;
+  text-shadow: 0 0 8px rgba(90, 226, 255, 0.9), 0 1.5px 2px rgba(0, 0, 0, 0.95);
+}
+
+.power-chip-btn.is-active {
+  border-image-source: url('assets/ui/btn_storm_cyan.webp');
+  filter: drop-shadow(0 0 12px rgba(105, 232, 255, 0.95));
+}
+
+.power-count-badge {
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe792, #ce8c1c);
+  border: 1px solid #fff7d6;
+  color: #2b1803;
+  font-size: 0.58rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: none;
+}
+.power-count-badge.is-ad-badge {
+  background: linear-gradient(180deg, #b82b3a, #6c111d);
+  border-color: #ffd87a;
+  color: #fff5d6;
+  font-size: 0.52rem;
+  padding: 0 3px;
+}
+
+/* Commandes principales du pouce sculptées 9-slice (↻ | ◀ | POSER | ▶) — direction LTR fixe même en RTL */
+.thumb-controls-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 5px;
+  direction: ltr;
+}
+
+.thumb-btn {
+  min-height: 54px;
+  min-width: 0;
+  padding: 0 2px;
+  border-style: solid;
+  border-width: 10px;
+  border-image-source: url('assets/ui/btn_oct_gold_lapis.webp');
+  border-image-slice: 66 fill;
+  border-image-repeat: stretch;
+  color: #fff2c6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  font-size: clamp(0.42rem, 2.0vw, 0.58rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
+  white-space: normal;
+  word-break: keep-all;
+  text-shadow: 0 1.5px 2px rgba(0, 0, 0, 0.95);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+  transition: transform 0.12s ease, filter 0.16s ease;
+}
+.thumb-btn svg { width: 21px; height: 21px; }
+
+/* Bouton POSER sculpté Porphyre Pourpre (Ref 1) / Or Massif (Ref 2) */
+.thumb-btn-place {
+  border-image-source: url('assets/ui/btn_crimson_gold.webp');
+  border-width: 10px;
+  color: #fff9e4;
+  font-family: var(--font-title);
+  font-size: clamp(0.62rem, 3.0vw, 0.86rem);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.95);
+}
+
+.storm-dock .thumb-btn-place {
+  border-image-source: url('assets/ui/btn_oct_gold_solid.webp');
+  color: #ffffff;
+  text-shadow:
+    0 2px 3px rgba(56, 26, 0, 0.95),
+    0 0 8px rgba(255, 248, 212, 0.45);
+}
+.storm-dock .thumb-btn-place svg {
+  filter: brightness(2.6) contrast(1.1) drop-shadow(0 2px 3px rgba(62, 28, 0, 0.92));
+}
+
+.dock-footer-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding-inline: 12px;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #3a2408;
+  text-align: center;
+}
+.storm-dock .dock-footer-caption { color: #ebd49c; }
+
+/* ==================== MODALES SCULPTÉES ORFÈVRERIE LAPIS & OR (3 TRANCHES) ==================== */
+.modal-root {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgba(5, 12, 24, 0.78);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+.modal-root.hidden { display: none; }
+
+.modal-card {
+  width: 100%;
+  max-width: 400px;
+  max-height: 88dvh;
+  color: #faf0d4;
+}
+
+.modal-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  max-height: 68dvh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 2px solid rgba(242, 198, 96, 0.45);
+  padding-bottom: 8px;
+}
+.modal-header-victory { justify-content: center; }
+
+.modal-title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 1.08rem;
+  color: #ffe89a;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.92);
+}
+
+.modal-body {
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: #f7ebd0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.modal-actions-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+}
+.modal-actions-row .sl-lapis.sl-compact .sl-content {
+  padding-inline: 14px;
+  font-size: clamp(0.48rem, 2.0vw, 0.64rem);
+  overflow-wrap: anywhere;
+}
+
+.modal-close-btn {
+  width: 38px;
+  height: 38px;
+}
+
+.fps-debug-badge {
+  position: fixed;
+  top: calc(6px + var(--safe-top));
+  left: calc(6px + var(--safe-left));
+  z-index: 9999;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(6, 14, 26, 0.84);
+  border: 1.5px solid #f0c45c;
+  color: #9cff85;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3 vraies étoiles d'or 3D rayonnantes (Modale Victoire) */
+.stars-display {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 2px 0 4px;
+}
+
+.star-slot {
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.star-slot:nth-child(2) {
+  width: 68px;
+  height: 68px;
+  transform: translateY(-6px);
+}
+
+.star-3d-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.star-slot.is-lit .star-3d-img {
+  filter: drop-shadow(0 0 14px rgba(255, 214, 88, 0.92)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
+}
+.star-slot.is-dim .star-3d-img {
+  filter: grayscale(1) brightness(0.36) opacity(0.65);
+}
+
+.reward-banner {
+  padding: 2px 10px;
+  border-style: solid;
+  border-width: 8px;
+  border-image-source: url('assets/ui/btn_oct_gold_lapis.webp');
+  border-image-slice: 66 fill;
+  border-image-repeat: stretch;
+  color: #ffe8a3;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 1.5px 2px rgba(0, 0, 0, 0.95);
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.52));
+}
+.drachmas-earned-banner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  align-self: center;
+  padding: 2px 14px;
+  font-family: var(--font-title);
+  font-size: 0.88rem;
+  color: #fff4be;
+  text-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.96);
+}
+.drachmas-earned-banner svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.ad-progress-track {
+  width: 100%;
+  height: 14px;
+  padding: 2px;
+  border-style: solid;
+  border-width: 4px;
+  border-image-source: url('assets/ui/btn_oct_gold_lapis.webp');
+  border-image-slice: 66 fill;
+  border-image-repeat: stretch;
+  overflow: hidden;
+}
+.ad-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #d8961c 0%, #ffe68c 65%, #fff8d6 100%);
+  transition: width 1.75s linear;
+}
+
+/* Contrôles Paramètres (9-slice sculpté Lapis & Or) */
+.setting-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 2px 5px;
+  border-style: solid;
+  border-width: 8px;
+  border-image-source: url('assets/ui/btn_oct_gold_lapis.webp');
+  border-image-slice: 66 fill;
+  border-image-repeat: stretch;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.48));
+}
+
+.setting-row-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.setting-row input[type="range"] { width: 100%; accent-color: #f0c45c; }
+
+.lang-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+  max-height: 200px;
+  overflow-y: auto;
+  padding-inline-end: 4px;
+}
+
+.lang-option-btn {
+  padding: 1px 4px;
+  border-style: solid;
+  border-width: 6px;
+  border-image-source: url('assets/ui/btn_oct_gold_lapis.webp');
+  border-image-slice: 66 fill;
+  border-image-repeat: stretch;
+  color: #faf0d4;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-align: start;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.92);
+}
+.lang-option-btn.is-selected {
+  border-image-source: url('assets/ui/btn_oct_gold_solid.webp');
+  color: #ffffff;
+  text-shadow: 0 1.5px 2px rgba(56, 24, 0, 0.95);
+}
+
+/* Playlist & Collection (9-slice sculpté Lapis & Or) */
+.list-card-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 5px;
+  border-style: solid;
+  border-width: 8px;
+  border-image-source: url('assets/ui/btn_oct_gold_lapis.webp');
+  border-image-slice: 66 fill;
+  border-image-repeat: stretch;
+  font-size: 0.78rem;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.48));
+}
+
+.tabs-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+.tabs-row-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+}
+.tabs-row-4 .tab-btn {
+  min-width: 0;
+  padding: 0 1px;
+  border-width: 5px;
+  font-size: clamp(0.44rem, 1.9vw, 0.58rem);
+  letter-spacing: 0;
+  line-height: 1.05;
+  white-space: normal;
+  word-break: keep-all;
+}
+
+/* Boutique d'aides V4 & Drachmes d'or (100 % 9-slice sculpté, 0 boîte CSS plate) */
+.shop-balance-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1px 6px;
+  border-style: solid;
+  border-width: 7px;
+  border-image-source: url('assets/ui/btn_oct_gold_lapis.webp');
+  border-image-slice: 66 fill;
+  border-image-repeat: stretch;
+  color: #fff4d2;
+  font-size: 0.8rem;
+  font-weight: 700;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+}
+.shop-balance-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.shop-balance-left svg { width: 17px; height: 17px; }
+.shop-balance-left strong { color: #ffe484; font-family: var(--font-title); font-size: 0.92rem; }
+.shop-balance-stars { color: #ffd966; font-family: var(--font-title); }
+
+.shop-item-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 1px 3px;
+  border-style: solid;
+  border-width: 8px;
+  border-image-source: url('assets/ui/btn_oct_gold_lapis.webp');
+  border-image-slice: 66 fill;
+  border-image-repeat: stretch;
+  filter: drop-shadow(0 3px 7px rgba(0, 0, 0, 0.52));
+}
+.shop-item-main {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.shop-item-icon {
+  width: 30px;
+  height: 30px;
+  border-style: solid;
+  border-width: 5px;
+  border-image-source: url('assets/ui/btn_oct_gold_lapis.webp');
+  border-image-slice: 66 fill;
+  border-image-repeat: stretch;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+}
+.shop-item-icon svg { width: 16px; height: 16px; }
+.shop-item-info { flex: 1; min-width: 0; }
+.shop-item-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  font-size: 0.76rem;
+  color: #ffe8a3;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
+}
+.shop-owned-pill {
+  padding: 0 3px;
+  border-style: solid;
+  border-width: 5px;
+  border-image-source: url('assets/ui/btn_oct_gold_lapis.webp');
+  border-image-slice: 66 fill;
+  border-image-repeat: stretch;
+  color: #fff4d2;
+  font-size: 0.6rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
+}
+.shop-item-desc {
+  font-size: 0.66rem;
+  color: #dce6f5;
+  line-height: 1.2;
+  margin-top: 1px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+.shop-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.shop-item-actions .hud-tool-btn {
+  flex: 1;
+  min-height: 24px;
+  border-width: 6px;
+  font-size: 0.65rem;
+}
+.shop-ad-btn {
+  border-image-source: url('assets/ui/btn_crimson_gold.webp');
+}
+
+.tab-btn {
+  padding: 1px 3px;
+  min-height: 30px;
+  border-style: solid;
+  border-width: 7px;
+  border-image-source: url('assets/ui/btn_oct_gold_lapis.webp');
+  border-image-slice: 66 fill;
+  border-image-repeat: stretch;
+  color: #f4e2b8;
+  font-family: var(--font-title);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-shadow: 0 1.5px 2px rgba(0, 0, 0, 0.95);
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.5));
+  transition: transform 0.12s ease, filter 0.16s ease;
+}
+.tab-btn.is-active {
+  border-image-source: url('assets/ui/btn_oct_gold_solid.webp');
+  color: #ffffff;
+  text-shadow: 0 1.5px 2.5px rgba(58, 26, 0, 0.96);
+  filter: drop-shadow(0 0 8px rgba(255, 214, 92, 0.72)) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55));
+}
+
+.offering-days-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.offering-day-card {
+  padding: 2px 2px;
+  border-style: solid;
+  border-width: 7px;
+  border-image-source: url('assets/ui/btn_oct_gold_lapis.webp');
+  border-image-slice: 66 fill;
+  border-image-repeat: stretch;
+  text-align: center;
+  font-size: 0.7rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.92);
+}
+.offering-day-card.is-claimed {
+  border-image-source: url('assets/ui/btn_storm_cyan.webp');
+  filter: drop-shadow(0 0 7px rgba(84, 216, 255, 0.55));
+}
+
+/* Toast notifications */
+.toast-root {
+  position: absolute;
+  bottom: 92px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 90%;
+  max-width: 440px;
+}
+
+.toast-pill {
+  padding: 2px 10px;
+  border-style: solid;
+  border-width: 8px;
+  border-image-source: url('assets/ui/btn_oct_gold_lapis.webp');
+  border-image-slice: 66 fill;
+  border-image-repeat: stretch;
+  color: #fff6d8;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-shadow: 0 1.5px 2px rgba(0, 0, 0, 0.95);
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.68));
+  text-align: center;
+}
+
+/* Petit téléphone (360x800 ou hauteur réduite) */
+@media (max-width: 375px), (max-height: 760px) {
+  .home-screen { padding: calc(8px + var(--safe-top)) 8px calc(8px + var(--safe-bottom)); }
+  .home-title-cartouche { width: min(94%, 326px); }
+  .home-title-h1 { font-size: clamp(1.12rem, 5.3vw, 1.4rem); }
+  .home-subtitle { font-size: 0.66rem; }
+  .sl-play { height: 54px; }
+  .sl-play .sl-content { padding-inline: 48px; font-size: 1.12rem; }
+  .sl-lapis { height: 44px; }
+  .sl-lapis.sl-compact { height: 42px; }
+  .sl-lapis.sl-compact .sl-content { padding-inline: 23px; font-size: 0.57rem; }
+  .home-stats-ribbon { height: 33px; }
+  .more-apps-btn { height: 35px; }
+  .hud-tool-btn { border-width: 7px; font-size: 0.57rem; gap: 2.5px; }
+  .hud-counter-plaque { border-width: 7px; font-size: 0.62rem; gap: 3px; }
+  .hud-counter-plaque strong { font-size: 0.69rem; }
+  .hearts-row svg { width: 14px; height: 14px; }
+  .memorize-banner-float { border-width: 7px; font-size: 0.65rem; gap: 6px; }
+  .thumb-btn { min-height: 48px; }
+  .power-chip-btn { min-height: 38px; border-width: 7px; }
+  .pow-label { font-size: 0.53rem; }
+}
+
+/* ==================== VRAI PC PLEIN ÉCRAN 16:9 (>= 960px paysage) ==================== */
+@media (min-width: 960px) and (min-aspect-ratio: 6/5) {
+  #app-frame {
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    background: transparent;
+  }
+
+  /* 1) Accueil PC 16:9 panoramique lumineux AAA */
+  .home-screen {
+    background: transparent;
+    padding: 18px 40px 18px;
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    grid-template-rows: auto 1fr auto;
+    column-gap: 44px;
+    align-items: center;
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  .home-top-bar { grid-column: 1 / -1; }
+  .home-hero-crest {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 0;
+    align-items: center;
+  }
+  .home-title-cartouche {
+    width: min(100%, 540px);
+  }
+  .home-title-h1 {
+    font-size: clamp(1.72rem, 2.85vw, 2.2rem);
+    line-height: 1.22;
+    padding-block: 3px;
+  }
+  .home-subtitle {
+    font-size: 0.98rem;
+  }
+  .home-stats-ribbon {
+    margin-top: 10px;
+    height: 44px;
+  }
+  .home-stats-ribbon .sl-content {
+    padding-inline: 44px;
+    font-size: 0.96rem;
+  }
+  .home-actions-panel {
+    grid-column: 2;
+    grid-row: 2;
+    max-width: 445px;
+    width: 100%;
+    justify-self: center;
+  }
+  .home-actions-panel .sl-play { height: 64px; }
+  .home-actions-panel .sl-play .sl-content { padding-inline: 60px; font-size: 1.38rem; }
+  .home-actions-panel .sl-lapis { height: 52px; }
+  .home-actions-panel .sl-lapis .sl-content { padding-inline: 42px; font-size: 1.02rem; }
+  .home-actions-panel .sl-lapis.sl-compact { height: 48px; }
+  .home-actions-panel .sl-lapis.sl-compact .sl-content { padding-inline: 25px; font-size: 0.78rem; }
+  .home-bottom-strip { grid-column: 1 / -1; grid-row: 3; }
+  .more-apps-btn { height: 42px; }
+  .more-apps-btn .sl-content { padding-inline: 42px; font-size: 0.86rem; }
+
+  /* 2) Carte Grecque PC 16:9 */
+  .map-shell {
+    background: transparent;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .map-header {
+    border-radius: 8px;
+    margin: 10px 18px 0;
+    border: 2px solid #dfaf4c;
+  }
+  .map-main-layout {
+    padding: 12px 18px 16px;
+    gap: 22px;
+    align-items: stretch;
+    justify-content: center;
+  }
+  .map-viewport {
+    flex: 0 1 560px;
+    border: 3px solid #d9ab4c;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72);
+  }
+  .map-pc-sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 320px;
+    justify-content: center;
+  }
+  .map-footer { display: none; }
+  .map-legend-pc {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    color: #f8e5b6;
+    font-size: 0.82rem;
+    margin: 8px 0 12px;
+  }
+
+  /* 3) Jeu PC 16:9 : Temple central + 2 panneaux sculptés Lapis & Or */
+  .game-screen {
+    background: transparent;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 10px 22px 8px;
+    gap: 6px;
+  }
+  .game-hud-top { display: none; }
+
+  .game-stage-shell {
+    display: grid;
+    grid-template-columns: 290px minmax(420px, 560px) 290px;
+    gap: 20px;
+    align-items: stretch;
+    justify-content: center;
+  }
+
+  .board-stage {
+    border-style: solid;
+    border-width: 11px;
+    border-image-source: url('assets/ui/plaque_marble_gold.webp');
+    border-image-slice: 56;
+    border-image-repeat: stretch;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.78), inset 0 0 14px rgba(0, 0, 0, 0.6);
+    background: #0a1829;
+  }
+  .is-storm-screen .board-stage {
+    border-image-source: url('assets/ui/btn_storm_cyan.webp');
+    border-image-slice: 56;
+    box-shadow: 0 0 36px rgba(68, 198, 255, 0.28), 0 18px 46px rgba(0, 0, 0, 0.84);
+  }
+
+  .pc-side-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .pc-panel-body {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .pc-panel-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pc-panel-head .marble-icon-btn {
+    width: 38px;
+    height: 38px;
+  }
+  .pc-panel-head-title {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+  }
+  .pc-panel-head-title .hud-level-name {
+    font-size: 0.8rem;
+    white-space: normal;
+    line-height: 1.18;
+    padding-inline: 2px;
+  }
+  .pc-panel-title {
+    font-family: var(--font-title);
+    font-size: 1.05rem;
+    color: #ffe89a;
+    text-align: center;
+    text-shadow: 0 2px 3px rgba(0, 0, 0, 0.9);
+  }
+  .pc-panel-sub {
+    font-size: 0.78rem;
+    color: #d6e4f4;
+    text-align: center;
+  }
+
+  .pc-section-label {
+    font-family: var(--font-title);
+    font-size: 0.72rem;
+    color: #f8d474;
+    letter-spacing: 0.08em;
+    border-bottom: 1.5px solid rgba(235, 192, 96, 0.38);
+    padding-bottom: 4px;
+    text-align: center;
+  }
+
+  .pc-counters-stack,
+  .pc-tools-stack,
+  .pc-powers-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .pc-powers-stack .power-chip-btn {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0 6px;
+    min-height: 38px;
+    font-size: 0.75rem;
+  }
+  .pc-powers-stack .pow-label { font-size: 0.75rem; flex: 1; text-align: start; margin-inline-start: 6px; }
+  .pc-powers-stack .power-chip-btn svg { width: 17px; height: 17px; }
+
+  .athena-preview-pc {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 6px;
+    background: rgba(14, 34, 58, 0.85);
+    border: 1.5px solid #e8bc5c;
+  }
+
+  .pc-keys-legend {
+    font-size: 0.72rem;
+    line-height: 1.48;
+    color: #f4e6c4;
+    text-align: center;
+    padding: 4px 6px;
+    text-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.92);
+  }
+
+  .pc-caption-note {
+    font-size: 0.67rem;
+    color: #ecd6a6;
+    text-align: center;
+    line-height: 1.32;
+  }
+
+  .game-controls-dock {
+    width: 560px;
+    max-width: 100%;
+    margin: 0 auto 10px;
+    padding: 4px 10px 6px;
+    background: transparent;
+    box-shadow: none;
+  }
+  .game-controls-dock::before { display: none; }
+  .game-controls-dock.storm-dock { background: transparent; padding-top: 4px; }
+  .game-controls-dock .powers-strip { display: none; }
+  .game-controls-dock .dock-footer-caption { display: none; }
+  .game-controls-dock .thumb-btn { min-height: 46px; }
+}
+
+/* ==================== SYSTÈME 5 VIES SCULPTÉ (ACCUEIL, HUD & MODALE 0/5) ==================== */
+.stat-lives-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #fff7dd;
+  font-weight: 700;
+  font-size: inherit;
+  cursor: pointer;
+  padding: 0 2px;
+}
+.stat-lives-btn:hover {
+  filter: brightness(1.15);
+}
+
+.home-stats-ribbon .sl-content {
+  padding-inline: 30px;
+  gap: 6px;
+  font-size: clamp(0.68rem, 2.9vw, 0.82rem);
+}
+
+.lives-text {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #fff8de;
+  letter-spacing: 0.01em;
+}
+.lives-free-text,
+.lives-inf-text {
+  color: #ffe58c;
+}
+.lives-timer-inline {
+  font-size: 0.62rem;
+  color: #ffe28e;
+  opacity: 0.94;
+}
+
+.modal-header-lives {
+  justify-content: space-between;
+}
+.lives-modal-body {
+  text-align: center;
+  gap: 8px;
+}
+.lives-defeat-reason {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #ffd3c4;
+}
+.lives-modal-hearts-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 2px 0;
+}
+.lives-modal-heart {
+  display: inline-flex;
+  width: 26px;
+  height: 26px;
+}
+.lives-modal-heart svg {
+  width: 100%;
+  height: 100%;
+}
+.lives-modal-heart.is-full {
+  filter: drop-shadow(0 0 8px rgba(255, 76, 56, 0.72));
+}
+.lives-modal-ratio {
+  margin-inline-start: 6px;
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+  color: #ffe89a;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.92);
+}
+.lives-timer-banner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  align-self: center;
+  font-variant-numeric: tabular-nums;
+}
+.lives-timer-banner svg {
+  width: 16px;
+  height: 16px;
+}
+.lives-balance-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  color: #ffe699;
+  font-weight: 700;
+}
+.lives-balance-line span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.lives-balance-line svg {
+  width: 16px;
+  height: 16px;
+}
+.lives-rule-note {
+  margin: 0;
+  font-size: 0.74rem;
+  color: #d9e5f5;
+  line-height: 1.35;
+}
+.lives-lost-banner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  align-self: center;
+}
+.lives-lost-banner svg {
+  width: 16px;
+  height: 16px;
+}
+.lives-action-btn .sl-content {
+  font-size: clamp(0.68rem, 2.9vw, 0.84rem);
+  padding-inline: 40px;
+}
+.lives-action-btn.sl-play .sl-content {
+  padding-inline: 58px;
+  font-size: clamp(0.62rem, 2.75vw, 0.78rem);
+  white-space: normal;
+  line-height: 1.12;
+  gap: 5px;
+}
+.lives-action-btn.sl-play .sl-content svg {
+  width: 16px;
+  height: 16px;
+}
+
+.landscape-thumb-pad {
+  display: none;
+}
+
+/* ==================== SMARTPHONE PAYSAGE (EX. IPHONE COUCHÉ 844x390) ==================== */
+@media (orientation: landscape) and (max-height: 540px) {
+  #app-frame {
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+  }
+
+  /* 1) Accueil mobile paysage : 2 colonnes aérées sans aucun débordement vertical ni empiétement encoche */
+  .home-screen {
+    background: url('assets/backgrounds/bg_home_olympus_wide.webp') center / cover no-repeat;
+    padding: 6px calc(12px + var(--safe-right)) 6px calc(12px + var(--safe-left));
+    display: grid;
+    grid-template-columns: 1.04fr 0.96fr;
+    grid-template-rows: auto 1fr auto;
+    column-gap: 14px;
+    row-gap: 2px;
+    align-items: center;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  .home-top-bar {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .home-top-bar .marble-icon-btn { width: 34px; height: 34px; }
+  .home-top-bar .marble-icon-btn svg { width: 17px; height: 17px; }
+  .home-top-bar .lang-pill-btn { height: 34px; border-width: 8px; font-size: 0.7rem; }
+  .home-hero-crest {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 0;
+    gap: 4px;
+  }
+  .home-title-cartouche {
+    width: min(100%, 315px);
+  }
+  .home-title-h1 {
+    font-size: clamp(1.02rem, 2.5vw, 1.32rem);
+  }
+  .home-subtitle {
+    font-size: 0.62rem;
+  }
+  .home-stats-ribbon {
+    height: 30px;
+    margin-top: 0;
+  }
+  .home-stats-ribbon .sl-content {
+    padding-inline: 24px;
+    gap: 5px;
+    font-size: 0.66rem;
+  }
+  .home-actions-panel {
+    grid-column: 2;
+    grid-row: 2;
+    max-width: 340px;
+    width: 100%;
+    justify-self: center;
+  }
+  .home-actions-panel .panel-slice-top { max-height: 46px; }
+  .home-actions-panel .panel-slice-bot { max-height: 28px; }
+  .home-panel-body { gap: 4px; }
+  .home-actions-panel .sl-play { height: 40px; }
+  .home-actions-panel .sl-play .sl-content { padding-inline: 44px; font-size: 0.92rem; }
+  .home-actions-panel .sl-lapis { height: 34px; }
+  .home-actions-panel .sl-lapis .sl-content { padding-inline: 28px; font-size: 0.74rem; }
+  .home-actions-panel .sl-lapis.sl-compact { height: 32px; }
+  .home-actions-panel .sl-lapis.sl-compact .sl-content { padding-inline: 18px; font-size: 0.57rem; gap: 3px; }
+  .home-secondary-grid { gap: 4px; }
+  .home-bottom-strip {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    padding-top: 0;
+  }
+  .more-apps-btn { height: 30px; }
+  .more-apps-btn .sl-content { padding-inline: 28px; font-size: 0.68rem; }
+
+  /* 2) Carte mobile paysage : carte + panneau latéral compact (respect strict encoche gauche/droite) */
+  .map-header {
+    padding: 4px calc(10px + var(--safe-right)) 10px calc(10px + var(--safe-left));
+  }
+  .map-header .marble-icon-btn { width: 34px; height: 34px; }
+  .god-bust { width: 32px; height: 32px; }
+  .sculpted-logo-mini { font-size: 0.78rem; }
+  .map-sub-bar { font-size: 0.6rem; border-width: 5px; margin-top: 1px; }
+  .map-main-layout {
+    padding: 6px calc(10px + var(--safe-right)) 6px calc(10px + var(--safe-left));
+    gap: 10px;
+  }
+  .map-pc-sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 230px;
+    justify-content: center;
+  }
+  .map-pc-sidebar .sl-lapis { height: 42px; }
+  .map-pc-sidebar .sl-lapis .sl-content { font-size: 0.58rem; padding-inline: 24px; line-height: 1.06; }
+  .map-pc-sidebar .panel-slice-top { max-height: 28px; }
+  .map-pc-sidebar .panel-slice-bot { max-height: 18px; }
+  .map-footer { display: none; }
+  .map-legend-pc {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    color: #f8e5b6;
+    font-size: 0.68rem;
+    margin: 4px 0 6px;
+  }
+
+  /* 3) Jeu mobile paysage : 3 colonnes (HUD gauche | Plateau pleine hauteur | Aides + Pouce droit, respect strict encoche) */
+  .game-screen {
+    background: transparent;
+    padding: 4px calc(8px + var(--safe-right)) 4px calc(8px + var(--safe-left));
+    gap: 0;
+  }
+  .game-hud-top { display: none; }
+  .game-controls-dock { display: none; }
+
+  .game-stage-shell {
+    display: grid;
+    grid-template-columns: minmax(170px, 192px) minmax(240px, 1fr) minmax(186px, 206px);
+    gap: 6px;
+    align-items: stretch;
+    height: 100%;
+  }
+
+  .board-stage {
+    border-style: solid;
+    border-width: 6px;
+    border-image-source: url('assets/ui/plaque_marble_gold.webp');
+    border-image-slice: 56;
+    border-image-repeat: stretch;
+    background: #0a1829;
+  }
+  .is-storm-screen .board-stage {
+    border-image-source: url('assets/ui/btn_storm_cyan.webp');
+    border-image-slice: 56;
+  }
+
+  .pc-side-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+  }
+  .pc-panel-card {
+    max-height: 100%;
+  }
+  .pc-panel-card .panel-slice-top { max-height: 24px; }
+  .pc-panel-card .panel-slice-bot { max-height: 16px; }
+  .pc-panel-card .panel-slice-mid {
+    padding: 2px 7% 3px;
+  }
+  .pc-panel-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .pc-panel-head {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .pc-panel-head .marble-icon-btn { width: 30px; height: 30px; }
+  .pc-panel-head .marble-icon-btn svg { width: 15px; height: 15px; }
+  .pc-panel-head-title { flex: 1; min-width: 0; text-align: center; }
+  .pc-panel-head-title .hud-region-tag { font-size: 0.46rem; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.05; }
+  .pc-panel-head-title .hud-level-name { font-size: 0.56rem; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.08; }
+  .pc-section-label,
+  .pc-caption-note,
+  .pc-only-label { display: none; }
+
+  .pc-counters-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .pc-counters-stack .hud-counter-plaque {
+    border-width: 6px;
+    font-size: 0.6rem;
+    padding: 0 3px;
+    min-height: 24px;
+  }
+  .pc-counters-stack .hud-counter-plaque strong { font-size: 0.66rem; }
+  .pc-counters-stack .hud-counter-plaque svg { width: 13px; height: 13px; }
+  .pc-tools-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .pc-tools-stack .hud-tool-btn {
+    min-height: 25px;
+    border-width: 6px;
+    font-size: 0.58rem;
+    gap: 4px;
+    padding-inline: 4px;
+  }
+
+  .pc-powers-stack {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .pc-powers-stack .power-chip-btn {
+    flex-direction: column;
+    min-height: 36px;
+    border-width: 6px;
+    padding: 0 2px;
+    gap: 1px;
+    font-size: 0.5rem;
+  }
+  .pc-powers-stack .pow-label {
+    font-size: 0.46rem;
+    line-height: 1.05;
+    text-align: center;
+    margin-inline-start: 0;
+    white-space: normal;
+    word-break: keep-all;
+    overflow: visible;
+    text-overflow: clip;
+    max-width: 100%;
+  }
+  .pc-powers-stack .power-chip-btn svg { width: 12px; height: 12px; }
+  .pc-powers-stack .power-count-badge {
+    height: 13px;
+    min-width: 14px;
+    font-size: 0.48rem;
+  }
+
+  .landscape-thumb-pad {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 2px;
+  }
+  .landscape-thumb-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.48fr) minmax(0, 0.88fr) minmax(0, 0.88fr);
+    gap: 3px;
+    direction: ltr;
+  }
+  .ls-thumb-btn {
+    min-height: 44px;
+    border-width: 7px;
+    font-size: 0.42rem;
+    letter-spacing: 0;
+    gap: 0;
+  }
+  .ls-thumb-btn svg { width: 18px; height: 18px; }
+  .ls-thumb-place {
+    min-height: 46px;
+    border-width: 9px;
+    flex-direction: row;
+    gap: 6px;
+    font-size: 0.84rem;
+  }
+  .ls-thumb-place svg { width: 18px; height: 18px; }
+
+  .memorize-banner-float {
+    top: 8px;
+    border-width: 6px;
+    font-size: 0.62rem;
+    gap: 5px;
+  }
+  .memorize-ready-btn {
+    min-height: 22px;
+    font-size: 0.6rem;
+  }
+
+  /* 4) Modales compactes lisibles sur 844x390 (0 coupure de bouton en bas + respect encoche !) */
+  .modal-root { padding: 4px calc(12px + var(--safe-right)) 4px calc(12px + var(--safe-left)); }
+  .modal-close-btn { width: 32px; height: 32px; }
+  .modal-card {
+    max-width: 500px;
+    max-height: 98dvh;
+  }
+  .modal-card .panel-slice-top { max-height: 22px; }
+  .modal-card .panel-slice-bot { max-height: 14px; }
+  .modal-inner {
+    max-height: calc(98dvh - 38px);
+    gap: 4px;
+    padding: 0 7% 2px;
+  }
+  .modal-header { padding-bottom: 3px; }
+  .modal-title { font-size: 0.86rem; }
+  .modal-body { font-size: 0.7rem; gap: 3px; line-height: 1.25; }
+  .lives-modal-body { gap: 3px; }
+  .lives-modal-hearts-row { padding: 0; gap: 4px; }
+  .lives-modal-heart { width: 17px; height: 17px; }
+  .lives-modal-ratio { font-size: 0.84rem; }
+  .lives-timer-banner { border-width: 5px; font-size: 0.68rem; padding: 0 8px; }
+  .lives-balance-line { font-size: 0.72rem; }
+  .lives-rule-note { font-size: 0.64rem; line-height: 1.18; }
+  .lives-defeat-reason { font-size: 0.66rem; }
+  .modal-actions { gap: 4px; margin-top: 0; }
+  .modal-actions .sl-play { height: 36px; }
+  .modal-actions .sl-play .sl-content { font-size: 0.74rem; padding-inline: 44px; white-space: nowrap; }
+  .modal-actions .sl-lapis { height: 31px; }
+  .modal-actions .sl-lapis .sl-content { font-size: 0.68rem; padding-inline: 28px; }
+  .modal-actions .sl-lapis.sl-compact { height: 30px; }
+  .modal-actions .sl-lapis.sl-compact .sl-content { font-size: 0.62rem; padding-inline: 18px; }
+}
+
+/* Les boutiques restent accessibles sur l’accueil. */
+body:not(:has(#btn-home-play)) #cg-stores,
+body:has(:is(.modal-backdrop, .modal-layer, .modal-root, .modal-overlay, .riviera-modal-wrap, .modal-card):not(.hidden)) #cg-stores { display: none !important; }
+body #cg-stores { box-sizing: border-box; }
+body #cg-stores button { min-width: 24px; min-height: 24px; height: auto; width: auto; margin: 0; }
+@media (max-width: 365px) { #cg-stores span { white-space: normal; line-height: 1.05; text-align: center; } }

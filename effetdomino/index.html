@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://contegames.com/effetdomino/">
+  <link rel="icon" type="image/webp" href="assets/branding/icon_512.webp">
+<script src="src/musique_accueil.js?v=3"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>L’Effet Domino — Conte Games Studio</title>
+  
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Fond Pixar d'atelier plein écran -->
+    <div id="bg-layer" class="bg-layer"></div>
+    <div class="bg-vignette"></div>
+
+    <!-- ==================== ÉCRAN ACCUEIL (fidèle ref1) ==================== -->
+    <section id="screen-home" class="screen screen-home active">
+      <canvas id="home-canvas" class="home-canvas"></canvas>
+
+      <div class="home-topbar">
+        <button id="btn-home-music" class="icon-medallion" data-i18n-title="music_title" title="Musiques" aria-label="Musiques">♪</button>
+        <button id="btn-home-lives" class="lives-pill" type="button">
+          <span id="home-lives-hearts" class="lives-hearts-txt">❤️ 5/5</span>
+          <span id="home-lives-timer" class="lives-timer hidden"></span>
+        </button>
+        <div class="coin-pill" id="home-coins-pill">
+          <span class="coin-disc">●</span>
+          <span id="home-coins-val">0</span>
+        </div>
+      </div>
+
+      <div class="home-hero">
+        <img id="home-logo" src="./assets/ui/logo_effet_domino.webp" alt="L'Effet Domino" class="home-logo" draggable="false" />
+      </div>
+
+      <div class="home-spacer"></div>
+
+      <div class="home-footer">
+        <div class="level-plaque" id="home-level-badge">NIVEAU 1 / 100</div>
+
+        <button id="btn-play" class="btn-sculpt btn-coral btn-play">
+          <span class="play-tri">▶</span>
+          <span data-i18n="play">JOUER</span>
+        </button>
+
+        <div class="home-nav-row">
+          <button id="btn-levels" class="btn-sculpt btn-teal btn-nav">
+            <span class="nav-ico">☰</span>
+            <span data-i18n="levels">NIVEAUX</span>
+          </button>
+          <button id="btn-atelier" class="btn-sculpt btn-teal btn-nav">
+            <span class="nav-ico">⚒</span>
+            <span data-i18n="atelier">ATELIER</span>
+          </button>
+          <button id="btn-settings" class="btn-sculpt btn-teal btn-nav">
+            <span class="nav-ico">⚙</span>
+            <span data-i18n="settings">RÉGLAGES</span>
+          </button>
+        </div>
+
+        <a id="link-other-apps" class="discover-link" href="https://contegames.com" target="_blank" rel="noopener" data-i18n="discover_more">Découvrir nos autres applications</a>
+      </div>
+    </section>
+
+    <!-- ==================== ÉCRAN JEU (fidèle ref2, ref3, ref4) ==================== -->
+    <section id="screen-game" class="screen screen-game">
+      <header class="game-hud">
+        <div class="hud-row-top">
+          <button id="btn-game-home" class="icon-medallion" data-i18n-title="home" title="Accueil" aria-label="Accueil">⌂</button>
+          <div id="hud-level-badge" class="level-plaque hud-level">NIVEAU 1 / 100</div>
+          <div class="hud-right-tools">
+            <button id="hud-lives" class="hud-lives-pill hidden" type="button"><span class="hud-heart">❤️</span><strong id="hud-lives-val">5</strong></button>
+            <button id="btn-game-hint" class="icon-medallion icon-hint" data-i18n-title="hint" title="Indice" aria-label="Indice">?</button>
+            <button id="btn-game-pause" class="icon-medallion" data-i18n-title="pause" title="Pause" aria-label="Pause">⏸</button>
+          </div>
+        </div>
+
+        <div class="hud-row-mission">
+          <div id="hud-mission-plaque" class="parchment-plaque">
+            <img id="hud-mission-icon" class="mission-ico" src="./assets/sprites/chest_closed.webp" alt="" />
+            <span id="hud-mission-text">OUVRIR LE COFFRE</span>
+          </div>
+          <div class="hud-counters-pair">
+            <div id="hud-moves-badge" class="teal-badge moves-badge">
+              <span id="hud-moves-label">GESTES</span>
+              <strong id="hud-moves-count">13/13</strong>
+            </div>
+            <div id="hud-pieces-badge" class="teal-badge">
+              <span id="hud-pieces-label">PIÈCES</span>
+              <strong id="hud-pieces-count">0/3</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compteur 2 interrupteurs (visible sur niveaux switches comme ref4) -->
+        <div id="hud-switches-bar" class="hud-switches-bar hidden">
+          <div id="sw-badge-left" class="sw-pill sw-left">
+            <span class="sw-dot"></span>
+            <span data-i18n="left_switch">GAUCHE</span>
+            <strong id="sw-left-val">0/1</strong>
+          </div>
+          <div id="sw-badge-right" class="sw-pill sw-right">
+            <span class="sw-dot"></span>
+            <span data-i18n="right_switch">DROITE</span>
+            <strong id="sw-right-val">0/1</strong>
+          </div>
+        </div>
+
+        <!-- Perles dorées de chaîne en cours (visible pendant le déclenchement comme ref3) -->
+        <div id="hud-chain-bar" class="hud-chain-bar hidden">
+          <div class="chain-tag"><span data-i18n="chain_label">CHAÎNE</span> <strong id="hud-chain-num">0/9</strong></div>
+          <div id="hud-chain-pearls" class="chain-pearls"></div>
+        </div>
+      </header>
+
+      <main class="board-stage">
+        <canvas id="game-canvas" class="game-canvas"></canvas>
+
+        <!-- Barre flottante de rotation/retrait quand une pièce posée est sélectionnée -->
+        <div id="piece-controls" class="piece-controls hidden">
+          <button id="btn-rot-left" class="btn-sculpt btn-teal btn-mini" data-i18n="rotate_left">↺ -15°</button>
+          <button id="btn-rot-right" class="btn-sculpt btn-teal btn-mini" data-i18n="rotate_right">↻ +15°</button>
+          <button id="btn-pickup" class="btn-sculpt btn-coral btn-mini" data-i18n="remove_piece">REPRENDRE</button>
+        </div>
+      </main>
+
+      <footer class="game-dock">
+        <!-- Plateau PIÈCES RESTANTES (fidèle ref2) -->
+        <div id="tray-bar" class="tray-bar">
+          <div class="tray-title" data-i18n="pieces_left">PIÈCES RESTANTES</div>
+          <div id="tray-items" class="tray-items"></div>
+        </div>
+
+        <!-- Barre progression du mécanisme (pendant réaction en chaîne fidèle ref3) -->
+        <div id="run-progress-bar" class="run-progress-bar hidden">
+          <div class="attempts-pill" id="hud-attempts-pill">1 ESSAI</div>
+          <div class="progress-track-wrap">
+            <div class="progress-title" data-i18n="mech_progress">PROGRESSION DU MÉCANISME</div>
+            <div class="progress-track"><div id="run-progress-fill" class="progress-fill"></div></div>
+          </div>
+        </div>
+
+        <!-- Gros boutons bas : ANNULER, RECOMMENCER, DÉCLENCHER -->
+        <div class="action-row">
+          <button id="btn-undo" class="btn-sculpt btn-teal btn-act">
+            <span>↶</span> <span data-i18n="undo">ANNULER</span>
+          </button>
+          <button id="btn-reset" class="btn-sculpt btn-teal btn-act">
+            <span>↻</span> <span data-i18n="reset">RECOMMENCER</span>
+          </button>
+          <button id="btn-trigger" class="btn-sculpt btn-coral btn-trigger">
+            <span>▶</span> <span data-i18n="trigger">DÉCLENCHER</span>
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== MODALE CARTE 100 NIVEAUX ==================== -->
+    <div id="modal-levels" class="modal-backdrop hidden">
+      <div class="modal-frame modal-wide">
+        <div class="modal-header-row">
+          <h2 class="modal-title" data-i18n="levels">NIVEAUX</h2>
+          <div class="crown-total-pill">
+            <img src="./assets/ui/crown_on.webp" alt="Couronnes" class="crown-mini-ico" />
+            <span id="map-total-crowns">0 / 300</span>
+          </div>
+          <button class="icon-medallion btn-close-modal" data-i18n-title="close" title="Fermer" data-close="modal-levels" aria-label="Fermer">✕</button>
+        </div>
+
+        <div id="workshop-tabs" class="workshop-tabs"></div>
+        <div id="workshop-subtitle" class="workshop-subtitle"></div>
+        <div id="levels-grid" class="levels-grid"></div>
+      </div>
+    </div>
+
+    <!-- ==================== MODALE ATELIER (SKINS & TROPHÉES) ==================== -->
+    <div id="modal-atelier" class="modal-backdrop hidden">
+      <div class="modal-frame modal-wide">
+        <div class="modal-header-row">
+          <h2 class="modal-title" data-i18n="atelier_title">ATELIER DE L'INVENTEUR</h2>
+          <div class="coin-pill">
+            <span class="coin-disc">●</span>
+            <span id="atelier-coins-val">0</span>
+          </div>
+          <button class="icon-medallion btn-close-modal" data-i18n-title="close" title="Fermer" data-close="modal-atelier" aria-label="Fermer">✕</button>
+        </div>
+
+        <div class="atelier-section-label" data-i18n="atelier_skins">DOMINOS & MATIÈRES</div>
+        <div id="skins-grid" class="skins-grid"></div>
+
+        <div class="atelier-section-label" data-i18n="atelier_trophies">TROPHÉES DES ATELIERS</div>
+        <div id="trophies-row" class="trophies-row"></div>
+      </div>
+    </div>
+
+    <!-- ==================== MODALE RÉGLAGES (31 LANGUES, SON, GUIDES) ==================== -->
+    <div id="modal-settings" class="modal-backdrop hidden">
+      <div class="modal-frame modal-medium">
+        <div class="modal-header-row">
+          <h2 class="modal-title" data-i18n="settings">RÉGLAGES</h2>
+          <button class="icon-medallion btn-close-modal" data-i18n-title="close" title="Fermer" data-close="modal-settings" aria-label="Fermer">✕</button>
+        </div>
+
+        <div class="settings-list">
+          <label class="setting-row">
+            <span data-i18n="settings_music">Musique</span>
+            <input id="slider-music" type="range" min="0" max="100" value="72" />
+          </label>
+          <label class="setting-row">
+            <span data-i18n="settings_sfx">Effets sonores</span>
+            <input id="slider-sfx" type="range" min="0" max="100" value="85" />
+          </label>
+          <label class="setting-row">
+            <span data-i18n="settings_lang">Langue</span>
+            <select id="select-lang" class="sculpt-select"></select>
+          </label>
+          <label class="setting-row setting-toggle">
+            <span data-i18n="settings_guides">Lignes de portée</span>
+            <input id="toggle-guides" type="checkbox" checked />
+          </label>
+          <label class="setting-row setting-toggle">
+            <span data-i18n="settings_comfort">Mode confort</span>
+            <input id="toggle-comfort" type="checkbox" />
+          </label>
+        </div>
+
+        <div class="settings-links">
+          <a id="link-privacy" href="./confidentialite.html" target="_blank" rel="noopener" class="privacy-link" data-i18n="settings_privacy">Politique de confidentialité</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODALE VICTOIRE 3 COURONNES (fidèle ref5) ==================== -->
+    <div id="modal-victory" class="modal-backdrop hidden">
+      <div class="victory-wrap">
+        <img src="./assets/ui/logo_effet_domino.webp" alt="" class="victory-mini-logo" />
+        <div class="modal-frame modal-victory">
+          <div class="victory-ribbon" id="vic-ribbon">NIVEAU 1 RÉUSSI</div>
+
+          <div class="crowns-row" id="vic-crowns-row">
+            <img id="vic-crown-1" class="victory-crown" src="./assets/ui/crown_off.webp" alt="Couronne 1" />
+            <img id="vic-crown-2" class="victory-crown center-crown" src="./assets/ui/crown_off.webp" alt="Couronne 2" />
+            <img id="vic-crown-3" class="victory-crown" src="./assets/ui/crown_off.webp" alt="Couronne 3" />
+          </div>
+
+          <div id="vic-banner-title" class="parchment-plaque vic-reaction-plaque">RÉACTION PARFAITE</div>
+
+          <ul class="crown-criteria" id="vic-criteria"></ul>
+
+          <div class="vic-coins-pill" id="vic-coins">+25 PIÈCES</div>
+
+          <div class="vic-workshop-bar">
+            <div id="vic-ws-label" class="vic-ws-label">ATELIER 1 : 1/20</div>
+            <div class="progress-track"><div id="vic-ws-fill" class="progress-fill warm-fill"></div></div>
+          </div>
+
+          <div class="vic-actions">
+            <button id="btn-vic-next" class="btn-sculpt btn-coral btn-vic-primary">
+              <span data-i18n="continue_btn">CONTINUER</span> <span>▶</span>
+            </button>
+            <button id="btn-vic-replay" class="btn-sculpt btn-teal btn-vic-sec">
+              <span>↻</span> <span data-i18n="replay">REJOUER</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODALE ÉCHEC UTILE ==================== -->
+    <div id="modal-fail" class="modal-backdrop hidden">
+      <div class="modal-frame modal-small">
+        <div class="victory-ribbon fail-ribbon" data-i18n="fail_title">CHAÎNE INTERROMPUE</div>
+        <p id="fail-reason-text" class="modal-body-text"></p>
+        <p id="fail-life-lost" class="life-lost-note hidden"></p>
+        <div class="modal-btn-stack">
+          <button id="btn-fail-fix" class="btn-sculpt btn-coral" data-i18n="fix_btn">CORRIGER</button>
+          <button id="btn-fail-reset" class="btn-sculpt btn-teal" data-i18n="reset">RECOMMENCER</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODALE AIDE CONTEXTUELLE / TUTORIEL ==================== -->
+    <div id="modal-tutorial" class="modal-backdrop hidden">
+      <div class="modal-frame modal-small">
+        <div class="victory-ribbon" data-i18n="tut_title">NOUVEAU MÉCANISME</div>
+        <p id="tut-body-text" class="modal-body-text"></p>
+        <button id="btn-tut-ok" class="btn-sculpt btn-coral" data-i18n="tut_ok">COMPRIS !</button>
+      </div>
+    </div>
+
+    <!-- ==================== MODALE INDICE / PUB RÉCOMPENSÉE VOLONTAIRE ==================== -->
+    <div id="modal-hint" class="modal-backdrop hidden">
+      <div class="modal-frame modal-small">
+        <div class="modal-header-row">
+          <h2 class="modal-title" data-i18n="hint">INDICE</h2>
+          <button class="icon-medallion btn-close-modal" data-i18n-title="close" title="Fermer" data-close="modal-hint" aria-label="Fermer">✕</button>
+        </div>
+        <p class="modal-body-text" data-i18n="hint_offer">Besoin d’un coup de pouce ? Place 1 pièce exacte grâce à un indice facultatif.</p>
+        <div class="modal-btn-stack">
+          <button id="btn-watch-hint" class="btn-sculpt btn-coral" data-i18n="hint_watch">OBTENIR 1 INDICE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODALE PAUSE ==================== -->
+    <div id="modal-pause" class="modal-backdrop hidden">
+      <div class="modal-frame modal-small">
+        <h2 class="modal-title center-title" data-i18n="pause">PAUSE</h2>
+        <div class="modal-btn-stack">
+          <button id="btn-pause-resume" class="btn-sculpt btn-coral" data-i18n="resume">REPRENDRE</button>
+          <button id="btn-pause-levels" class="btn-sculpt btn-teal" data-i18n="levels">NIVEAUX</button>
+          <button id="btn-pause-settings" class="btn-sculpt btn-teal" data-i18n="settings">RÉGLAGES</button>
+          <button id="btn-pause-home" class="btn-sculpt btn-teal" data-i18n="home">ACCUEIL</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODALE PLAYLIST MUSIQUE ♪ ==================== -->
+    <div id="modal-playlist" class="modal-backdrop hidden">
+      <div class="modal-frame modal-small">
+        <div class="modal-header-row">
+          <h2 class="modal-title" data-i18n="playlist_title">MUSIQUES D’ATELIER</h2>
+          <button class="icon-medallion btn-close-modal" data-i18n-title="close" title="Fermer" data-close="modal-playlist" aria-label="Fermer">✕</button>
+        </div>
+        <p id="playlist-status" class="modal-body-text"></p>
+        <button id="btn-playlist-next" class="btn-sculpt btn-teal" data-i18n="playlist_next">PISTE SUIVANTE</button>
+      </div>
+    </div>
+
+
+    <!-- ==================== MODALE « PLUS DE VIES ! » (règle 5 vies dès le niveau 5 — 06/12) ==================== -->
+    <div id="modal-lives" class="modal-backdrop hidden">
+      <div class="modal-frame modal-small modal-lives">
+        <div class="modal-header-row">
+          <h2 id="lives-title" class="modal-title">PLUS DE VIES !</h2>
+          <button id="btn-lives-close" class="icon-medallion" data-i18n-title="close" title="Fermer" aria-label="Fermer">✕</button>
+        </div>
+        <div id="lives-hearts-row" class="lives-hearts-row" aria-hidden="true">
+          <span class="lv-heart"></span><span class="lv-heart"></span><span class="lv-heart"></span><span class="lv-heart"></span><span class="lv-heart"></span>
+        </div>
+        <div class="lives-status-row">
+          <span id="lives-count" class="lives-pill lives-pill-static">❤️ 0/5</span>
+          <span class="coin-pill"><span class="coin-disc">●</span><span id="lives-coins-val">0</span></span>
+        </div>
+        <p id="lives-timer-text" class="lives-timer-text"></p>
+        <div class="modal-btn-stack lives-btns">
+          <button id="btn-lives-gift" class="btn-sculpt btn-coral btn-lives-opt"><span class="opt-ico">🎁</span><span id="lives-gift-label" class="opt-txt"></span></button>
+          <button id="btn-lives-buy" class="btn-sculpt btn-teal btn-lives-opt"><span class="opt-ico">❤️</span><span id="lives-buy-label" class="opt-txt"></span><span class="price-tag"><span class="coin-disc">●</span> 100</span></button>
+          <button id="btn-lives-pass" class="btn-sculpt btn-teal btn-lives-opt"><span class="opt-ico">∞</span><span id="lives-pass-label" class="opt-txt"></span><span class="price-tag"><span class="coin-disc">●</span> 350</span></button>
+          <button id="btn-lives-wait" class="btn-sculpt btn-teal btn-lives-opt btn-lives-wait"><span class="opt-ico">⏳</span><span id="lives-wait-label" class="opt-txt"></span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast discret -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+  <script src="stores.js" data-ios="id6846707601" data-play="com.contegames.leffetdomino" data-jeu="effetdomino"></script>
+</body>
+</html>

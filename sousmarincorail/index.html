@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://contegames.com/sousmarincorail/">
+  <link rel="icon" type="image/webp" href="assets/branding/icon_512.webp">
+<script src="src/musique_accueil.js?v=3"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#052442" />
+  <title>Le Sous-Marin de Corail — Conte Games Studio</title>
+  
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="game-canvas" aria-label="Le Sous-Marin de Corail"></canvas>
+
+  <!-- Compteur FPS optionnel (?fps=1 ou touche F2) -->
+  <div id="fps-badge" class="hud-9slice hidden" aria-live="off">60 FPS</div>
+
+  <!-- ÉCRAN D'ACCUEIL -->
+  <section id="screen-home" class="screen-layer">
+    <header class="home-top">
+      <div class="home-top-spacer">
+        <!-- 5 vies dès la mission 5 (06/12) : pastille cliquable → fenêtre « Plus de vies ! » -->
+        <button id="btn-home-lives" class="hud-9slice home-lives-pill" type="button" aria-label="Vies">
+          <span id="home-lives-hearts" class="home-lives-hearts">❤️ 5/5</span>
+          <span id="home-lives-timer" class="home-lives-timer hidden"></span>
+          <span id="home-coins" class="home-coins">🪙 0</span>
+        </button>
+      </div>
+      <div class="home-title-wrap">
+        <h1 id="home-title" class="title-3d">LE SOUS-MARIN DE CORAIL</h1>
+        <p id="home-subtitle" class="subtitle-3d">10 Océans • 100 Missions de Sauvetage</p>
+      </div>
+      <div class="home-tools">
+        <button id="btn-home-music" class="btn-round" type="button" aria-label="Musique" title="Musique">♪</button>
+        <button id="btn-home-lang" class="btn-round" type="button" aria-label="Langues" title="Langues">🌐</button>
+        <button id="btn-home-settings" class="btn-round" type="button" aria-label="Réglages" title="Réglages">⚙</button>
+      </div>
+    </header>
+
+    <div class="home-center-clear" aria-hidden="true"></div>
+
+    <footer class="home-bottom">
+      <div class="home-actions">
+        <button id="btn-home-play" class="btn-3slice btn-gold btn-hero" type="button">
+          <span id="lbl-home-play" class="btn-label">PLONGER</span>
+        </button>
+        <div class="home-sub-actions">
+          <button id="btn-home-map" class="btn-3slice btn-aqua" type="button">
+            <span id="lbl-home-map" class="btn-label">OCÉANS</span>
+          </button>
+          <button id="btn-home-collection" class="btn-3slice btn-coral" type="button">
+            <span id="lbl-home-collection" class="btn-label">TRÉSORS</span>
+          </button>
+        </div>
+      </div>
+      <a id="link-more-apps" class="hud-9slice more-apps-link" href="https://contegames.com" target="_blank" rel="noopener noreferrer">Découvrir nos autres applications</a>
+    </footer>
+  </section>
+
+  <!-- INTERFACE DE JEU -->
+  <section id="screen-game" class="screen-layer hidden">
+    <header class="game-hud">
+      <div class="hud-left">
+        <button id="btn-game-home" class="btn-round btn-round-sm" type="button" aria-label="Accueil"><svg class="icon-home-svg" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 3.2L3.2 10.8a1 1 0 0 0 .65 1.76H6v7.24a1.2 1.2 0 0 0 1.2 1.2h3.3v-5.2h3V21h3.3a1.2 1.2 0 0 0 1.2-1.2v-7.24h2.15a1 1 0 0 0 .65-1.76L12 3.2z" fill="currentColor"/></svg></button>
+        <div class="hud-9slice hud-level-pill">
+          <span id="hud-level-txt" class="hud-strong">MISSION 1</span>
+          <span id="hud-family-txt" class="hud-sub">Sauvetage de Tortues</span>
+        </div>
+        <div id="hud-lives" class="hud-9slice hud-stat-pill hud-lives-pill hidden">
+          <span id="lbl-hud-lives" class="hud-label">VIES</span>
+          <span id="val-hud-lives" class="hud-value">❤️ 5/5</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="hud-9slice hud-stat-pill hud-o2-pill" id="pill-o2">
+          <span id="lbl-hud-o2" class="hud-label">OXYGÈNE</span>
+          <span id="val-hud-o2" class="hud-value">65s</span>
+          <div class="o2-bar-track"><div id="o2-bar-fill" class="o2-bar-fill"></div></div>
+        </div>
+        <div class="hud-9slice hud-stat-pill" id="pill-hull">
+          <span id="lbl-hud-hull" class="hud-label">COQUE</span>
+          <span id="val-hud-hull" class="hud-value">❤️❤️❤️</span>
+        </div>
+        <div class="hud-9slice hud-stat-pill" id="pill-goal">
+          <span id="lbl-hud-goal" class="hud-label">OBJECTIF</span>
+          <span id="val-hud-goal" class="hud-value">0/2</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btn-game-music" class="btn-round btn-round-sm" type="button" aria-label="Musique">♪</button>
+        <button id="btn-game-help" class="btn-round btn-round-sm" type="button" aria-label="Aide">?</button>
+        <button id="btn-game-pause" class="btn-round btn-round-sm" type="button" aria-label="Pause">❚❚</button>
+      </div>
+    </header>
+
+    <!-- Petit bandeau permanent clair sous le HUD indiquant l'étape active -->
+    <div id="step-banner-wrap" class="step-banner-wrap">
+      <div class="hud-9slice step-banner">
+        <span id="step-banner-text" class="step-banner-text">Attrape les coffres et les perles avec la PINCE !</span>
+      </div>
+    </div>
+
+    <!-- Panneau de Briefing de Mission (6,5 s, O2 en pause, bouton OK / Espace pour fermer) -->
+    <div id="mission-briefing" class="mission-briefing-wrap hidden" role="dialog" aria-live="polite">
+      <div class="panel-9slice briefing-card">
+        <div class="briefing-top">
+          <img id="briefing-icon" class="briefing-icon" src="./assets/sprites/clam.webp" alt="" />
+          <div class="briefing-body">
+            <div id="briefing-title" class="briefing-title-3d">MISSION 1 — PERLES &amp; COFFRES</div>
+            <p id="briefing-text" class="briefing-text">Ouvre les palourdes et attrape les coffres avec la PINCE !</p>
+            <div id="briefing-o2-note" class="briefing-o2-note">⏸ Chrono O₂ en pause pendant la lecture</div>
+          </div>
+        </div>
+        <div class="briefing-actions">
+          <button id="btn-briefing-ok" class="btn-3slice btn-gold btn-briefing-ok" type="button">
+            <span id="lbl-briefing-ok" class="btn-label">OK, J’AI COMPRIS !</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-spacer" aria-hidden="true"></div>
+
+    <!-- Commandes Tactiles Pouces (>= 48 px) + Raccourcis PC -->
+    <footer class="game-controls-bar">
+      <div class="controls-left">
+        <div id="virtual-joy" class="joy-pad" aria-label="Joystick">
+          <div id="virtual-joy-knob" class="joy-knob"></div>
+        </div>
+      </div>
+
+      <div class="controls-right">
+        <button id="btn-act-claw" class="btn-3slice btn-gold btn-action" type="button">
+          <span id="lbl-act-claw" class="btn-label">⚓ PINCE</span>
+        </button>
+        <button id="btn-act-sonar" class="btn-3slice btn-aqua btn-action" type="button">
+          <span id="lbl-act-sonar" class="btn-label">◎ SONAR</span>
+        </button>
+        <button id="btn-act-turbo" class="btn-3slice btn-coral btn-action" type="button">
+          <span id="lbl-act-turbo" class="btn-label">⚡ TURBO</span>
+        </button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- VOILE DE PAUSE -->
+  <div id="pause-veil" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="panel-9slice modal-box modal-sm">
+      <h2 id="lbl-pause-title" class="modal-title-3d">PAUSE</h2>
+      <div class="modal-stack">
+        <button id="btn-pause-resume" class="btn-3slice btn-gold" type="button"><span id="lbl-pause-resume" class="btn-label">REPRENDRE</span></button>
+        <button id="btn-pause-restart" class="btn-3slice btn-aqua" type="button"><span id="lbl-pause-restart" class="btn-label">REJOUER</span></button>
+        <button id="btn-pause-home" class="btn-3slice btn-coral" type="button"><span id="lbl-pause-home" class="btn-label">ACCUEIL</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE DYNAMIQUE (Âge, RGPD, Tutoriel, Carte 10 Océans, Trésors, Victoire, Défaite, 31 Langues, Playlist, Réglages) -->
+  <div id="modal-overlay" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modal-card" class="panel-9slice modal-box"></div>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+  <script src="stores.js" data-ios="id6846617753" data-play="com.contegames.sousmarincorail" data-jeu="sousmarincorail"></script>
+</body>
+</html>

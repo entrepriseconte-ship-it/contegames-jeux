@@ -1,0 +1,2211 @@
+/* ==========================================================================
+   Domino Club — Riviera 1962 (v2 4K Pixar Orfèvrerie Edition)
+   100% Real 4K UI Assets: signboard_riviera_3d.webp, frame_riviera_modal.webp,
+   table_riviera_4k.webp (9-slice Canvas), btn_riviera_coral/turquoise/cream.webp
+   STRICT aspect ratios everywhere — ZERO stretching, ZERO flat CSS rectangles!
+   ========================================================================== */
+
+:root {
+  --teal-deep: #063d42;
+  --teal-mid: #0d6268;
+  --gold-light: #fff1b8;
+  --gold-mid: #dfa94a;
+  --gold-dark: #7d5113;
+  --ink-burgundy: #6e1c14;
+  --ink-teal: #0b4c52;
+  --ink-warm: #3b2010;
+  --font-display: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-ui: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #05262b;
+  font-family: var(--font-ui);
+  color: var(--ink-warm);
+}
+
+/* Desktop ambient widescreen backdrop — Sunlit Riviera 1962 Terrace (2560x1440 HD) */
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 224, 150, 0.08) 0%, rgba(12, 62, 68, 0.18) 100%),
+    url("assets/backgrounds/bg_terrace_riviera_1962_4k.webp") center center / cover no-repeat;
+  z-index: 0;
+}
+
+/* Main responsive stage */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #084046;
+}
+
+@media (min-width: 760px) and (min-height: 601px) {
+  .app-shell {
+    max-width: min(1480px, 95vw);
+    height: min(95vh, 980px);
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 26px;
+    border: 6px ridge #e6b452;
+    box-shadow:
+      0 0 0 2px #5c350b,
+      0 26px 70px rgba(0, 10, 14, 0.65),
+      inset 0 0 0 2px rgba(255, 240, 182, 0.42);
+  }
+  .app-shell.wide-table-mode {
+    max-width: min(1600px, 96vw);
+    height: min(96vh, 1000px);
+  }
+}
+
+@media (min-width: 1200px) and (min-height: 700px) {
+  .app-shell {
+    max-width: min(1820px, 96vw);
+    height: min(96vh, 1028px);
+  }
+  .app-shell.wide-table-mode {
+    max-width: min(1840px, 97vw);
+    height: min(96vh, 1034px);
+  }
+}
+
+.scene-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/backgrounds/bg_accueil.webp");
+  background-size: cover;
+  background-position: center center;
+  transition: background-image 0.55s ease;
+  z-index: 0;
+}
+
+.scene-tint {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 224, 150, 0.05);
+  pointer-events: none;
+  z-index: 1;
+  transition: background 0.55s ease;
+}
+
+.ambiance-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: none;
+  flex-direction: column;
+  padding: env(safe-area-inset-top, 6px) 10px env(safe-area-inset-bottom, 8px);
+}
+
+.screen.active {
+  display: flex;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   SCULPTED INLINE SVG ICONS & ROUND BRASS MEDALLION BUTTONS
+   ========================================================================== */
+
+.ui-ico {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 1.5px rgba(24, 12, 2, 0.35));
+}
+.ui-ico.xs { width: 14px; height: 14px; }
+.ui-ico.sm { width: 17px; height: 17px; }
+.ui-ico.md { width: 21px; height: 21px; }
+.ui-ico.lg { width: 24px; height: 24px; }
+.ui-ico.laurel { width: 20px; height: 16px; }
+.ui-ico.mirror { transform: scaleX(-1); }
+
+.inline-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ico-svg {
+  width: 22px;
+  height: 22px;
+}
+
+.top-utility-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 4px 2px;
+  gap: 8px;
+  z-index: 8;
+}
+
+.top-utility-row.compact {
+  padding: 4px 2px 4px;
+}
+
+.btn-round-enamel {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid var(--gold-mid);
+  background: radial-gradient(circle at 32% 24%, #1f9aa0 0%, #0d6268 55%, #063d42 100%);
+  color: #fff5d6;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow:
+    0 4px 10px rgba(0, 14, 18, 0.55),
+    0 0 0 1.5px var(--gold-dark),
+    inset 0 2px 4px rgba(255, 245, 200, 0.55),
+    inset 0 -3px 6px rgba(0, 24, 28, 0.6);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.btn-round-sm {
+  width: 38px;
+  height: 38px;
+  border-width: 2.5px;
+  font-size: 22px;
+}
+
+.btn-round-sm .ico-svg {
+  width: 19px;
+  height: 19px;
+}
+
+.btn-round-enamel:hover { filter: brightness(1.09); }
+.btn-round-enamel:active { transform: translateY(2px) scale(0.95); }
+
+.music-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--gold-mid);
+  background: linear-gradient(180deg, rgba(13, 98, 104, 0.92), rgba(6, 60, 66, 0.94));
+  color: #fff3d0;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 3px 8px rgba(0, 14, 18, 0.45);
+}
+
+/* ==========================================================================
+   REAL 4K PIXAR SCULPTED BUTTONS (btn_riviera_*.webp — STRICT ~3:1 RATIO!)
+   ========================================================================== */
+
+.riv-btn {
+  position: relative;
+  border: none;
+  padding: 0;
+  background-color: transparent;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  aspect-ratio: 788 / 261;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  filter: drop-shadow(0 6px 10px rgba(0, 12, 16, 0.55));
+  transition: transform 0.12s ease, filter 0.12s ease, opacity 0.15s ease;
+}
+
+.riv-btn:hover:not(:disabled) {
+  filter: drop-shadow(0 7px 14px rgba(0, 12, 16, 0.65)) brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.riv-btn:active:not(:disabled) {
+  transform: translateY(2px) scale(0.98);
+  filter: drop-shadow(0 3px 6px rgba(0, 12, 16, 0.55)) brightness(0.97);
+}
+
+.riv-btn:disabled {
+  opacity: 0.46;
+  cursor: not-allowed;
+  filter: grayscale(0.25) drop-shadow(0 3px 5px rgba(0, 12, 16, 0.35));
+}
+
+.riv-btn-coral {
+  background-image: url("assets/ui/btn_riviera_coral.webp");
+  color: #fff8e2;
+  text-shadow: 0 2px 3px rgba(78, 16, 4, 0.78), 0 0 8px rgba(255, 224, 150, 0.25);
+}
+
+.riv-btn-turquoise {
+  background-image: url("assets/ui/btn_riviera_turquoise.webp");
+  color: #fff8e2;
+  text-shadow: 0 2px 3px rgba(2, 30, 34, 0.8), 0 0 8px rgba(255, 232, 168, 0.22);
+}
+
+.riv-btn-cream {
+  background-image: url("assets/ui/btn_riviera_cream.webp");
+  color: #3a1f0e;
+  text-shadow: 0 1px 0 rgba(255, 252, 240, 0.85);
+}
+
+.riv-btn-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 80%;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  line-height: 1.05;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Specific Button Sizes — ALL lock exact 788:261 ratio! */
+.riv-btn-hero {
+  width: min(258px, 68vw);
+  font-size: 24px;
+}
+
+.riv-btn-pair {
+  width: 100%;
+  max-width: 215px;
+  font-size: 13.5px;
+}
+
+.riv-btn-dock {
+  width: min(132px, 30vw);
+  font-size: 13px;
+}
+
+.riv-btn-dock-main {
+  width: min(168px, 37vw);
+  font-size: 18px;
+}
+
+.riv-btn-frame-cta {
+  width: min(222px, 100%);
+  font-size: 15.5px;
+}
+
+.riv-btn-frame-sub {
+  width: min(186px, 92%);
+  font-size: 13.5px;
+}
+
+.riv-btn-mini {
+  width: min(124px, 100%);
+  font-size: 11.5px;
+}
+
+.riv-btn.pulse-draw {
+  animation: rivPulse 1.15s ease-in-out infinite;
+}
+
+@keyframes rivPulse {
+  0%, 100% { filter: drop-shadow(0 5px 10px rgba(0, 12, 16, 0.55)); }
+  50% { filter: drop-shadow(0 0 16px rgba(255, 224, 118, 0.98)) brightness(1.1); }
+}
+
+.hero-domino-svg {
+  width: 32px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   SCREEN 01 : ACCUEIL 4K PIXAR
+   ========================================================================== */
+
+.signboard-hero-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: -8px;
+  z-index: 6;
+}
+
+.signboard-3d-box {
+  position: relative;
+  width: min(392px, 95vw);
+  aspect-ratio: 1244 / 630;
+  filter: drop-shadow(0 12px 20px rgba(0, 16, 22, 0.62));
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.signboard-3d-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.signboard-3d-text {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 28%;
+  bottom: 27%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.signboard-main-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(23px, 6.2vw, 31px);
+  font-weight: 900;
+  letter-spacing: 1.6px;
+  color: var(--ink-burgundy);
+  line-height: 1.02;
+  text-shadow:
+    0 1.5px 0 #fff7de,
+    0 3px 5px rgba(72, 24, 8, 0.34);
+}
+
+.signboard-sub-title {
+  margin-top: 3px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(14px, 3.8vw, 18px);
+  font-weight: 800;
+  letter-spacing: 2.2px;
+  color: var(--ink-teal);
+  text-shadow: 0 1px 0 rgba(255, 252, 240, 0.9);
+}
+
+.home-table-showcase {
+  flex: 1 1 auto;
+  min-height: 130px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+  z-index: 4;
+}
+
+.home-preview-canvas {
+  width: 100%;
+  height: 196px;
+  display: block;
+}
+
+.home-dock-v2 {
+  position: relative;
+  z-index: 7;
+  margin: 0 -10px -8px;
+  padding: 12px 12px calc(10px + env(safe-area-inset-bottom, 4px));
+  background: linear-gradient(180deg, rgba(6, 54, 59, 0.88) 0%, rgba(4, 34, 38, 0.97) 100%);
+  border-top: 3px solid var(--gold-mid);
+  box-shadow: 0 -10px 26px rgba(0, 14, 18, 0.62), inset 0 2px 5px rgba(255, 240, 182, 0.32);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-primary-row {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.home-secondary-row-v2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: min(410px, 100%);
+  justify-items: center;
+}
+
+.home-progress-ribbon {
+  text-align: center;
+  color: #f8e5b3;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* ==========================================================================
+   SCREEN 02 : TABLE DE JEU 4K (table_riviera_4k.webp + Pixar Portraits)
+   ========================================================================== */
+
+.screen-table {
+  padding-bottom: 4px;
+  gap: 4px;
+}
+
+.table-scenic-header-v2 {
+  position: relative;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.table-place-strip-v2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.table-place-center {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(8, 56, 62, 0.9), rgba(4, 36, 40, 0.92));
+  border: 2px solid var(--gold-mid);
+  box-shadow: 0 3px 10px rgba(0, 12, 16, 0.48);
+}
+
+.badge-brass-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: linear-gradient(180deg, #fae5a0, #cf9434);
+  color: #3a1d08;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.table-place-name {
+  color: #fff4d2;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table-scoreboard-bar-v2 {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(253, 245, 224, 0.95), rgba(235, 212, 164, 0.95));
+  border: 2.5px solid var(--gold-mid);
+  box-shadow: 0 5px 14px rgba(0, 12, 16, 0.48), inset 0 1px 3px rgba(255, 255, 255, 0.88);
+}
+
+.score-side {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.score-opponent {
+  justify-content: flex-end;
+}
+
+.brass-avatar-frame {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2.5px solid var(--gold-mid);
+  box-shadow: 0 0 0 1.5px var(--gold-dark), 0 3px 7px rgba(0, 12, 16, 0.45);
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #0d5d63;
+}
+
+.score-stack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+  min-width: 0;
+}
+
+.score-stack.right {
+  align-items: flex-end;
+}
+
+.score-who {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--ink-teal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 82px;
+}
+
+.score-num {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 20px;
+  color: #b42c16;
+}
+
+.score-center-meta-v2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.turn-plaque-v2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--gold-mid);
+  background: linear-gradient(180deg, #13767d, #074449);
+  color: #fff5d4;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 13.5px;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 14, 18, 0.35);
+}
+
+.score-sub-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #6a3d14;
+}
+
+.score-target {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* Main Carved Mahogany 4K Table Stage */
+.felt-table-stage-v2 {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 280px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(0, 10, 14, 0.72), 0 0 0 2px var(--gold-dark);
+  z-index: 5;
+}
+
+.game-canvas-v2 {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.table-toast {
+  position: absolute;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  padding: 6px 15px;
+  border-radius: 999px;
+  border: 2px solid var(--gold-mid);
+  background: rgba(7, 54, 58, 0.94);
+  color: #fff4d0;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: 86%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.boneyard-pill-wrap {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9;
+  pointer-events: none;
+}
+
+.boneyard-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 16px;
+  border-radius: 999px;
+  border: 2px solid var(--gold-mid);
+  background: linear-gradient(180deg, #fff9e6 0%, #e5cb94 100%);
+  color: var(--ink-teal);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13.5px;
+  box-shadow: 0 4px 10px rgba(0, 14, 16, 0.58);
+}
+
+/* 3 Unstretched 3:1 Riviera Buttons Bottom Dock */
+.table-bottom-dock-v2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 5px 2px calc(3px + env(safe-area-inset-bottom, 0px));
+  z-index: 7;
+}
+
+/* ==========================================================================
+   SCREEN 03 : LE DERNIER DOMINO (DAILY PUZZLE)
+   ========================================================================== */
+
+.puzzle-header-plaque-v2 {
+  flex: 1 1 auto;
+  padding: 5px 12px 6px;
+  border-radius: 16px;
+  border: 2.5px solid var(--gold-mid);
+  background: linear-gradient(180deg, #fff9e8 0%, #e8d2a0 100%);
+  text-align: center;
+  box-shadow: 0 5px 12px rgba(0, 14, 18, 0.5);
+}
+
+.puzzle-daily-kicker {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  color: var(--ink-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.puzzle-main-title {
+  margin: 1px 0 0;
+  font-family: var(--font-display);
+  font-size: 17.5px;
+  font-weight: 900;
+  color: var(--ink-burgundy);
+}
+
+.puzzle-goal-subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-teal);
+}
+
+.open-end-badge {
+  position: absolute;
+  top: 26%;
+  z-index: 9;
+  width: 64px;
+  padding: 5px 4px;
+  border-radius: 12px;
+  border: 2.5px solid var(--gold-mid);
+  background: linear-gradient(180deg, #10656b 0%, #073f45 100%);
+  color: #fff6d9;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 12, 16, 0.58);
+  pointer-events: none;
+}
+
+.open-end-left { left: 32px; }
+.open-end-right { right: 32px; }
+
+.oe-label {
+  display: block;
+  font-size: 9px;
+  line-height: 1.1;
+  color: #f9e1a0;
+}
+
+.oe-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 900;
+  margin-top: 2px;
+}
+
+.puzzle-result-card {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
+  z-index: 15;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 3px solid var(--gold-mid);
+  background: linear-gradient(180deg, #fff9e8 0%, #f3e1b7 100%);
+  box-shadow: 0 12px 28px rgba(0, 12, 16, 0.72);
+}
+
+.pr-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--ink-burgundy);
+  text-align: center;
+}
+
+.pr-explain {
+  margin: 6px 0 9px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ink-warm);
+  text-align: center;
+}
+
+.pr-replay-steps {
+  margin: 6px 0 9px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgba(13, 98, 104, 0.1);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-teal);
+  max-height: 86px;
+  overflow-y: auto;
+}
+
+.pr-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  justify-items: center;
+}
+
+/* ==========================================================================
+   REAL 4K CARVED WALNUT & BRASS FRAME (frame_riviera_modal.webp — 792:1108!)
+   ========================================================================== */
+
+.mini-club-header-sign {
+  padding: 4px 18px;
+  border-radius: 999px;
+  border: 2.5px solid var(--gold-mid);
+  background: linear-gradient(180deg, #147b82 0%, #074449 100%);
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 14, 18, 0.5);
+}
+
+.mini-sign-top {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  color: #fff5d4;
+  line-height: 1.05;
+}
+
+.mini-sign-sub {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 11.5px;
+  color: #f8de97;
+}
+
+.riviera-frame-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 0 4px;
+  z-index: 6;
+}
+
+/* Exact natural aspect-ratio lock (792/1108) — ZERO distortion on any viewport! */
+.riviera-frame-box {
+  position: relative;
+  height: min(100%, 760px);
+  max-width: 100%;
+  aspect-ratio: 792 / 1108;
+  filter: drop-shadow(0 16px 30px rgba(0, 10, 14, 0.72));
+}
+
+@media (max-aspect-ratio: 792/1220) {
+  .riviera-frame-box {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+  }
+}
+
+.riviera-frame-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  display: block;
+}
+
+/* Strictly inside the inner cream linen parchment of frame_riviera_modal.webp */
+.riviera-frame-content {
+  position: absolute;
+  top: 19.5%;
+  bottom: 14.5%;
+  left: 20.5%;
+  right: 20.5%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   SCREEN 04 : CLUB CONTENT INSIDE PARCHMENT FRAME
+   ========================================================================== */
+
+.club-tabs-row-v2 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.club-tab-v2 {
+  padding: 6px 4px;
+  border-radius: 10px;
+  border: 2px solid #c99742;
+  background: linear-gradient(180deg, #fff9e8, #ebd6a8);
+  color: var(--ink-teal);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.club-tab-v2.active {
+  background: linear-gradient(180deg, #14777e, #08494f);
+  color: #fff6dc;
+  border-color: var(--gold-mid);
+}
+
+.club-panel {
+  display: none;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  gap: 7px;
+}
+
+.club-panel.active {
+  display: flex;
+}
+
+.chapter-jump-bar {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  flex-wrap: nowrap;
+}
+
+.chapter-pill {
+  padding: 2px 5px;
+  border-radius: 999px;
+  border: 1.5px solid #c2913e;
+  background: rgba(255, 250, 236, 0.92);
+  color: var(--ink-teal);
+  font-size: 9.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chapter-pill.active {
+  background: #0d6268;
+  color: #fff6d9;
+}
+
+.regulars-stage-v2 {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 0 10px;
+}
+
+.regular-portrait-showcase {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.club-portrait-frame-v2 {
+  width: clamp(98px, 25vw, 126px);
+  height: clamp(98px, 25vw, 126px);
+  border-radius: 50%;
+  border: 4px solid var(--gold-mid);
+  box-shadow: 0 0 0 2px var(--gold-dark), 0 8px 18px rgba(42, 22, 6, 0.42);
+  overflow: hidden;
+  background: #0d5c62;
+}
+
+.portrait-real-img,
+.portrait-medallion-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.club-rank-badge {
+  position: absolute;
+  bottom: -7px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--gold-light);
+  background: linear-gradient(180deg, #167c83, #074449);
+  color: #fff4d2;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.regular-bio-parchment {
+  text-align: center;
+  padding: 6px 8px;
+  border-top: 1.5px solid rgba(154, 108, 42, 0.35);
+  border-bottom: 1.5px solid rgba(154, 108, 42, 0.35);
+}
+
+.regular-name-v2 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--ink-burgundy);
+  line-height: 1.05;
+}
+
+.regular-tagline-v2 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-teal);
+  margin-top: 2px;
+}
+
+.regular-meta-line-v2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin-top: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #6a3e1a;
+}
+
+.club-cta-wrap-v2 {
+  display: flex;
+  justify-content: center;
+  padding-top: 2px;
+}
+
+/* Woods Grid inside Parchment */
+.woods-grid-v2 {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 2px;
+}
+
+.wood-card {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 8px;
+  border-radius: 12px;
+  border: 2px solid #c99742;
+  background: rgba(255, 250, 236, 0.85);
+}
+
+.wood-card.equipped {
+  border-color: #0d6268;
+  box-shadow: 0 0 0 1.5px #0d6268;
+}
+
+.wood-preview-canvas {
+  width: 74px;
+  height: 48px;
+  border-radius: 8px;
+  background: #0e6b59;
+  border: 1.5px solid var(--gold-mid);
+}
+
+.wood-card-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--ink-teal);
+}
+
+.wood-card-desc {
+  font-size: 10.5px;
+  line-height: 1.25;
+  color: var(--ink-warm);
+  margin: 2px 0 5px;
+}
+
+.wood-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+/* 100 Challenges List inside Parchment */
+.challenges-list-v2 {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 2px;
+}
+
+.challenge-row {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 7px;
+  border-radius: 10px;
+  border: 1.5px solid #c99742;
+  background: rgba(255, 250, 236, 0.85);
+  cursor: pointer;
+}
+
+.challenge-row.completed { border-color: #0d6e66; }
+
+.challenge-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #167c83, #074449);
+  border: 1.5px solid var(--gold-mid);
+  color: #fff6d9;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 11.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.challenge-info-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 12.5px;
+  color: var(--ink-teal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.challenge-info-place {
+  font-size: 10.5px;
+  color: #6a3d1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.challenge-status-tag {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  background: #c93d24;
+  color: #fff6dc;
+}
+
+.challenge-row.completed .challenge-status-tag { background: #0d6e66; }
+
+/* ==========================================================================
+   SCREEN 05 : RESULT & REVANCHE INSIDE PARCHMENT FRAME
+   ========================================================================== */
+
+.result-frame-content {
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+}
+
+.result-head-v2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.result-title-v2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: clamp(17px, 4.6vw, 22px);
+  font-weight: 900;
+  color: var(--ink-burgundy);
+  letter-spacing: 0.6px;
+}
+
+.result-title-v2.lost {
+  color: #214e5c;
+}
+
+.result-score-sub {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--ink-teal);
+}
+
+.result-tokens-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold-mid);
+  background: linear-gradient(180deg, #fff5cf, #e8c774);
+  color: #4f2a08;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.result-body-split {
+  display: grid;
+  grid-template-columns: 0.88fr 1.12fr;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+}
+
+.result-opp-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.result-portrait-frame-v2 {
+  width: clamp(74px, 20vw, 96px);
+  height: clamp(74px, 20vw, 96px);
+  border-radius: 50%;
+  border: 3.5px solid var(--gold-mid);
+  box-shadow: 0 0 0 1.5px var(--gold-dark), 0 6px 14px rgba(42, 22, 6, 0.42);
+  overflow: hidden;
+  background: #0c585f;
+}
+
+.result-place-caption-v2 {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #6a3d14;
+}
+
+.paper-score-ticket-v2 {
+  padding: 7px 8px;
+  background: linear-gradient(175deg, #fffbf0 0%, #f2e4c4 100%);
+  border: 1.5px solid #c4a976;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(42, 22, 6, 0.22);
+  font-family: var(--font-display);
+  color: #2f2419;
+}
+
+.ticket-header {
+  text-align: center;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 13.5px;
+  border-bottom: 1.5px solid #8c7654;
+  padding-bottom: 2px;
+}
+
+.ticket-cols-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: center;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 11.5px;
+  padding: 3px 0 2px;
+  border-bottom: 1px solid rgba(112, 92, 62, 0.45);
+}
+
+.ticket-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-top: 2px;
+  max-height: 110px;
+  overflow-y: auto;
+}
+
+.ticket-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 1.5px 0;
+  border-bottom: 1px dashed rgba(112, 92, 62, 0.28);
+}
+
+.ticket-row .winner-circled {
+  display: inline-block;
+  padding: 0 7px;
+  border: 2px solid #c12f1a;
+  border-radius: 50%;
+  color: #b42614;
+}
+
+.result-actions-v2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+}
+
+.result-sub-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  width: 100%;
+  justify-items: center;
+}
+
+.result-actions-v2 .riv-btn-frame-cta {
+  width: min(192px, 86%);
+  font-size: 15px;
+}
+
+.result-sub-pair .riv-btn {
+  width: 100%;
+  max-width: 126px;
+  font-size: 10px;
+}
+
+.result-sub-pair .riv-btn-inner {
+  width: 84%;
+  gap: 4px;
+  letter-spacing: 0.1px;
+}
+
+/* ==========================================================================
+   SCULPTED MODALS (ALL framed inside frame_riviera_modal.webp!)
+   ========================================================================== */
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: rgba(3, 20, 24, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.riviera-modal-wrap {
+  height: min(92%, 680px);
+  max-width: 96%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-frame-box {
+  height: 100%;
+}
+
+.modal-inner-scroll {
+  overflow-y: auto;
+}
+
+.modal-heading-v2 {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--ink-burgundy);
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid rgba(154, 108, 42, 0.35);
+}
+
+.modal-body-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.toggle-row,
+.select-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(180, 132, 54, 0.55);
+  background: rgba(255, 252, 242, 0.78);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-teal);
+}
+
+.toggle-row input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  accent-color: #0d6268;
+  cursor: pointer;
+}
+
+.sculpted-select {
+  padding: 4px 7px;
+  border-radius: 8px;
+  border: 1.5px solid var(--gold-mid);
+  background: #fff9e8;
+  color: var(--ink-teal);
+  font-size: 12px;
+  font-weight: 700;
+  max-width: 125px;
+}
+
+.modal-btn-pair {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  justify-items: center;
+}
+
+.rules-text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-warm);
+}
+
+.rules-controls-hint {
+  margin: 0;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: rgba(13, 98, 104, 0.11);
+  color: var(--ink-teal);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.round-detail-text {
+  margin: 4px 0;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-warm);
+}
+
+.round-scores-summary {
+  width: 100%;
+  padding: 9px;
+  border-radius: 10px;
+  background: rgba(13, 98, 104, 0.12);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--ink-teal);
+}
+
+.puzzle-history-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.puzzle-hist-item {
+  padding: 6px 4px;
+  border-radius: 9px;
+  border: 1.5px solid var(--gold-mid);
+  background: #fff8e4;
+  color: var(--ink-teal);
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.puzzle-hist-item.solved { background: #0d6e66; color: #fff6db; }
+.puzzle-hist-item.current { border-color: #d9442b; }
+
+/* ==========================================================================
+   V3 AUTHENTIC MANUAL CONTROLS, 5-LIVES WOOD/GOLD MODAL & DISCOVER APPS LINK
+   ========================================================================== */
+
+.top-center-pills {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.lives-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 2px solid var(--gold-mid);
+  background: linear-gradient(180deg, #167c83 0%, #074449 100%);
+  color: #fff5d6;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow:
+    0 3px 8px rgba(0, 14, 18, 0.5),
+    inset 0 1px 2px rgba(255, 245, 200, 0.45);
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.lives-status-pill:hover {
+  filter: brightness(1.08);
+}
+
+.lives-status-pill:active {
+  transform: scale(0.96);
+}
+
+.lives-pill-compact {
+  padding: 4px 8px;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.pill-sep {
+  opacity: 0.65;
+  margin: 0 1px;
+}
+
+/* Mandatory "Découvrir nos autres applications" sculpted brass/enamel link */
+.discover-apps-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 2px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  border: 2px solid var(--gold-mid);
+  background: linear-gradient(180deg, #167c83 0%, #094b51 100%);
+  color: #fff6d9;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  box-shadow:
+    0 4px 10px rgba(0, 12, 16, 0.52),
+    inset 0 1px 2px rgba(255, 244, 198, 0.42);
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.discover-apps-link:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.discover-apps-link:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* 4-Button Bottom Dock (Piocher | ↻ Tourner | Poser | Annuler) — strict 788:261 unstretched */
+.table-bottom-dock-4 {
+  gap: 5px;
+  padding: 5px 2px calc(4px + env(safe-area-inset-bottom, 0px));
+}
+
+.riv-btn-dock-4 {
+  width: min(124px, 22.8vw);
+  font-size: 11.5px;
+}
+
+.riv-btn-dock-4-accent {
+  width: min(134px, 25.2vw);
+  font-size: 12px;
+}
+
+.table-bottom-dock-4 .riv-btn-inner {
+  width: 84%;
+  gap: 4px;
+  letter-spacing: 0.2px;
+}
+
+@media (min-width: 760px) {
+  .table-bottom-dock-4 {
+    gap: 10px;
+  }
+  .riv-btn-dock-4 {
+    width: 138px;
+    font-size: 13.5px;
+  }
+  .riv-btn-dock-4-accent {
+    width: 150px;
+    font-size: 14px;
+  }
+}
+
+/* Sculpted 3D Wood & Brass 5-Lives Modal inside frame_riviera_modal.webp */
+.lives-modal-content {
+  top: 26.8%;
+  bottom: 15.5%;
+  left: 21%;
+  right: 21%;
+  padding-top: 4px;
+  gap: 4px;
+}
+
+.lives-modal-content .modal-heading-v2 {
+  font-size: 16px;
+  padding-bottom: 3px;
+}
+
+.lives-modal-stack {
+  gap: 4.5px;
+}
+
+.lives-modal-stack .riv-btn-frame-sub {
+  width: min(142px, 76%);
+  font-size: 12.5px;
+}
+
+.lives-hearts-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 3px 0 1px;
+}
+
+.lives-hearts-row .ui-ico {
+  width: 22px;
+  height: 22px;
+}
+
+.lives-unlimited-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--gold-mid);
+  background: linear-gradient(180deg, #fae296, #cf8f2a);
+  color: #411d05;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 900;
+  box-shadow: 0 3px 8px rgba(68, 34, 4, 0.32);
+}
+
+.lives-timer-plaque {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  border: 2px solid var(--gold-mid);
+  background: linear-gradient(180deg, #10656b 0%, #073f45 100%);
+  color: #fff4d2;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 3px 8px rgba(0, 14, 18, 0.35), inset 0 1px 2px rgba(255, 240, 182, 0.3);
+}
+
+.lives-timer-clock {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 900;
+  color: #ffe896;
+  letter-spacing: 0.6px;
+}
+
+.lives-sub-text {
+  margin: 0;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--ink-warm);
+}
+
+.lives-actions-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.lives-action-plaque {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border-radius: 11px;
+  border: 2.2px solid var(--gold-mid);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  box-shadow:
+    0 3px 0 #5f340b,
+    0 5px 8px rgba(34, 16, 4, 0.32),
+    inset 0 1.5px 2px rgba(255, 248, 212, 0.6);
+  transition: transform 0.1s ease, filter 0.12s ease;
+}
+
+.lives-action-plaque:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+.lives-action-plaque:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    0 2px 0 #5f340b,
+    0 3px 6px rgba(34, 16, 4, 0.34),
+    inset 0 1px 2px rgba(255, 248, 212, 0.5);
+}
+
+.lives-action-plaque:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(0.25);
+}
+
+.lives-plaque-gold {
+  background: linear-gradient(180deg, #ffe799 0%, #dca238 56%, #b27218 100%);
+  color: #3f1c05;
+  text-shadow: 0 1px 0 rgba(255, 249, 224, 0.72);
+}
+
+.lives-plaque-teal {
+  background: linear-gradient(180deg, #1b8c94 0%, #0d6268 60%, #074146 100%);
+  color: #fff6dc;
+  text-shadow: 0 1.5px 2px rgba(2, 24, 28, 0.75);
+}
+
+.lives-plaque-wood {
+  background: linear-gradient(180deg, #b5652c 0%, #7d3c13 60%, #522308 100%);
+  color: #fff3d2;
+  text-shadow: 0 1.5px 2px rgba(28, 10, 2, 0.8);
+}
+
+.lives-plaque-coral {
+  background: linear-gradient(180deg, #e76546 0%, #c63e22 60%, #8f2410 100%);
+  color: #fff7e2;
+  text-shadow: 0 1.5px 2px rgba(68, 14, 4, 0.8);
+}
+
+.lives-modal-msg {
+  width: 100%;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(13, 98, 104, 0.14);
+  border: 1.5px solid rgba(13, 98, 104, 0.45);
+  color: var(--ink-teal);
+  font-size: 11px;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* ==========================================================================
+   CADRES ÉPAIS 3D MOULURÉS (Claude, 06/12 — règle d'Anthony : zéro filet plat 1–3 px)
+   Laiton biseauté en relief (ridge 5–7 px) + liseré sombre extérieur, sur 100 %
+   des pastilles, plaques, cartes et fenêtres. Les séparateurs du ticket papier et
+   le cercle au stylo du gagnant restent volontairement des traits fins (papier imprimé).
+   ========================================================================== */
+.music-pill, .table-place-center, .turn-plaque-v2, .table-toast, .boneyard-pill,
+.open-end-badge, .chapter-pill, .club-rank-badge, .challenge-num, .result-tokens-badge,
+.sculpted-select, .puzzle-hist-item, .lives-status-pill, .discover-apps-link,
+.lives-unlimited-pill, .lives-timer-plaque, .lives-modal-msg, .club-tab-v2,
+.mini-club-header-sign, .puzzle-header-plaque-v2, .brass-avatar-frame, .btn-round-enamel {
+  border-width: 5px !important;
+  border-style: ridge !important;
+  border-color: #e6b452 !important;
+  outline: 1.5px solid rgba(62, 36, 8, 0.9);
+  outline-offset: 0;
+}
+.table-scoreboard-bar-v2, .puzzle-result-card, .wood-card, .challenge-row, .toggle-row,
+.select-row, .lives-action-plaque, .result-portrait-frame-v2, .paper-score-ticket-v2,
+.wood-preview-canvas {
+  border-width: 6px !important;
+  border-style: ridge !important;
+  border-color: #e6b452 !important;
+  outline: 1.5px solid rgba(62, 36, 8, 0.9);
+  outline-offset: 0;
+}
+.paper-score-ticket-v2 { border-color: #d9b56e !important; }
+.home-dock-v2 {
+  border-top-width: 6px !important;
+  border-top-style: ridge !important;
+  border-top-color: #e6b452 !important;
+}
+.toggle-row input[type='checkbox'] { accent-color: #0f7d84; width: 20px; height: 20px; flex: 0 0 auto; }
+.discover-apps-link.hidden, body.is-gamepix .discover-apps-link { display: none !important; }
+
+/* ==========================================================================
+   TÉLÉPHONE COUCHÉ (Claude, 06/12) — mise en page paysage dédiée.
+   Avant : l'écran portrait était écrasé dans 390 px de haut (JOUER, Piocher,
+   REVANCHE hors écran). Les peintures ne sont jamais redessinées : le grand cadre
+   sculpté est la vraie image découpée en 5 morceaux (coins et coquille intacts).
+   ========================================================================== */
+.frame-slices { display: none; }
+@media (orientation: landscape) and (max-height: 600px) {
+  .app-shell, .app-shell.wide-table-mode {
+    max-width: 100vw; width: 100vw; height: 100vh; top: 0; transform: none;
+    border-radius: 14px;
+  }
+  .screen { padding: max(4px, env(safe-area-inset-top, 0px)) max(10px, var(--safe-right, env(safe-area-inset-right, 0px))) max(4px, env(safe-area-inset-bottom, 0px)) max(10px, var(--safe-left, env(safe-area-inset-left, 0px))); }
+  .btn-round-enamel { width: 38px; height: 38px; }
+  .top-utility-row { padding: 2px 2px 0; }
+
+  /* --- Accueil : enseigne + table à gauche, boutons à droite --- */
+  .screen-home.active {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-areas: "top top" "sign dock" "show dock";
+    column-gap: 10px;
+  }
+  .screen-home .top-utility-row { grid-area: top; }
+  .screen-home .signboard-hero-wrap { grid-area: sign; margin-top: 0; }
+  .screen-home .signboard-3d-box { width: min(330px, 46vw, 52vh * 1.97); }
+  .screen-home .home-table-showcase { grid-area: show; min-height: 0; align-items: center; }
+  .screen-home .home-preview-canvas { height: 100%; min-height: 96px; }
+  .screen-home .home-dock-v2 {
+    grid-area: dock; align-self: center; margin: 0; border-radius: 18px;
+    padding: 12px 10px; gap: 7px;
+  }
+  .screen-home .riv-btn-hero { width: min(240px, 34vw); font-size: 22px; }
+  .screen-home .home-secondary-row-v2 { width: 100%; }
+
+  /* --- Table : tapis à gauche, tableau de bord à droite --- */
+  .screen-table.active {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(228px, 33vw, 300px);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-areas: "felt strip" "felt score" "felt gap" "felt dock";
+    column-gap: 8px; row-gap: 5px;
+  }
+  .screen-table .table-scenic-header-v2 { display: contents; }
+  .screen-table .table-place-strip-v2 { grid-area: strip; flex-wrap: wrap; row-gap: 4px; gap: 5px; }
+  .screen-table .table-place-center { order: 9; flex: 1 1 100%; flex-wrap: wrap; row-gap: 2px; padding: 3px 8px; }
+  .screen-table .table-place-name { white-space: normal; text-align: center; font-size: 11.5px; line-height: 1.15; }
+  .screen-table .table-scoreboard-bar-v2 { grid-area: score; grid-template-columns: 1fr 1fr; row-gap: 4px; padding: 4px 6px; }
+  .screen-table .score-center-meta-v2 { grid-column: 1 / -1; grid-row: 2; }
+  .screen-table .brass-avatar-frame { width: 32px; height: 32px; }
+  .screen-table .score-num { font-size: 17px; }
+  .screen-table .felt-table-stage-v2 { grid-area: felt; min-height: 0; }
+  .screen-table .table-bottom-dock-v2 { grid-area: dock; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; justify-items: center; padding: 0 0 2px; }
+  .screen-table .riv-btn-dock-4, .screen-table .riv-btn-dock-4-accent { width: 100%; max-width: 140px; font-size: 12px; }
+
+  /* --- Le dernier domino : tapis à gauche, titre + boutons à droite --- */
+  .screen-puzzle.active {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(228px, 33vw, 300px);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "felt head" "felt gap" "felt dock";
+    column-gap: 8px; row-gap: 5px;
+  }
+  .screen-puzzle .top-utility-row { grid-area: head; flex-wrap: wrap; justify-content: space-between; }
+  .screen-puzzle .puzzle-header-plaque-v2 { order: 9; flex: 1 1 100%; }
+  .screen-puzzle .felt-table-stage-v2 { grid-area: felt; min-height: 0; }
+  .screen-puzzle .table-bottom-dock-v2 { grid-area: dock; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; justify-items: center; }
+  .screen-puzzle .riv-btn-dock-4, .screen-puzzle .riv-btn-dock-4-accent { width: 100%; max-width: 140px; font-size: 12px; }
+  .screen-puzzle .puzzle-result-card { left: 12px; right: 12px; bottom: 12px; max-height: calc(100% - 24px); overflow-y: auto; }
+  .screen-puzzle .open-end-badge { top: 34%; }
+
+  /* --- Grand cadre sculpté : version large (5 morceaux de la vraie peinture) --- */
+  .riviera-frame-stage { padding: 2px 0 0; }
+  .screen-club .riviera-frame-stage .riviera-frame-box.is-sliced,
+  .screen-result .riviera-frame-stage .riviera-frame-box.is-sliced { width: min(100%, 760px); }
+  .riviera-modal-wrap { height: 96%; width: min(94vw, 640px); max-width: 94vw; }
+  .screen-home .signboard-main-title { font-size: clamp(16px, 3.2vw, 26px); }
+  .screen-home .signboard-sub-title { font-size: clamp(11px, 1.9vw, 15px); margin-top: 1px; }
+  .screen-home .home-dock-v2 { border: 6px ridge #e6b452 !important; outline: 1.5px solid rgba(62, 36, 8, 0.9); }
+  .modal-backdrop { padding: 6px; }
+
+  /* Écrans à l'intérieur du cadre large */
+  .screen-result .mini-club-header-sign, .screen-club .mini-club-header-sign { padding: 2px 14px; }
+  .result-frame-content {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-areas: "body head" "body actions"; align-items: center; column-gap: 12px;
+  }
+  .result-frame-content .result-head-v2 { grid-area: head; }
+  .result-frame-content .result-body-split { grid-area: body; }
+  .result-frame-content .result-actions-v2 { grid-area: actions; }
+  .result-portrait-frame-v2 { width: 70px; height: 70px; }
+  .ticket-rows { max-height: 72px; }
+
+  #club-panel-regulars.active {
+    display: grid; grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "chap chap" "stage bio" "stage cta"; column-gap: 10px; align-items: center;
+  }
+  #club-panel-regulars .chapter-jump-bar { grid-area: chap; }
+  #club-panel-regulars .regulars-stage-v2 { grid-area: stage; padding: 0; }
+  #club-panel-regulars .regular-bio-parchment { grid-area: bio; }
+  #club-panel-regulars .club-cta-wrap-v2 { grid-area: cta; }
+  .club-portrait-frame-v2 { width: 84px; height: 84px; }
+  .regular-name-v2 { font-size: 19px; }
+
+  .lives-actions-stack { display: grid !important; grid-template-columns: 1fr 1fr; gap: 6px; }
+  #modal-menu .modal-body-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  #modal-menu .modal-body-stack > .select-row,
+  #modal-menu .modal-body-stack > .modal-btn-pair,
+  #modal-menu .modal-body-stack > #btn-close-menu { grid-column: 1 / -1; justify-self: center; }
+}
+
+/* Grand cadre sculpté adaptable (Claude, 06/12) : la vraie peinture découpée (coins et coquille
+   jamais déformés) remplit tout l'espace disponible, en portrait comme en paysage. */
+.riviera-frame-box.is-sliced { aspect-ratio: auto; height: 100%; width: min(100%, 560px); max-width: 100%; }
+.riviera-frame-box.is-sliced > .riviera-frame-img { display: none; }
+.riviera-frame-box.is-sliced > .frame-slices { display: block; position: absolute; inset: 0; pointer-events: none; }
+.frame-slices > div { position: absolute; background-image: url("assets/ui/frame_riviera_modal.webp"); background-repeat: no-repeat; }
+.riviera-modal-wrap { width: min(96%, 470px); height: min(92%, 720px); }
+.riviera-modal-wrap .riviera-frame-box.is-sliced { width: 100%; }
+.chapter-jump-bar { flex-wrap: wrap; row-gap: 4px; }
+.club-tab-v2 { min-width: 0; text-align: center; line-height: 1.1; }
+@media (orientation: landscape) and (max-height: 600px) {
+  .riviera-modal-wrap { height: 96%; width: min(94vw, 640px); max-width: 94vw; }
+  .screen-club .riviera-frame-stage .riviera-frame-box.is-sliced,
+  .screen-result .riviera-frame-stage .riviera-frame-box.is-sliced { width: min(100%, 760px); }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  #club-panel-regulars.active { overflow-y: auto; padding-bottom: 8px; }
+  .club-portrait-frame-v2 { width: 72px; height: 72px; }
+  .regular-name-v2 { font-size: 17px; }
+  #club-panel-regulars .riv-btn-frame-cta { width: min(200px, 100%); font-size: 14px; }
+}
+/* Derniers libellés longs (contrôle 31 langues du 06/12) */
+.pr-actions { grid-template-columns: 1fr 1fr; row-gap: 6px; }
+#btn-puzzle-replay { grid-column: 1 / -1; width: min(230px, 100%); }
+.table-place-name { white-space: normal; text-align: center; line-height: 1.12; overflow: visible; text-overflow: clip; }
+@media (orientation: landscape) and (max-height: 600px) {
+  .result-frame-content { overflow-y: auto; }
+  .result-actions-v2 .riv-btn-frame-cta { width: min(176px, 90%); font-size: 13.5px; }
+  .result-sub-pair .riv-btn { max-width: 132px; }
+  .result-title-v2 { font-size: 17px; }
+
+  /* Landscape 0/5 lives modal: fit 100% cleanly inside carved frame without cutting bottom row */
+  .lives-modal-content { gap: 2px; padding-top: 0; }
+  .lives-modal-content .modal-heading-v2 { font-size: 13.5px; padding-bottom: 1px; margin-bottom: 0; }
+  .lives-modal-stack { gap: 3px; }
+  .lives-hearts-row { padding: 0; gap: 4px; }
+  .lives-hearts-row .ui-ico { width: 16px; height: 16px; }
+  .lives-timer-plaque { padding: 2px 8px; font-size: 10.5px; }
+  .lives-timer-clock { font-size: 13px; }
+  .lives-sub-text { font-size: 10px; line-height: 1.15; }
+  .lives-modal-content .result-tokens-badge { padding: 1px 10px; font-size: 11px; }
+  .lives-actions-stack { gap: 4px; }
+  .lives-action-plaque { padding: 3px 6px; font-size: 10.5px; }
+  .lives-modal-stack .riv-btn-frame-sub { width: 118px; font-size: 11px; }
+
+  /* Landscape Club regulars: fit portrait, bio, and coral CTA 100% cleanly without scroll cutoff */
+  .club-frame-content { gap: 4px; }
+  .club-tab-v2 { padding: 3px 5px; font-size: 11px; }
+  .chapter-pill { padding: 2px 7px; font-size: 10.5px; }
+  #club-panel-regulars.active { row-gap: 3px; padding-bottom: 0; }
+  .club-portrait-frame-v2 { width: 62px; height: 62px; }
+  .club-rank-badge { font-size: 10px; padding: 1px 7px; }
+  .regular-bio-parchment { padding: 3px 6px; gap: 2px; }
+  .regular-name-v2 { font-size: 16px; line-height: 1.05; }
+  .regular-tagline-v2 { font-size: 11px; }
+  .regular-meta-line-v2 { font-size: 10.5px; gap: 6px; }
+  #club-panel-regulars .riv-btn-frame-cta { width: min(168px, 92%); font-size: 12.5px; }
+}
+
+/* Portrait Smartphone (390x844, 412x915) : zéro rognage ovale, zéro chevauchement Nom / Tour */
+@media (max-width: 600px) and (orientation: portrait) {
+  .table-place-strip-v2 {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    gap: 6px;
+  }
+  .table-place-center {
+    order: 9;
+    flex: 1 1 100%;
+    border-radius: 14px;
+    padding: 3px 10px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .table-place-name {
+    font-size: 12px;
+    line-height: 1.15;
+  }
+  .table-scoreboard-bar-v2 {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 4px;
+    column-gap: 8px;
+    padding: 4px 8px;
+  }
+  .score-center-meta-v2 {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .brass-avatar-frame {
+    width: 34px;
+    height: 34px;
+  }
+  .score-who {
+    max-width: 112px;
+    font-size: 12.5px;
+  }
+  .score-num {
+    font-size: 18px;
+  }
+  .turn-plaque-v2 {
+    padding: 2px 10px;
+    font-size: 12px;
+  }
+}
+
+/* ==========================================================================
+   PC PLEIN ÉCRAN 1920x1080 & TERRASSE RIVIERA 1962 HD (11-12/12/2026)
+   Large table de jeu, terrasse ensoleillée visible autour, grands portraits
+   ========================================================================== */
+@media (min-width: 1024px) and (min-height: 620px) {
+  .screen {
+    padding: 12px 24px 14px;
+  }
+
+  /* Accueil widescreen : terrasse 1962 avec musiciens, pergola & mer pleinement visibles */
+  .screen-home .signboard-hero-wrap {
+    margin-top: -10px;
+  }
+  .screen-home .signboard-3d-box {
+    width: min(460px, 34vw);
+  }
+  .screen-home .signboard-main-title {
+    font-size: clamp(28px, 2.3vw, 38px);
+  }
+  .screen-home .signboard-sub-title {
+    font-size: clamp(16px, 1.3vw, 21px);
+  }
+  .screen-home .home-table-showcase {
+    max-width: 820px;
+    width: 100%;
+    margin: 0 auto;
+    align-items: flex-end;
+  }
+  .screen-home .home-preview-canvas {
+    height: min(196px, 21vh);
+  }
+  .screen-home .home-dock-v2 {
+    width: min(650px, 84%);
+    margin: 0 auto 6px;
+    border-radius: 24px;
+    border: 6px ridge #e6b452 !important;
+    outline: 1.5px solid rgba(62, 36, 8, 0.9);
+    background: linear-gradient(180deg, rgba(8, 66, 72, 0.88) 0%, rgba(4, 38, 42, 0.95) 100%);
+    padding: 11px 22px 10px;
+    gap: 8px;
+  }
+  .screen-home .riv-btn-hero {
+    width: 280px;
+    font-size: 25px;
+  }
+  .screen-home .home-secondary-row-v2 {
+    width: 490px;
+    gap: 16px;
+  }
+  .screen-home .riv-btn-pair {
+    max-width: 235px;
+    font-size: 14.5px;
+  }
+
+  /* Table de jeu & Puzzle plein écran PC : tapis géant, grands portraits, terrasse visible */
+  .screen-table,
+  .screen-puzzle {
+    gap: 8px;
+  }
+  .table-scenic-header-v2 {
+    max-width: 1660px;
+    width: 100%;
+    margin: 0 auto;
+    gap: 6px;
+  }
+  .table-scoreboard-bar-v2 {
+    padding: 6px 18px;
+    background: linear-gradient(180deg, rgba(253, 245, 224, 0.92), rgba(235, 212, 164, 0.93));
+  }
+  .brass-avatar-frame {
+    width: 54px;
+    height: 54px;
+  }
+  .score-who {
+    font-size: 15px;
+    max-width: 180px;
+  }
+  .score-num {
+    font-size: 24px;
+  }
+  .turn-plaque-v2 {
+    padding: 4px 18px;
+    font-size: 15.5px;
+  }
+  .felt-table-stage-v2 {
+    max-width: 1760px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .table-bottom-dock-4 {
+    gap: 16px;
+    padding: 6px 0 4px;
+  }
+  .riv-btn-dock-4 {
+    width: 158px;
+    font-size: 14.5px;
+  }
+  .riv-btn-dock-4-accent {
+    width: 172px;
+    font-size: 15px;
+  }
+  .puzzle-header-plaque-v2 {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  /* Club & Résultat sur PC : grand cadre sculpté & grand portrait de Mireille */
+  .screen-club .riviera-frame-stage .riviera-frame-box.is-sliced,
+  .screen-result .riviera-frame-stage .riviera-frame-box.is-sliced {
+    width: min(740px, 86vw);
+    height: min(860px, 84vh);
+  }
+  .club-portrait-frame-v2 {
+    width: 156px;
+    height: 156px;
+  }
+  .result-portrait-frame-v2 {
+    width: 112px;
+    height: 112px;
+  }
+  .riviera-modal-wrap {
+    width: min(560px, 90vw);
+    height: min(800px, 90vh);
+  }
+}
+
+/* Live ?fps=1 QA overlay pill (non-intrusive, bottom-right clear of HUD & RTL) */
+.fps-qa-overlay {
+  position: fixed;
+  bottom: 6px;
+  right: 8px;
+  z-index: 9999;
+  pointer-events: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 2px solid #e6b452;
+  background: rgba(5, 36, 40, 0.9);
+  color: #fff4c8;
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+}
+
+/* Les boutiques restent accessibles sur l’accueil. */
+body:not(:has(#screen-home.active)) #cg-stores,
+body:has(:is(.modal-backdrop, .modal-layer, .modal-root, .modal-overlay, .riviera-modal-wrap, .modal-card):not(.hidden)) #cg-stores { display: none !important; }
+body #cg-stores { box-sizing: border-box; }
+body #cg-stores button { min-width: 24px; min-height: 24px; height: auto; width: auto; margin: 0; }
+@media (max-width: 365px) { #cg-stores span { white-space: normal; line-height: 1.05; text-align: center; } }
+
+body:has(#cg-stores) #link-discover-apps { visibility: hidden; }

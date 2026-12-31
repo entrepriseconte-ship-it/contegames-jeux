@@ -1,0 +1,1531 @@
+/* Le Sous-Marin de Corail — Feuille de Style Sculptée 3D Marine (9-slice / 3-slice PNG)
+   CONTE GAMES STUDIO — ZÉRO cadre plat CSS 1-3 px, 100 % laiton hublot riveté & bleu océan nacré ! */
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --font-display: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+  --font-ui: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --ocean-deep: #041c36;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  background: var(--ocean-deep);
+  color: #f4fbff;
+  font-family: var(--font-ui);
+  touch-action: none;
+}
+
+#game-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+  cursor: crosshair;
+  transform: translateZ(0);
+}
+
+.icon-home-svg {
+  display: block;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.88));
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==================== CADRES ÉPAIS SCULPTÉS 9-SLICE & BOUTONS 3-SLICE ==================== */
+
+.panel-9slice {
+  border-style: solid;
+  border-width: 56px;
+  border-image-source: url('./assets/ui/frame_nautical_creatures.webp');
+  border-image-slice: 375 fill;
+  border-image-width: 112px;
+  border-image-repeat: stretch;
+  background: transparent;
+  filter: drop-shadow(0 18px 34px rgba(0, 10, 26, 0.84));
+}
+
+.hud-9slice {
+  border-style: solid;
+  border-width: 14px;
+  border-image-source: url('./assets/ui/frame_hud_9slice.webp');
+  border-image-slice: 74 fill;
+  border-image-width: 14px;
+  border-image-repeat: stretch;
+  background: transparent;
+  filter: drop-shadow(0 6px 14px rgba(0, 14, 30, 0.58));
+}
+
+.btn-3slice {
+  appearance: none;
+  background: transparent;
+  border-style: solid;
+  border-width: 14px 26px;
+  border-image-slice: 32 76 32 76 fill;
+  border-image-width: 14px 26px;
+  border-image-repeat: stretch;
+  min-height: 52px;
+  min-width: 112px;
+  padding: 2px 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #fffef5;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(0.86rem, 2.1vw, 1.10rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: transform 0.11s ease, filter 0.11s ease;
+  filter: drop-shadow(0 6px 12px rgba(0, 16, 36, 0.58));
+}
+
+.btn-3slice:hover {
+  filter: drop-shadow(0 8px 18px rgba(255, 224, 102, 0.45)) brightness(1.07);
+  transform: translateY(-2px);
+}
+
+.btn-3slice:active,
+.btn-3slice.is-pressed {
+  transform: translateY(1px) scale(0.96);
+  filter: drop-shadow(0 3px 8px rgba(72, 245, 255, 0.55)) brightness(1.12);
+}
+
+.btn-gold {
+  border-image-source: url('./assets/ui/btn_gold_3slice.webp');
+}
+
+.btn-aqua {
+  border-image-source: url('./assets/ui/btn_aqua_3slice.webp');
+}
+
+.btn-coral {
+  border-image-source: url('./assets/ui/btn_coral_3slice.webp');
+}
+
+.btn-label {
+  display: inline-block;
+  text-shadow:
+    0 2px 0 #3a1e04,
+    0 -1px 0 rgba(255, 252, 232, 0.45),
+    0 3px 8px rgba(0, 0, 0, 0.78);
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.btn-hero {
+  min-width: min(296px, 78vw);
+  min-height: 62px;
+  font-size: clamp(1.14rem, 3vw, 1.48rem);
+}
+
+.btn-action {
+  min-height: 52px;
+  min-width: 108px;
+  border-width: 12px 22px;
+  border-image-width: 12px 22px;
+  font-size: clamp(0.76rem, 1.8vw, 0.96rem);
+  padding: 0 6px;
+}
+
+.btn-action.cooldown {
+  opacity: 0.62;
+  filter: saturate(0.65);
+}
+
+.btn-round {
+  appearance: none;
+  border: none;
+  background: url('./assets/ui/btn_round_brass.webp') center / contain no-repeat;
+  width: 52px;
+  height: 52px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff2b2;
+  font-size: 1.32rem;
+  font-weight: 900;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+  transition: transform 0.12s ease, filter 0.12s ease;
+  filter: drop-shadow(0 5px 10px rgba(0, 14, 30, 0.6));
+}
+
+.btn-round:hover {
+  transform: scale(1.07);
+  filter: drop-shadow(0 6px 14px rgba(102, 245, 255, 0.5)) brightness(1.1);
+}
+
+.btn-round:active {
+  transform: scale(0.95);
+}
+
+.btn-round-sm {
+  width: 48px;
+  height: 48px;
+  font-size: 1.12rem;
+}
+
+/* ==================== TYPOGRAPHIE SCULPTÉE EN RELIEF 3D ==================== */
+
+.title-3d {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.32rem, 4.1vw, 3.0rem);
+  letter-spacing: 0.04em;
+  line-height: 1.08;
+  text-align: center;
+  color: #ffe484;
+  -webkit-text-stroke: 1.4px #4d2606;
+  text-shadow:
+    0 2px 0 #5c2e08,
+    0 4px 0 #2b1302,
+    0 6px 14px rgba(0, 14, 32, 0.92),
+    0 0 22px rgba(255, 214, 92, 0.48);
+}
+
+.subtitle-3d {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(0.72rem, 1.5vw, 1.0rem);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #ecfcff;
+  text-align: center;
+  text-shadow:
+    0 1px 0 #073152,
+    0 2px 6px rgba(0, 14, 30, 0.98),
+    0 0 12px rgba(0, 48, 86, 0.85);
+}
+
+.modal-title-3d {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.12rem, 2.8vw, 1.70rem);
+  letter-spacing: 0.05em;
+  text-align: center;
+  background: linear-gradient(180deg, #fffde8 0%, #ffd96e 55%, #d6891c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 #3d1d04) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.85));
+}
+
+/* ==================== COUCHES D'ÉCRANS ==================== */
+
+.screen-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  padding:
+    calc(10px + var(--safe-top))
+    calc(12px + var(--safe-right))
+    calc(10px + var(--safe-bottom))
+    calc(12px + var(--safe-left));
+}
+
+.screen-layer button,
+.screen-layer a,
+.screen-layer input,
+.screen-layer .joy-pad {
+  pointer-events: auto;
+}
+
+/* --- ACCUEIL --- */
+
+.home-top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  gap: 8px;
+}
+
+.home-title-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 4px;
+}
+
+.home-tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.home-center-clear {
+  flex: 1 1 auto;
+  min-height: 40px;
+}
+
+.home-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 4px;
+}
+
+.home-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-sub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.more-apps-link {
+  color: #ffe89e;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 4px 14px;
+  text-shadow: 0 2px 6px rgba(0, 12, 24, 0.96);
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.more-apps-link:hover {
+  color: #ffffff;
+  transform: scale(1.04);
+}
+
+body.mode-gamepix #link-more-apps {
+  display: none !important;
+}
+
+/* --- HUD EN JEU --- */
+
+.game-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.hud-left, .hud-center, .hud-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud-level-pill {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 8px;
+  min-height: 46px;
+}
+
+.hud-strong {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(0.76rem, 1.65vw, 0.96rem);
+  color: #ffe48a;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.hud-sub {
+  font-size: clamp(0.62rem, 1.25vw, 0.76rem);
+  color: #b8f2ff;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.hud-stat-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  min-width: 72px;
+  min-height: 46px;
+}
+
+.hud-o2-pill {
+  min-width: 96px;
+}
+
+.hud-label {
+  font-size: 0.60rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #9beeff;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.hud-value {
+  font-family: var(--font-display);
+  font-size: clamp(0.86rem, 2.0vw, 1.12rem);
+  font-weight: 900;
+  color: #fff6cc;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.o2-bar-track {
+  width: 76px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(2, 20, 42, 0.85);
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.o2-bar-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #32e2ff, #8cfcff);
+  transition: width 0.14s linear;
+}
+
+.hud-danger .hud-value {
+  color: #ff7c8a;
+  animation: pulseWarn 0.65s infinite alternate;
+}
+
+.hud-danger .o2-bar-fill {
+  background: linear-gradient(90deg, #ff4b66, #ff9966);
+}
+
+@keyframes pulseWarn {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
+
+.game-spacer {
+  flex: 1 1 auto;
+}
+
+/* --- BANDEAU PERMANENT ÉTAPE ACTIVE SOUS LE HUD --- */
+
+.step-banner-wrap {
+  display: flex;
+  justify-content: center;
+  padding-top: 4px;
+  pointer-events: none;
+  z-index: 18;
+}
+
+.step-banner {
+  padding: 0 14px;
+  min-height: 36px;
+  max-width: min(760px, 94vw);
+  border-width: 10px;
+  border-image-width: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-banner-text {
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: clamp(0.72rem, 1.45vw, 0.90rem);
+  color: #fff6cc;
+  text-shadow: 0 2px 5px rgba(0, 10, 26, 0.96);
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* --- CARTE DE BRIEFING DE MISSION AU DÉPART (6,5 s + BOUTON OK, O2 EN PAUSE) --- */
+
+.mission-briefing-wrap {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding:
+    calc(12px + var(--safe-top))
+    calc(14px + var(--safe-right))
+    calc(12px + var(--safe-bottom))
+    calc(14px + var(--safe-left));
+  background: rgba(2, 16, 36, 0.48);
+  pointer-events: auto;
+  z-index: 35;
+  animation: briefFadeIn 0.28s ease-out both;
+}
+
+.briefing-card {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: min(680px, 94vw);
+  border-width: 52px;
+  border-image-width: 104px;
+  padding: 4px 12px;
+}
+
+.briefing-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.briefing-icon {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 5px 10px rgba(0, 12, 28, 0.72));
+}
+
+.briefing-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.briefing-title-3d {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.04rem, 2.3vw, 1.42rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffe686;
+  text-shadow:
+    0 2px 0 #4a2304,
+    0 4px 10px rgba(0, 0, 0, 0.95);
+  line-height: 1.15;
+}
+
+.briefing-text {
+  margin: 0;
+  font-size: clamp(0.96rem, 1.9vw, 1.18rem);
+  font-weight: 800;
+  line-height: 1.38;
+  color: #f4feff;
+  text-shadow: 0 2px 7px rgba(0, 10, 24, 0.96);
+}
+
+.briefing-o2-note {
+  font-size: clamp(0.76rem, 1.35vw, 0.88rem);
+  font-weight: 700;
+  color: #8df8ff;
+  text-shadow: 0 1px 4px rgba(0, 12, 28, 0.9);
+}
+
+.briefing-actions {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.btn-briefing-ok {
+  min-width: 220px;
+  min-height: 50px;
+}
+
+@keyframes briefFadeIn {
+  from { opacity: 0; transform: translateY(-14px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* --- COMMANDES TACTILES & ACTIONS BAS --- */
+
+.game-controls-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+
+.controls-left {
+  display: flex;
+  align-items: flex-end;
+}
+
+.controls-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.joy-pad {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  background: url('./assets/ui/btn_round_brass.webp') center / contain no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.90;
+  touch-action: none;
+  filter: drop-shadow(0 8px 16px rgba(0, 14, 30, 0.62));
+}
+
+.joy-knob {
+  width: 48px;
+  height: 48px;
+  background: url('./assets/ui/btn_round_brass.webp') center / contain no-repeat;
+  filter: brightness(1.22) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.68));
+  pointer-events: none;
+  transform: translate(0px, 0px);
+}
+
+/* --- FPS BADGE --- */
+
+#fps-badge {
+  position: fixed;
+  top: calc(112px + var(--safe-top));
+  right: calc(10px + var(--safe-right));
+  z-index: 90;
+  font-family: monospace;
+  font-weight: 900;
+  font-size: 0.85rem;
+  color: #88ffba;
+  padding: 0 6px;
+  pointer-events: none;
+}
+
+/* ==================== MODALES SCULPTÉES ==================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: radial-gradient(ellipse at 50% 42%, rgba(4, 30, 62, 0.74) 0%, rgba(2, 12, 28, 0.90) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    calc(10px + var(--safe-top))
+    calc(12px + var(--safe-right))
+    calc(10px + var(--safe-bottom))
+    calc(12px + var(--safe-left));
+}
+
+.modal-box {
+  width: min(680px, calc(100vw - 24px - var(--safe-left) - var(--safe-right)));
+  max-height: min(calc(100vh - 20px - var(--safe-top) - var(--safe-bottom)), calc(100dvh - 20px - var(--safe-top) - var(--safe-bottom)), 740px);
+  display: flex;
+  flex-direction: column;
+  color: #f4fbff;
+  overflow: hidden;
+}
+
+.modal-sm {
+  width: min(440px, calc(100vw - 24px - var(--safe-left) - var(--safe-right)));
+  border-width: 48px;
+  border-image-width: 94px;
+}
+
+.modal-scroll {
+  overflow-y: auto;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 6px 8px;
+  flex: 1 1 auto;
+  scrollbar-width: thin;
+  scrollbar-color: #e2b24c transparent;
+}
+
+.modal-desc {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: 0.96rem;
+  line-height: 1.45;
+  color: #d8f5ff;
+}
+
+.modal-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.modal-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* --- TUTORIEL 4 GESTES --- */
+
+.tuto-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 6px 0 10px;
+}
+
+.tuto-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 8px;
+}
+
+.tuto-item img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.65));
+}
+
+.tuto-item p {
+  margin: 0;
+  font-size: 0.90rem;
+  line-height: 1.35;
+  color: #f4fbff;
+}
+
+/* --- VICTOIRE ÉTOILES 3D --- */
+
+.victory-stars {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 4px 0 10px;
+}
+
+.victory-stars img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(255, 214, 72, 0.55));
+  animation: starPop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.victory-stars img:nth-child(2) { animation-delay: 0.14s; }
+.victory-stars img:nth-child(3) { animation-delay: 0.28s; }
+
+@keyframes starPop {
+  from { transform: scale(0.2) rotate(-25deg); opacity: 0; }
+  to { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.victory-stats {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+/* --- CARTE DES 10 OCÉANS --- */
+
+.obs-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.obs-tab {
+  min-height: 44px;
+  min-width: 0;
+  padding: 2px 4px;
+  border-width: 10px 14px;
+  border-image-width: 10px 14px;
+  font-size: 0.78rem;
+}
+
+.obs-header-info {
+  text-align: center;
+  margin-bottom: 10px;
+  font-family: var(--font-display);
+  color: #ffe594;
+  font-weight: 800;
+  font-size: 1.02rem;
+}
+
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.level-node {
+  min-height: 62px;
+  min-width: 0;
+  padding: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-width: 10px 14px;
+  border-image-width: 10px 14px;
+}
+
+.level-node.locked {
+  opacity: 0.52;
+  filter: grayscale(0.75);
+  cursor: not-allowed;
+}
+
+.level-node-num {
+  font-size: 1rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.level-node-stars {
+  font-size: 0.72rem;
+  color: #ffd85a;
+  letter-spacing: 1px;
+}
+
+/* --- JOURNAL DES TRÉSORS --- */
+
+.const-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.const-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px;
+}
+
+.const-badge {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.const-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.const-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.88rem;
+  color: #ffe594;
+}
+
+.const-status {
+  font-size: 0.78rem;
+  color: #b4f2ff;
+  font-weight: 700;
+}
+
+/* --- LANGUES (31) --- */
+
+.lang-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 8px;
+}
+
+.lang-btn {
+  min-height: 48px;
+  min-width: 0;
+  border-width: 10px 16px;
+  border-image-width: 10px 16px;
+  font-size: 0.82rem;
+  text-transform: none;
+}
+
+/* --- RÉGLAGES & PLAYLIST --- */
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 10px;
+  margin-bottom: 8px;
+}
+
+.setting-row label {
+  font-weight: 700;
+  color: #f4fbff;
+  font-size: 0.92rem;
+}
+
+.setting-row input[type="range"] {
+  accent-color: #ffd45e;
+  width: 140px;
+  height: 28px;
+}
+
+.privacy-link {
+  color: #7cf0ff;
+  text-decoration: underline;
+  font-size: 0.9rem;
+  text-align: center;
+  display: block;
+  margin-top: 8px;
+}
+
+/* ==================== ADAPTATION MOBILE PORTRAIT 390x844 & GAMEPIX 800x450 ==================== */
+
+@media (max-width: 640px) {
+  .screen-layer {
+    padding:
+      calc(8px + var(--safe-top))
+      calc(6px + var(--safe-right))
+      calc(10px + var(--safe-bottom))
+      calc(6px + var(--safe-left));
+  }
+  .home-top {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .home-top-spacer {
+    display: none;
+  }
+  .home-tools {
+    justify-content: center;
+  }
+  .game-hud {
+    gap: 3px;
+  }
+  .hud-left, .hud-center, .hud-right {
+    gap: 3px;
+  }
+  .hud-level-pill {
+    display: none;
+  }
+  #btn-game-music {
+    display: none;
+  }
+  .hud-stat-pill {
+    min-width: 52px;
+    min-height: 44px;
+    padding: 0 2px;
+    border-width: 8px;
+    border-image-width: 8px;
+  }
+  .hud-o2-pill {
+    min-width: 60px;
+  }
+  .hud-label {
+    font-size: 0.52rem;
+  }
+  .hud-value {
+    font-size: 0.78rem;
+  }
+  .o2-bar-track {
+    width: 44px;
+    height: 5px;
+  }
+  .joy-pad {
+    width: 104px;
+    height: 104px;
+  }
+  .joy-knob {
+    width: 44px;
+    height: 44px;
+  }
+  .controls-right {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+  .btn-action {
+    min-width: 112px;
+    min-height: 48px;
+    border-width: 10px 18px;
+    border-image-width: 10px 18px;
+    font-size: 0.78rem;
+  }
+  .panel-9slice {
+    border-width: 38px;
+    border-image-width: 74px;
+  }
+  .briefing-card {
+    border-width: 34px;
+    border-image-width: 66px;
+    gap: 10px;
+  }
+  .briefing-icon {
+    width: 48px;
+    height: 48px;
+  }
+  .const-grid {
+    grid-template-columns: 1fr;
+  }
+  .modal-box .modal-row .btn-3slice {
+    min-width: min(226px, 100%);
+  }
+}
+
+@media (max-height: 500px) {
+  /* Mode compact paysage (iPhone Paysage 844x390 + Dynamic Island/Home Bar, GamePix 800x450) */
+  .screen-layer {
+    padding:
+      calc(6px + var(--safe-top))
+      calc(10px + var(--safe-right))
+      calc(6px + var(--safe-bottom))
+      calc(10px + var(--safe-left));
+  }
+  .home-top {
+    gap: 6px;
+    align-items: center;
+  }
+  .home-title-wrap {
+    padding-top: 0;
+  }
+  .home-tools {
+    gap: 6px;
+  }
+  .btn-round {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 1.12rem;
+  }
+  .btn-round-sm {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    font-size: 1.0rem;
+  }
+  .title-3d {
+    font-size: clamp(1.10rem, 2.55vw, 1.72rem);
+  }
+  .subtitle-3d {
+    font-size: 0.64rem;
+    margin-top: 2px;
+  }
+  .btn-hero {
+    min-height: 46px;
+    min-width: 196px;
+    font-size: 0.98rem;
+    border-width: 10px 20px;
+    border-image-width: 10px 20px;
+  }
+  .btn-3slice {
+    min-height: 44px;
+    border-width: 9px 16px;
+    border-image-width: 9px 16px;
+    font-size: 0.78rem;
+  }
+  .home-bottom {
+    gap: 4px;
+    padding-bottom: 0;
+  }
+  .home-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .game-hud {
+    gap: 4px;
+  }
+  .hud-left, .hud-center, .hud-right {
+    gap: 4px;
+  }
+  .hud-9slice {
+    border-width: 8px;
+    border-image-width: 8px;
+    min-height: 38px;
+  }
+  .hud-level-pill {
+    min-height: 38px;
+    padding: 0 5px;
+  }
+  .hud-strong {
+    font-size: 0.72rem;
+  }
+  .hud-sub {
+    font-size: 0.58rem;
+  }
+  .hud-stat-pill {
+    min-height: 38px;
+    min-width: 54px;
+    padding: 0 4px;
+  }
+  .hud-o2-pill {
+    min-width: 72px;
+  }
+  .hud-lives-pill {
+    min-width: 58px;
+  }
+  .hud-label {
+    font-size: 0.52rem;
+  }
+  .hud-value {
+    font-size: 0.80rem;
+  }
+  .o2-bar-track {
+    width: 54px;
+    height: 5px;
+  }
+  .step-banner-wrap {
+    padding-top: 2px;
+  }
+  .step-banner {
+    min-height: 28px;
+    padding: 0 10px;
+    border-width: 7px;
+    border-image-width: 7px;
+  }
+  .step-banner-text {
+    font-size: 0.70rem;
+  }
+  .joy-pad {
+    width: 84px;
+    height: 84px;
+  }
+  .joy-knob {
+    width: 36px;
+    height: 36px;
+  }
+  .btn-action {
+    min-height: 44px;
+    min-width: 96px;
+    border-width: 9px 16px;
+    border-image-width: 9px 16px;
+    font-size: 0.76rem;
+  }
+  .panel-9slice {
+    border-width: 24px;
+    border-image-width: 48px;
+  }
+  .briefing-card {
+    border-width: 24px;
+    border-image-width: 48px;
+    gap: 8px;
+    width: min(640px, calc(100vw - 24px - var(--safe-left) - var(--safe-right)));
+  }
+  .briefing-icon {
+    width: 50px;
+    height: 50px;
+  }
+  .briefing-title-3d {
+    font-size: 1.04rem;
+  }
+  .briefing-text {
+    font-size: 0.88rem;
+    line-height: 1.3;
+  }
+  .modal-backdrop {
+    padding:
+      calc(8px + var(--safe-top))
+      calc(12px + var(--safe-right))
+      calc(8px + var(--safe-bottom))
+      calc(12px + var(--safe-left));
+  }
+  .modal-box {
+    max-height: min(calc(100vh - 16px - var(--safe-top) - var(--safe-bottom)), calc(100dvh - 16px - var(--safe-top) - var(--safe-bottom)));
+  }
+  .modal-title-3d {
+    margin: 0 0 4px;
+    font-size: 1.10rem;
+  }
+  .modal-desc {
+    margin: 0 0 6px;
+    font-size: 0.84rem;
+    line-height: 1.3;
+  }
+  .modal-stack {
+    gap: 6px;
+  }
+  .modal-row {
+    margin-top: 6px;
+    gap: 8px;
+  }
+  .modal-box .btn-3slice {
+    min-height: 42px;
+    border-width: 9px 14px;
+    border-image-width: 9px 14px;
+    font-size: 0.78rem;
+  }
+  .obs-tabs {
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+  .obs-tab {
+    min-height: 36px;
+    border-width: 7px 6px;
+    border-image-width: 7px 6px;
+    font-size: 0.74rem;
+    padding: 0 2px;
+  }
+  .obs-header-info {
+    margin-bottom: 4px;
+    font-size: 0.85rem;
+  }
+  .level-grid {
+    gap: 5px;
+  }
+  .level-node {
+    min-height: 46px;
+    border-width: 7px 10px;
+    border-image-width: 7px 10px;
+  }
+  .level-node-num {
+    font-size: 0.88rem;
+  }
+  .level-node-stars {
+    font-size: 0.64rem;
+  }
+  .setting-row {
+    padding: 2px 10px;
+    margin-bottom: 5px;
+    min-height: 36px;
+  }
+  .setting-row label {
+    font-size: 0.84rem;
+  }
+  .setting-row input[type="range"] {
+    height: 22px;
+  }
+  .privacy-link {
+    margin-top: 4px;
+    font-size: 0.82rem;
+  }
+  .victory-stars {
+    margin: 2px 0 4px;
+    gap: 10px;
+  }
+  .victory-stars img {
+    width: 48px;
+    height: 48px;
+  }
+  .victory-stats {
+    margin-bottom: 4px;
+    gap: 8px;
+  }
+  .lang-grid {
+    grid-template-columns: repeat(auto-fill, minmax(114px, 1fr));
+    gap: 5px;
+  }
+  .lang-btn {
+    min-height: 40px;
+    border-width: 8px 12px;
+    border-image-width: 8px 12px;
+    font-size: 0.76rem;
+  }
+}
+
+/* ==================== 06/12 — 5 VIES DÈS LA MISSION 5 + LIEN « DÉCOUVRIR NOS AUTRES APPLICATIONS » ====================
+   (Claude Opus 5.5) Tout est encadré par le cadre laiton sculpté frame_hud_9slice.webp ou le grand cadre
+   aux créatures marines frame_nautical_creatures.webp : aucun filet CSS plat. */
+
+.home-top-spacer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.home-lives-pill {
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  min-height: 48px;
+  color: #fff6cc;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(0.86rem, 1.6vw, 1.04rem);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+  transition: transform 0.12s ease;
+}
+
+.home-lives-pill:hover {
+  transform: scale(1.04);
+}
+
+.home-lives-timer {
+  color: #8df8ff;
+  font-family: var(--font-ui);
+  font-size: 0.88em;
+}
+
+.home-coins {
+  color: #ffe484;
+}
+
+.more-apps-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  max-width: min(560px, 94vw);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.more-apps-link::before {
+  content: '✦';
+  margin-inline-end: 8px;
+  color: #ffd45e;
+}
+
+.hud-lives-pill {
+  min-width: 76px;
+}
+
+.coin-gain-pill .hud-value {
+  color: #ffe484;
+}
+
+.lives-card {
+  width: min(540px, 95vw);
+}
+
+.lives-top-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.lives-hearts-chip {
+  min-height: 44px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.12rem;
+  color: #fff6cc;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+}
+
+.lives-loss-row {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 10px;
+}
+
+.lives-status-chip {
+  min-height: 40px;
+  max-width: 100%;
+  padding: 2px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  color: #bff8ff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+.lives-desc {
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.lives-actions .btn-3slice {
+  min-height: 50px;
+}
+
+.lives-actions .btn-label,
+.lives-card .modal-row .btn-label {
+  white-space: normal;
+  overflow: visible;
+  text-align: center;
+}
+
+.lives-msg {
+  min-height: 1.2em;
+  margin: 8px 0 0;
+  text-align: center;
+  color: #ff9aa6;
+  font-weight: 800;
+}
+
+@media (max-width: 640px) {
+  .home-top-spacer {
+    display: flex;
+    justify-content: center;
+    order: 3;
+  }
+  .hud-lives-pill {
+    display: none !important;
+  }
+  .step-banner {
+    padding: 0 8px;
+    border-width: 8px;
+    border-image-width: 8px;
+    max-width: 96vw;
+  }
+  .step-banner-text {
+    font-size: 0.71rem;
+    text-wrap: balance;
+  }
+  .lives-hearts-chip {
+    font-size: 1rem;
+  }
+}
+
+@media (max-height: 500px) {
+  .home-lives-pill {
+    min-height: 40px;
+    font-size: 0.78rem;
+    gap: 6px;
+    padding: 0 6px;
+  }
+  .more-apps-link {
+    min-height: 40px;
+    font-size: 0.78rem;
+    padding: 0 10px;
+  }
+  .lives-card {
+    width: min(680px, calc(100vw - 24px - var(--safe-left) - var(--safe-right)));
+    max-height: min(calc(100vh - 16px - var(--safe-top) - var(--safe-bottom)), calc(100dvh - 16px - var(--safe-top) - var(--safe-bottom)));
+    border-width: 24px;
+    border-image-width: 48px;
+  }
+  .lives-card .modal-title-3d {
+    margin-bottom: 4px;
+    font-size: 1.12rem;
+  }
+  .lives-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    margin-bottom: 6px;
+  }
+  .lives-top-row,
+  .lives-loss-row {
+    margin-bottom: 0;
+  }
+  .lives-hearts-chip,
+  .lives-status-chip {
+    min-height: 36px;
+    font-size: 0.84rem;
+    padding: 0 8px;
+  }
+  .lives-desc {
+    display: none;
+  }
+  .lives-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .lives-actions .btn-3slice {
+    min-height: 42px;
+    border-width: 9px 14px;
+    border-image-width: 9px 14px;
+    font-size: 0.76rem;
+    padding: 2px 6px;
+  }
+  .lives-card .modal-row {
+    margin-top: 6px;
+  }
+  .lives-card .modal-row .btn-3slice {
+    min-height: 42px;
+    border-width: 9px 18px;
+    border-image-width: 9px 18px;
+  }
+}
+
+/* 06/12 (Claude Opus 5.5) — défaut trouvé par le robot : sur téléphone debout, les longs boutons des fenêtres
+   (« Publicités non personnalisées », « Mes choix pour les publicités »…) étaient coupés avec « … ».
+   Dans les fenêtres, le libellé passe maintenant à la ligne entre deux mots, sans jamais couper un mot. */
+.modal-box .btn-label {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+.modal-box .modal-stack .btn-3slice {
+  height: auto;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  line-height: 1.18;
+}
+
+.lives-msg:empty {
+  display: none;
+}
+
+/* « +30 s O₂ & COQUE » : l'unité des secondes reste en minuscule (avant : « +30S ») */
+.btn-label.keep-case {
+  text-transform: none;
+}
+
+/* Les boutiques restent accessibles sur l’accueil. */
+body:not(:has(#screen-home:not(.hidden))) #cg-stores,
+body:has(:is(.modal-backdrop, .modal-layer, .modal-root, .modal-overlay, .riviera-modal-wrap, .modal-card):not(.hidden)) #cg-stores { display: none !important; }
+body #cg-stores { box-sizing: border-box; }
+body #cg-stores button { min-width: 24px; min-height: 24px; height: auto; width: auto; margin: 0; }
+@media (max-width: 365px) { #cg-stores span { white-space: normal; line-height: 1.05; text-align: center; } }
+
+body:has(#cg-stores) #link-more-apps { visibility: hidden; }

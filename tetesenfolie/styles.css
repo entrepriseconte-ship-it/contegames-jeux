@@ -1,0 +1,979 @@
+/* ============================================================================
+   TÊTES EN FOLIE ! — Direction Artistique PIXAR 4K (v2 — Zéro rectangle CSS plat)
+   Cadre forain 3D : frame_carnival_modal.webp (812×1074)
+   Boutons sculptés : btn_carnival_green/amber/red.webp (822×286)
+   Stand 3D : board_carnival_9holes.webp (846×1115)
+   Marteau 3D : mallet_forain_3d.webp (873×891)
+   ============================================================================ */
+
+:root {
+  --cream: #fff7dc;
+  --gold-hi: #fff6b8;
+  --gold-mid: #ffd44d;
+  --gold-lo: #d97a08;
+  --font-display: "Fredoka", "Baloo 2", "Arial Rounded MT Bold", "Segoe UI Black", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #220b15;
+  font-family: var(--font-display);
+  color: var(--cream);
+  touch-action: manipulation;
+}
+
+#app-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#bg-layer {
+  position: absolute;
+  inset: 0;
+  background: #2b0f1c url("assets/pixar_4k/bg_carnival_4k.webp") center 42% / cover no-repeat;
+  transform: translateZ(0);
+  pointer-events: none;
+}
+
+#bg-tint {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 46%, transparent 28%, rgba(16, 4, 9, 0.45) 100%),
+    var(--world-tint, rgba(255, 190, 90, 0.06));
+  transition: background 0.35s ease;
+}
+
+#game-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 4;
+}
+
+#game-canvas.playing-cursor {
+  cursor: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==================== TYPOGRAPHIE 3D FORAINE PIXAR ==================== */
+.text-3d {
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #ffe670;
+  -webkit-text-stroke: 3px #421204;
+  paint-order: stroke fill;
+  text-shadow:
+    0 3px 0 #3d1103,
+    0 6px 12px rgba(10, 2, 0, 0.65);
+}
+
+.carnival-title {
+  margin: 0;
+  font-size: clamp(1.38rem, 4.6cqw, 2.05rem);
+  line-height: 1.04;
+  text-align: center;
+  color: #ffe45e;
+  -webkit-text-stroke: 5px #571206;
+  paint-order: stroke fill;
+  text-shadow:
+    0 4px 0 #7a1018,
+    0 7px 14px rgba(10, 2, 0, 0.78);
+}
+
+.carnival-subtitle {
+  margin: 3px 0 0;
+  font-size: clamp(0.68rem, 2.3cqw, 0.92rem);
+  font-weight: 800;
+  text-align: center;
+  color: #fff2c6;
+  text-shadow: 0 2px 0 #3b0e04, 0 4px 8px rgba(0, 0, 0, 0.7);
+}
+
+/* ==================== CADRE FORAIN SCULPTÉ PIXAR 4K ==================== */
+/* Ratio verrouillé 812 / 1074 : JAMAIS étiré ni déformé ! */
+.screen-backdrop,
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(8px, env(safe-area-inset-top)) 10px max(8px, env(safe-area-inset-bottom));
+}
+
+.modal-backdrop {
+  z-index: 45;
+  background: rgba(14, 3, 10, 0.68);
+  backdrop-filter: blur(4px);
+}
+
+.carnival-frame {
+  position: relative;
+  aspect-ratio: 812 / 1074;
+  height: min(94dvh, 780px);
+  max-width: min(96vw, 590px);
+  width: auto;
+  background: url("assets/pixar_4k/ui/frame_carnival_modal.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 18px 34px rgba(8, 1, 2, 0.78));
+  container-type: inline-size;
+}
+
+/* Si l'écran est très étroit (mobile), la largeur pilote et la hauteur suit le ratio 812/1074 */
+@media (max-aspect-ratio: 3/4) {
+  .carnival-frame {
+    width: min(96vw, 520px);
+    height: auto;
+    max-height: 94dvh;
+  }
+}
+
+/* 3 niches d'étoiles sculptées au sommet exact de frame_carnival_modal.webp */
+.frame-stars-row {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.niche-star {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 10.6%;
+  aspect-ratio: 1 / 1;
+  filter: drop-shadow(0 3px 6px rgba(255, 210, 60, 0.75));
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.niche-star.left {
+  left: 38.6%;
+  top: 13.75%;
+  transform: translate(-50%, -50%) rotate(-9deg);
+}
+
+.niche-star.center {
+  left: 50.0%;
+  top: 12.15%;
+  width: 12.2%;
+}
+
+.niche-star.right {
+  left: 61.4%;
+  top: 13.75%;
+  transform: translate(-50%, -50%) rotate(9deg);
+}
+
+.niche-star.off {
+  opacity: 0.16;
+  filter: grayscale(1) brightness(0.45);
+}
+
+.niche-star.on {
+  opacity: 1;
+  animation: starPop 0.45s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+@keyframes starPop {
+  0% { transform: translate(-50%, -50%) scale(0.35); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Zone intérieure sûre dans le panneau acajou sombre de frame_carnival_modal.webp */
+.frame-body {
+  position: absolute;
+  left: 25.4%;
+  right: 25.4%;
+  top: 28.0%;
+  bottom: 19.2%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.1cqw;
+  padding: 1.6cqw 2.2cqw;
+  overflow: hidden;
+}
+
+/* Marteau forain 3D animé en décoration sur l'accueil */
+.home-mallet-badge {
+  position: absolute;
+  right: 6%;
+  top: 19%;
+  width: 24%;
+  pointer-events: none;
+  transform-origin: 80% 80%;
+  filter: drop-shadow(0 10px 14px rgba(10, 2, 0, 0.65));
+  animation: malletSwingIdle 2.1s ease-in-out infinite;
+  z-index: 6;
+}
+
+@keyframes malletSwingIdle {
+  0%, 100% { transform: scaleX(-1) rotate(8deg); }
+  45% { transform: scaleX(-1) rotate(-18deg); }
+  55% { transform: scaleX(-1) rotate(-26deg); }
+}
+
+/* ==================== VRAIS BOUTONS PIXAR SCULPTÉS 3D ==================== */
+/* Ratio exact 822 / 286 (~2.874:1) — JAMAIS déformé ni écrasé ! */
+.btn-pixar {
+  position: relative;
+  cursor: pointer;
+  border: none;
+  background-color: transparent;
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  aspect-ratio: 822 / 286;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5cqw;
+  padding: 0 11%;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(0.74rem, 3.1cqw, 1.15rem);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #fffef5;
+  -webkit-text-stroke: 2.2px #3b1004;
+  paint-order: stroke fill;
+  text-shadow: 0 2.5px 0 rgba(42, 10, 2, 0.92), 0 4px 8px rgba(0, 0, 0, 0.55);
+  filter: drop-shadow(0 5px 7px rgba(10, 2, 0, 0.55));
+  transition: transform 0.09s ease, filter 0.12s ease;
+  white-space: nowrap;
+}
+
+.btn-pixar:hover {
+  filter: brightness(1.09) drop-shadow(0 6px 10px rgba(10, 2, 0, 0.62));
+  transform: translateY(-1px);
+}
+
+.btn-pixar:active {
+  transform: translateY(3px) scale(0.97);
+}
+
+.btn-pixar.green {
+  background-image: url("assets/pixar_4k/ui/btn_carnival_green.webp");
+}
+
+.btn-pixar.amber {
+  background-image: url("assets/pixar_4k/ui/btn_carnival_amber.webp");
+}
+
+.btn-pixar.red {
+  background-image: url("assets/pixar_4k/ui/btn_carnival_red.webp");
+}
+
+.btn-pixar.sm {
+  font-size: clamp(0.62rem, 2.35cqw, 0.90rem);
+}
+
+.btn-row-2 {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2cqw;
+  align-items: center;
+}
+
+.ico-svg {
+  width: 1.15em;
+  height: 1.15em;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 2px 1px rgba(42, 12, 3, 0.72));
+}
+
+/* ==================== ACCUEIL PIXAR 4K ==================== */
+.home-mascots {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2.2cqw;
+  width: 100%;
+}
+
+.home-mascot-pic {
+  width: 22%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 8px rgba(12, 2, 0, 0.65));
+  animation: mascotBob 1.9s ease-in-out infinite;
+}
+
+.home-mascot-pic.center {
+  width: 28%;
+  animation-delay: 0.25s;
+}
+
+.home-mascot-pic:last-child {
+  animation-delay: 0.5s;
+}
+
+@keyframes mascotBob {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.04); }
+}
+
+.home-rules-mini {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4cqw;
+}
+
+.mini-rule {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  padding: 1.4cqw 0.8cqw;
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 20%, rgba(120, 44, 16, 0.72), rgba(45, 13, 6, 0.86));
+  box-shadow: inset 0 1px 0 rgba(255, 224, 140, 0.4), 0 3px 6px rgba(0, 0, 0, 0.45);
+}
+
+.mini-rule img {
+  width: 72%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.6));
+  animation: mascotBob 1.9s ease-in-out infinite;
+}
+.mini-rule:nth-child(2) img { animation-delay: 0.25s; }
+.mini-rule:nth-child(3) img { animation-delay: 0.50s; }
+
+.mini-rule span {
+  font-size: clamp(0.52rem, 1.75cqw, 0.70rem);
+  font-weight: 900;
+  color: #ffe89e;
+  line-height: 1.05;
+  text-shadow: 0 1.5px 0 #2e0b03;
+}
+
+.home-buttons-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15cqw;
+  align-items: center;
+}
+
+.home-body {
+  top: 26.8%;
+  bottom: 18.2%;
+  gap: 0.7cqw;
+  padding: 0.9cqw 1.8cqw;
+}
+
+.home-body .carnival-title {
+  font-size: clamp(1.12rem, 3.8cqw, 1.66rem);
+}
+
+.home-body .carnival-subtitle {
+  margin-top: 1px;
+  font-size: clamp(0.60rem, 2.0cqw, 0.80rem);
+}
+
+.home-body .mini-rule {
+  padding: 0.75cqw 0.5cqw;
+  gap: 1px;
+}
+.home-body .mini-rule img {
+  width: 44%;
+}
+.home-body .mini-rule span {
+  font-size: clamp(0.46rem, 1.55cqw, 0.62rem);
+}
+
+/* ==================== BANDEAU SCULPTÉ VIES & PIÈCES ==================== */
+.wallet-strip {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5cqw;
+}
+
+.wallet-chip {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.0cqw;
+  padding: 0.8cqw 1.6cqw;
+  border-radius: 11px;
+  border: 2px solid #e6a832;
+  background: linear-gradient(180deg, #5e240e, #2b0c04);
+  box-shadow: inset 0 1.5px 0 rgba(255, 232, 160, 0.45), 0 3px 6px rgba(0, 0, 0, 0.5);
+  color: #fff6d6;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(0.60rem, 2.1cqw, 0.84rem);
+  text-shadow: 0 2px 0 #2e0a03;
+  cursor: pointer;
+}
+.wallet-chip.coins {
+  cursor: default;
+}
+.wallet-chip:hover:not(.coins) {
+  filter: brightness(1.12);
+}
+.wallet-sub {
+  font-size: clamp(0.46rem, 1.5cqw, 0.62rem);
+  color: #ffe27a;
+  opacity: 0.95;
+}
+
+/* ==================== LIEN SCULPTÉ "DÉCOUVRIR NOS AUTRES APPLICATIONS" ==================== */
+.discover-apps-ribbon {
+  width: 98%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1cqw;
+  padding: 0.9cqw 1.6cqw;
+  border-radius: 11px;
+  border: 2px solid #f4c14e;
+  background: linear-gradient(180deg, #7d3210, #3f1305);
+  box-shadow: inset 0 1.5px 0 rgba(255, 240, 175, 0.52), 0 3px 6px rgba(0, 0, 0, 0.52);
+  color: #fff3bd;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(0.48rem, 1.62cqw, 0.66rem);
+  letter-spacing: 0.015em;
+  text-align: center;
+  line-height: 1.1;
+  text-shadow: 0 1.5px 0 #2a0902;
+  transition: transform 0.1s ease, filter 0.12s ease;
+}
+.discover-apps-ribbon:hover {
+  filter: brightness(1.14);
+  transform: translateY(-1px);
+}
+
+/* ==================== MODALE VIES (5 CŒURS SCULPTÉS) ==================== */
+.lives-actions-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1cqw;
+  align-items: center;
+}
+.lives-opt-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.3cqw;
+  padding: 1.35cqw 2cqw;
+  border-radius: 12px;
+  border: 2.2px solid #f4c14e;
+  color: #fffef5;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(0.56rem, 1.95cqw, 0.78rem);
+  text-transform: uppercase;
+  text-shadow: 0 2px 0 #2e0a03;
+  box-shadow: inset 0 2px 0 rgba(255, 245, 200, 0.45), 0 4px 0 #381004, 0 5px 8px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: transform 0.08s ease, filter 0.12s ease;
+}
+.lives-opt-btn.green {
+  background: linear-gradient(180deg, #32a852, #155c28);
+}
+.lives-opt-btn.amber {
+  background: linear-gradient(180deg, #d9821e, #7c3808);
+}
+.lives-opt-btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+.lives-opt-btn:disabled {
+  opacity: 0.48;
+  filter: grayscale(0.55);
+  cursor: not-allowed;
+}
+.lives-hearts-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4cqw;
+  margin: 1.2cqw 0 0.6cqw;
+}
+.life-heart-svg {
+  width: 8.5cqw;
+  height: 8.5cqw;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55));
+}
+.life-heart-svg.empty {
+  opacity: 0.25;
+  filter: grayscale(1) brightness(0.45);
+}
+.lives-feedback {
+  width: 100%;
+  text-align: center;
+  font-size: clamp(0.58rem, 2cqw, 0.76rem);
+  font-weight: 900;
+  color: #ff859d;
+  text-shadow: 0 1.5px 0 #2b070c;
+}
+.btn-pixar.disabled,
+.btn-pixar:disabled {
+  opacity: 0.48;
+  filter: grayscale(0.55);
+  cursor: not-allowed;
+}
+
+/* ==================== RÉCAP MISSIONS DANS LA MODALE DE FIN ==================== */
+.end-mission-row {
+  width: 100%;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1cqw;
+}
+.end-mission-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8cqw;
+  padding: 0.85cqw 1.25cqw;
+  border-radius: 10px;
+  border: 2px solid #e6aa3a;
+  background: linear-gradient(180deg, #5c260e, #2a0d05);
+  box-shadow: inset 0 1px 0 rgba(255, 232, 160, 0.4), 0 3px 6px rgba(0, 0, 0, 0.45);
+  font-size: clamp(0.54rem, 1.9cqw, 0.76rem);
+  font-weight: 900;
+  color: #fff6cc;
+  text-shadow: 0 1.5px 0 #260802;
+  white-space: nowrap;
+}
+.end-mission-chip.ok {
+  border-color: #76ff9e;
+  background: linear-gradient(180deg, #258547, #0f4724);
+  color: #d8ffe4;
+}
+.end-mission-chip.fail {
+  border-color: #ff596e;
+  background: linear-gradient(180deg, #c1121f, #590612);
+  color: #ffd6de;
+}
+.end-mission-chip img {
+  width: 6.2cqw;
+  height: 6.2cqw;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+}
+
+/* ==================== VICTOIRE / DÉFAITE DANS LE CADRE ==================== */
+.end-unlock-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 2.6cqw;
+  padding: 2cqw 2.4cqw;
+  border-radius: 14px;
+  background: radial-gradient(circle at 30% 20%, rgba(138, 52, 18, 0.72), rgba(42, 12, 6, 0.88));
+  box-shadow: inset 0 1.5px 0 rgba(255, 228, 145, 0.45), 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.end-unlock-row img {
+  width: 22%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  object-fit: cover;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.6));
+}
+
+.end-stats-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6cqw;
+}
+
+.end-stat {
+  text-align: center;
+  padding: 1.6cqw 1cqw;
+  border-radius: 12px;
+  background: rgba(34, 9, 4, 0.78);
+  box-shadow: inset 0 1.5px 0 rgba(255, 220, 120, 0.35);
+}
+
+.end-stat .val {
+  display: block;
+  font-size: clamp(0.92rem, 3.6cqw, 1.38rem);
+  font-weight: 900;
+  color: #ffe26a;
+  text-shadow: 0 2px 0 #380e03;
+}
+
+.end-stat .lbl {
+  display: block;
+  font-size: clamp(0.50rem, 1.75cqw, 0.68rem);
+  font-weight: 800;
+  color: #ffebc2;
+  opacity: 0.92;
+}
+
+/* ==================== NIVEAUX / ALBUM / OPTIONS DANS LE CADRE ==================== */
+.frame-scroll {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.frame-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.frame-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 210, 90, 0.55);
+  border-radius: 6px;
+}
+
+.world-sec {
+  margin-bottom: 10px;
+}
+.world-sec-title {
+  margin: 0 0 6px;
+  font-size: clamp(0.68rem, 2.3cqw, 0.88rem);
+  font-weight: 900;
+  color: #ffe27a;
+  text-shadow: 0 2px 0 #320c03;
+}
+
+.levels-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.4cqw;
+}
+
+.lv-tile {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 1.4cqw 0.5cqw;
+  background: linear-gradient(180deg, #d87e2e, #7c330c);
+  color: #fffef5;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-align: center;
+  box-shadow: inset 0 1.5px 0 rgba(255, 240, 175, 0.65), 0 3px 0 #3c1204;
+}
+.lv-tile.boss {
+  background: linear-gradient(180deg, #ef2b55, #820722);
+}
+.lv-tile.locked {
+  opacity: 0.42;
+  filter: grayscale(0.75);
+}
+.lv-tile .lv-num {
+  display: block;
+  font-size: clamp(0.68rem, 2.4cqw, 0.95rem);
+}
+.lv-tile .lv-stars {
+  display: flex;
+  justify-content: center;
+  gap: 1px;
+  margin-top: 2px;
+}
+
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.8cqw;
+}
+
+.album-card {
+  border-radius: 12px;
+  padding: 1.4cqw;
+  background: rgba(45, 14, 6, 0.82);
+  box-shadow: inset 0 1.5px 0 rgba(255, 224, 130, 0.35), 0 3px 6px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+.album-card.locked img {
+  filter: brightness(0.18) contrast(1.1);
+}
+.album-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  object-fit: cover;
+  display: block;
+}
+.album-card .ac-name {
+  margin-top: 3px;
+  font-size: clamp(0.50rem, 1.7cqw, 0.68rem);
+  font-weight: 800;
+  line-height: 1.12;
+  color: #fff3c4;
+}
+
+.opt-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding: 2cqw 2.4cqw;
+  border-radius: 12px;
+  background: rgba(42, 12, 6, 0.82);
+  box-shadow: inset 0 1.5px 0 rgba(255, 224, 130, 0.35);
+}
+.opt-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4cqw;
+  font-size: clamp(0.72rem, 2.5cqw, 0.95rem);
+  font-weight: 900;
+}
+.lang-select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 2px solid #e6a832;
+  background: #331006;
+  color: #fff6d6;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(0.72rem, 2.4cqw, 0.92rem);
+}
+
+/* ============================================================================
+   PASSE FINALE CLAUDE (07/12) — CADRES ÉPAIS SCULPTÉS 3D PARTOUT (zéro filet 1-3 px)
+   Jonc doré dégradé de 4 px + contour sombre + chant 3D en bas + biseau intérieur.
+   ============================================================================ */
+.wallet-chip,
+.discover-apps-ribbon,
+.lives-opt-btn,
+.end-mission-chip,
+.lang-select,
+.mini-rule,
+.end-stat,
+.opt-item,
+.album-card,
+.end-unlock-row,
+.lv-tile {
+  --fill: linear-gradient(180deg, #5e240e, #2b0c04);
+  --rim: linear-gradient(180deg, #fff3a8 0%, #f6c445 28%, #b8650a 60%, #ffd76a 84%, #8a4306 100%);
+  --edge: #3a1003;
+  border: 4px solid transparent !important;
+  background: var(--fill) padding-box, var(--rim) border-box !important;
+  box-shadow:
+    0 0 0 1.5px var(--edge),
+    0 4px 0 1px var(--edge),
+    0 7px 12px rgba(8, 2, 0, 0.55),
+    inset 0 2px 0 rgba(255, 238, 175, 0.42),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.38) !important;
+}
+
+.discover-apps-ribbon { --fill: linear-gradient(180deg, #8a3a12, #431506); }
+.lives-opt-btn.green { --fill: linear-gradient(180deg, #38b45a, #145a26); }
+.lives-opt-btn.amber { --fill: linear-gradient(180deg, #e08a22, #7a3607); }
+.end-mission-chip.ok {
+  --fill: linear-gradient(180deg, #2a9150, #0f4724);
+  --rim: linear-gradient(180deg, #e2ffd0 0%, #7dff9e 30%, #1f8a43 62%, #9dffb6 85%, #0d4a22 100%);
+}
+.end-mission-chip.fail {
+  --fill: linear-gradient(180deg, #c8152a, #590612);
+  --rim: linear-gradient(180deg, #ffe0e4 0%, #ff8a99 30%, #b30f24 62%, #ffa3ae 85%, #5c0613 100%);
+}
+.lv-tile { --fill: linear-gradient(180deg, #d87e2e, #7c330c); }
+.lv-tile.boss { --fill: linear-gradient(180deg, #ef2b55, #820722); }
+.mini-rule { --fill: radial-gradient(circle at 50% 20%, #7a2c10, #2d0d06); }
+.end-stat, .opt-item, .album-card { --fill: linear-gradient(180deg, #4a1a09, #220904); }
+.end-unlock-row { --fill: radial-gradient(circle at 30% 20%, #8a3412, #2a0c06); }
+.lang-select { --fill: linear-gradient(180deg, #4a1a09, #2a0c04); }
+.wallet-chip { margin-bottom: 4px; }
+
+/* Récapitulatif des missions : toujours DANS le cadre (passe à la ligne si 4 pastilles) */
+.end-mission-row {
+  flex-wrap: wrap;
+  row-gap: 1.6cqw;
+}
+.end-mission-chip {
+  padding: 0.5cqw 1cqw;
+  gap: 0.6cqw;
+}
+.end-mission-chip img {
+  width: 5.2cqw;
+  height: 5.2cqw;
+}
+
+/* Fenêtre des vies plus compacte : le bouton FERMER reste toujours dans le cadre */
+#modal-lives .lives-hearts-row { margin: 0.6cqw 0 0.3cqw; }
+#modal-lives .life-heart-svg { width: 7cqw; height: 7cqw; }
+#modal-lives .lives-opt-btn { padding: 0.9cqw 1.6cqw; }
+#modal-lives .lives-actions-stack { gap: 1.5cqw; }
+#modal-lives .wallet-chip { padding: 0.5cqw 1.6cqw; }
+
+/* Textes trop longs (allemand, russe...) : ajustés par main.js, jamais coupés */
+.mini-rule span {
+  max-width: 100%;
+}
+.btn-pixar > span,
+.lives-opt-btn > span,
+.discover-apps-ribbon > span {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+/* ============================================================================
+   PAYSAGE TÉLÉPHONE (ex. 844×390) : le cadre sculpté garde son ratio,
+   les boutons sculptés passent dans une colonne à droite du cadre (rien n'est coupé)
+   ============================================================================ */
+@media (orientation: landscape) and (max-height: 560px) {
+  .screen-backdrop,
+  .modal-backdrop {
+    padding: max(6px, env(safe-area-inset-top, 0px)) calc(248px + env(safe-area-inset-right, 0px)) max(6px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+  }
+  .carnival-frame {
+    height: min(97dvh, 560px);
+    width: auto;
+    max-width: none;
+  }
+  .frame-body,
+  .home-body {
+    overflow: visible;
+  }
+  .side-col {
+    position: absolute;
+    left: calc(151.6% + 26px);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 222px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 8;
+  }
+  .side-col .btn-pixar {
+    width: 100% !important;
+    font-size: 0.92rem;
+    gap: 6px;
+  }
+  .side-col .btn-pixar.sm { font-size: 0.8rem; }
+  .side-col .btn-row-2 { gap: 6px; }
+  .side-col .btn-row-2 .btn-pixar { font-size: 0.72rem; padding: 0 9%; }
+  #btn-play.btn-pixar { width: 88% !important; font-size: 1.05rem; }
+  #btn-settings.btn-pixar { width: 62% !important; }
+  .side-col .discover-apps-ribbon { width: 100%; font-size: 0.66rem; padding: 5px 8px; }
+  .side-col .lives-opt-btn { font-size: 0.7rem; padding: 6px 8px; }
+  .side-col [data-close].btn-pixar { width: 62% !important; }
+  .btn-pixar.side-col { width: 150px !important; font-size: 0.8rem; }
+  .btn-pixar.side-col:active { transform: translateY(-50%) scale(0.97); }
+  .btn-pixar.side-col:hover { transform: translateY(-50%); }
+  .home-mallet-badge { display: none; }
+  .home-body .home-rules-mini { display: none; }
+  .home-body .carnival-title { font-size: 1.02rem; }
+  .home-body .carnival-subtitle { font-size: 0.62rem; }
+  #screen-home .home-body { justify-content: center; gap: 14px; }
+  .modal-backdrop .frame-body { justify-content: center; gap: 8px; }
+  #ui-settings-title { font-size: 1.05rem; }
+  #modal-settings .frame-body > div { gap: 6px !important; }
+  #modal-settings .opt-item { padding: 4px 8px; gap: 6px; }
+  #modal-settings .opt-lbl { font-size: 0.72rem; min-width: 0; flex: 1 1 auto; line-height: 1.05; }
+  #modal-settings .opt-item .btn-pixar { width: 30% !important; flex: 0 0 30%; font-size: 0.6rem; padding: 0 6%; }
+  #modal-settings .lang-select { padding: 3px 6px; font-size: 0.74rem; }
+  .home-body .wallet-strip { flex-direction: column; gap: 6px; }
+  .home-body .wallet-chip { width: 100%; font-size: 0.78rem; padding: 3px 8px; }
+  #modal-end .carnival-title { font-size: 0.98rem; }
+  #modal-end .end-unlock-row img { width: 18%; }
+  #modal-end .end-stat .val { font-size: 0.86rem; }
+  #modal-end .end-stat { padding: 3px 2px; }
+  #modal-end .end-stat .lbl { font-size: 0.5rem; }
+  #modal-end .end-unlock-row { padding: 4px 6px; gap: 6px; }
+  #modal-end .end-mission-chip { font-size: 0.6rem; }
+  .album-grid { grid-template-columns: repeat(2, 1fr); }
+  .levels-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ============================================================================
+   GRAND ÉCRAN PC (1920×1080) : le cadre sculpté et TOUS ses textes grandissent
+   (avant : cadre limité à 780 px de haut, textes de 11 px difficiles à lire)
+   ============================================================================ */
+@media (min-width: 1200px) and (min-height: 900px) {
+  .carnival-frame { zoom: 1.12; }
+}
+@media (min-width: 1400px) and (min-height: 1040px) {
+  .carnival-frame { zoom: 1.28; }
+}
+
+/* Listes Niveaux / Album : colonnes qui ne débordent jamais du cadre (cadres épais compris) */
+.frame-scroll { overflow-x: hidden; }
+.album-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.levels-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.album-card, .lv-tile { min-width: 0; }
+.album-card .ac-name { overflow-wrap: anywhere; }
+@media (orientation: landscape) and (max-height: 560px) {
+  .album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .levels-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Téléphone en portrait (cadre limité par la largeur) : fenêtres resserrées pour que tout tienne */
+@media (max-aspect-ratio: 3/4) {
+  #modal-lives .carnival-title { font-size: clamp(0.95rem, 3.4cqw, 1.3rem) !important; }
+  #modal-lives .life-heart-svg { width: 6cqw; height: 6cqw; }
+  #modal-lives .lives-hearts-row { margin: 0.3cqw 0 0; }
+  #modal-lives .lives-opt-btn { padding: 0.55cqw 1.4cqw; }
+  #modal-lives .lives-actions-stack { gap: 1.1cqw; }
+  #modal-lives [data-close].btn-pixar { width: 46% !important; margin-top: 0 !important; }
+  #modal-lives .frame-body, #modal-end .frame-body, #modal-settings .frame-body { gap: 0.8cqw; }
+  #modal-end .carnival-title { font-size: clamp(0.95rem, 3.4cqw, 1.3rem); }
+  #modal-end .end-unlock-row { padding: 1cqw 1.6cqw; }
+  #modal-end .end-unlock-row img { width: 16%; }
+  #modal-end .end-stat { padding: 0.8cqw 0.6cqw; }
+  #btn-end-primary.btn-pixar { width: 74% !important; }
+  #modal-end .btn-row-2 .btn-pixar { width: 92%; justify-self: center; }
+  #modal-settings .opt-item { padding: 1.3cqw 2cqw; }
+  #screen-home .home-body .mini-rule img { width: 36%; }
+  #screen-home .home-body .home-buttons-stack { gap: 0.8cqw; }
+  #btn-play.btn-pixar { width: 74% !important; }
+}
+
+/* Écran de fin : le récapitulatif des missions n'est montré qu'en cas de défaite (en victoire tout est validé) */
+#modal-end.is-win .end-mission-row { display: none; }
+.end-stats-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.end-stat { min-width: 0; }
+.carnival-title, .carnival-subtitle { max-width: 100%; }
+
+/* Les boutiques restent accessibles sur l’accueil. */
+body:not(:has(#screen-home:not(.hidden))) #cg-stores,
+body:has(:is(.modal-backdrop, .modal-layer, .modal-root, .modal-overlay, .riviera-modal-wrap, .modal-card):not(.hidden)) #cg-stores { display: none !important; }
+body #cg-stores { box-sizing: border-box; }
+body #cg-stores button { min-width: 24px; min-height: 24px; height: auto; width: auto; margin: 0; }
+@media (max-width: 365px) { #cg-stores span { white-space: normal; line-height: 1.05; text-align: center; } }
+
+#btn-pause { position: absolute; top: max(10px,env(safe-area-inset-top)); right: 12px; z-index: 4; width: 44px; height: 44px; border-radius: 50%; color: #fff; background: linear-gradient(#23758b,#0d324b); border: 3px solid #ffdb73; font-size: 16px; cursor: pointer; }
+#pause-dialog { color: #fff4cf; text-align: center; background: #472056; padding: 22px 40px 32px; border: 4px solid #ffd25a; border-radius: 24px; }
+#pause-dialog::backdrop { background: #140c25bb; }
+#pause-dialog button { min-height: 46px; font-size: 18px; }

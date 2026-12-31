@@ -1,0 +1,108 @@
+{
+  "version": 3,
+  "noRepeatAdjacentLevels": true,
+  "tracks": [
+    {
+      "id": "track_01",
+      "file": "track_01.mp3",
+      "title": "Matin sur le Quartier",
+      "worlds": [
+        1,
+        2
+      ],
+      "ready": true
+    },
+    {
+      "id": "track_02",
+      "file": "track_02.mp3",
+      "title": "Soleil du Marché",
+      "worlds": [
+        2,
+        1
+      ],
+      "ready": true
+    },
+    {
+      "id": "track_03",
+      "file": "track_03.mp3",
+      "title": "Brise du Grand Parc",
+      "worlds": [
+        3,
+        4
+      ],
+      "ready": true
+    },
+    {
+      "id": "track_04",
+      "file": "track_04.mp3",
+      "title": "Reflets du Canal",
+      "worlds": [
+        4,
+        3
+      ],
+      "ready": true
+    },
+    {
+      "id": "track_05",
+      "file": "track_05.mp3",
+      "title": "Sentiers de la Forêt",
+      "worlds": [
+        5,
+        6
+      ],
+      "ready": true
+    },
+    {
+      "id": "track_06",
+      "file": "track_06.mp3",
+      "title": "Descente des Cimes",
+      "worlds": [
+        6,
+        5
+      ],
+      "ready": true
+    },
+    {
+      "id": "track_07",
+      "file": "track_07.mp3",
+      "title": "Route du Littoral",
+      "worlds": [
+        7,
+        8
+      ],
+      "ready": true
+    },
+    {
+      "id": "track_08",
+      "file": "track_08.mp3",
+      "title": "Quai d'Embarquement",
+      "worlds": [
+        8,
+        7
+      ],
+      "ready": true
+    },
+    {
+      "id": "track_09",
+      "file": "track_09.mp3",
+      "title": "Cap sur le Large",
+      "worlds": [
+        9,
+        10
+      ],
+      "ready": true
+    },
+    {
+      "id": "track_10",
+      "file": "track_10.mp3",
+      "title": "Grand Festival à Bord",
+      "worlds": [
+        10,
+        9
+      ],
+      "ready": true
+    }
+  ],
+  "filesReady": true,
+  "updatedAt": "2026-12-13T00:51:13.408Z"
+}

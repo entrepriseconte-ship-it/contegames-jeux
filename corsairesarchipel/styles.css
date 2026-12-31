@@ -1,0 +1,3957 @@
+/* Les Corsaires de l'Archipel — CSS Sculpté 3D (Cadres 3 tranches cqw, zéro CSS plat, double adaptation Mobile 9:16 + PC 16:9) */
+
+@font-face {
+  font-family: 'CorsairTitle';
+  src: url('assets/fonts/CinzelDecorative-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CorsairSerif';
+  src: url('assets/fonts/CormorantSC.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CorsairBody';
+  src: url('assets/fonts/Lora-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CorsairBlock';
+  src: url('assets/fonts/Coustard-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-display: swap;
+}
+
+:root {
+  --font-title: 'CorsairTitle', 'CorsairSerif', Georgia, serif;
+  --font-ui: 'CorsairBlock', 'CorsairBody', Georgia, serif;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #071929;
+  font-family: var(--font-ui);
+  color: #f8ecd2;
+  touch-action: manipulation;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.screen.active {
+  display: block;
+}
+
+.safe-top {
+  padding-top: calc(10px + var(--safe-t));
+  padding-left: calc(12px + var(--safe-l));
+  padding-right: calc(12px + var(--safe-r));
+}
+.safe-bottom {
+  padding-bottom: calc(10px + var(--safe-b));
+  padding-left: calc(12px + var(--safe-l));
+  padding-right: calc(12px + var(--safe-r));
+}
+
+.fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ==================== TYPOGRAPHIE EN RELIEF 3D ÉPAIS ==================== */
+.game-hero-title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: clamp(22px, 5.2vw, 44px);
+  line-height: 1.06;
+  text-align: center;
+  letter-spacing: 0.04em;
+  background: linear-gradient(180deg, #fff4be 0%, #f6ca5c 38%, #c9861f 74%, #fff0a8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 #3f2205) drop-shadow(0 5px 10px rgba(0,0,0,0.88));
+}
+
+.game-hero-sub {
+  font-family: var(--font-ui);
+  font-size: clamp(11px, 2.2vw, 15px);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #fde9ae;
+  text-shadow: 0 2px 3px #000, 0 0 12px rgba(255, 192, 74, 0.45);
+  margin: 4px 0 2px;
+}
+
+.txt-3d-gold-lg {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: clamp(16px, 3vw, 24px);
+  color: #ffe28c;
+  text-shadow: 0 2px 0 #2b1604, 0 4px 8px rgba(0,0,0,0.85);
+}
+.txt-3d-gold-md {
+  font-family: var(--font-title);
+  font-size: clamp(13px, 2.8vw, 18px);
+  color: #ffe394;
+  text-shadow: 0 2px 0 #1f1103, 0 3px 6px rgba(0,0,0,0.85);
+}
+.txt-3d-gold-sm {
+  font-family: var(--font-ui);
+  font-size: clamp(11px, 2.2vw, 14px);
+  color: #ffeaad;
+  text-shadow: 0 2px 0 #091727, 0 2px 5px rgba(0,0,0,0.8);
+}
+.txt-3d-gold-xs {
+  font-family: var(--font-ui);
+  font-size: clamp(10px, 2vw, 13px);
+  color: #ffeaad;
+  text-shadow: 0 1px 0 #091727;
+}
+.txt-3d-dark-xl {
+  font-family: var(--font-title);
+  font-size: clamp(16px, 3.3vw, 22px);
+  line-height: 1.05;
+  color: #2f1703;
+  text-shadow: 0 1px 0 rgba(255, 245, 200, 0.72), 0 -1px 0 rgba(40, 15, 0, 0.35);
+}
+.txt-3d-dark-lg {
+  font-family: var(--font-title);
+  font-size: clamp(13.5px, 2.8vw, 19px);
+  color: #2c1502;
+  text-shadow: 0 1px 0 rgba(255, 244, 195, 0.72);
+}
+.txt-3d-dark-sub {
+  font-family: var(--font-ui);
+  font-size: clamp(9.5px, 1.9vw, 11.5px);
+  color: #4b2504;
+  opacity: 0.92;
+}
+.txt-parch-title {
+  font-family: var(--font-title);
+  font-size: clamp(10.5px, 2.3vw, 14.5px);
+  color: #361e07;
+  text-shadow: 0 1px 0 rgba(255, 244, 210, 0.6);
+  white-space: nowrap;
+}
+.txt-parch-sm {
+  font-family: var(--font-ui);
+  font-size: clamp(9.8px, 2.0vw, 12px);
+  color: #341c06;
+  text-shadow: 0 1px 0 rgba(255, 244, 210, 0.65);
+  white-space: nowrap;
+}
+
+/* ==================== CADRE 3 TRANCHES VERTICALES (CQW — ZERO ÉTIREMENT) ==================== */
+.sculpt-frame-3 {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.72));
+}
+.sf-top {
+  width: 100%;
+  height: 13.36cqw;
+  min-height: 18px;
+  background: url('assets/ui/panel_navy_top.webp') no-repeat center top / 100% 100%;
+  flex-shrink: 0;
+}
+.sf-mid {
+  width: 100%;
+  background: url('assets/ui/panel_navy_mid.webp') repeat-y center / 100% auto;
+  padding: 0 14.8cqw;
+}
+.sf-bot {
+  width: 100%;
+  height: 13.36cqw;
+  min-height: 18px;
+  background: url('assets/ui/panel_navy_bot.webp') no-repeat center bottom / 100% 100%;
+  flex-shrink: 0;
+}
+
+/* ==================== BOUTONS SCULPTÉS 3 TRANCHES HORIZONTALES ==================== */
+.btn-3slice {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.12s ease, filter 0.12s ease;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.58));
+}
+.btn-3slice:hover {
+  filter: drop-shadow(0 5px 12px rgba(255, 200, 80, 0.36)) brightness(1.06);
+}
+.btn-3slice:active {
+  transform: scale(0.96);
+}
+
+.btn-3slice .b3-l,
+.btn-3slice .b3-m,
+.btn-3slice .b3-r {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-gold-3s { height: 54px; }
+.btn-gold-3s .b3-l { width: 28px; background: url('assets/ui/btn_gold_l.webp') no-repeat right center / 100% 100%; flex-shrink: 0; }
+.btn-gold-3s .b3-m { flex: 1; margin: 0 -1px; padding: 0 10px; background: url('assets/ui/btn_gold_m.webp') repeat-x center / auto 100%; gap: 10px; }
+.btn-gold-3s .b3-r { width: 28px; background: url('assets/ui/btn_gold_r.webp') no-repeat left center / 100% 100%; flex-shrink: 0; }
+
+.btn-navy-3s { height: 42px; }
+.btn-navy-3s .b3-l { width: 20px; background: url('assets/ui/btn_navy_l.webp') no-repeat right center / 100% 100%; flex-shrink: 0; }
+.btn-navy-3s .b3-m { flex: 1; margin: 0 -1px; padding: 0 8px; background: url('assets/ui/btn_navy_m.webp') repeat-x center / auto 100%; gap: 6px; }
+.btn-navy-3s .b3-r { width: 20px; background: url('assets/ui/btn_navy_r.webp') no-repeat left center / 100% 100%; flex-shrink: 0; }
+.btn-navy-3s.btn-compact, .btn-gold-3s.btn-compact { height: 34px; }
+.btn-navy-3s.btn-compact .b3-l, .btn-navy-3s.btn-compact .b3-r,
+.btn-gold-3s.btn-compact .b3-l, .btn-gold-3s.btn-compact .b3-r { width: 15px; }
+
+.btn-parch-3s { height: 38px; }
+.btn-parch-3s .b3-l { width: 42px; background: url('assets/ui/banner_parch_l.webp') no-repeat right center / 100% 100%; flex-shrink: 0; }
+.btn-parch-3s .b3-m { flex: 1; margin: 0 -1px; padding: 0 14px 0 8px; background: url('assets/ui/banner_parch_m.webp') repeat-x center / auto 100%; }
+.btn-parch-3s .b3-r { width: 28px; background: url('assets/ui/banner_parch_r.webp') no-repeat left center / 100% 100%; flex-shrink: 0; }
+
+.btn-ico-lg { width: 32px; height: 32px; object-fit: contain; }
+.btn-ico-md { width: 26px; height: 26px; object-fit: contain; }
+.btn-ico-sm { width: 22px; height: 22px; object-fit: contain; }
+
+/* Médaillons haut & ressources */
+.medallion-ico-btn {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.72));
+  transition: transform 0.12s ease;
+}
+.medallion-ico-btn.sm { width: 36px; height: 36px; }
+.medallion-ico-btn:hover { transform: scale(1.07); }
+.medallion-ico-btn:active { transform: scale(0.94); }
+.medallion-ico-btn img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+.gold-notif-dot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff7355, #c9181d 70%);
+  border: 2px solid #ffd86f;
+  color: #fff;
+  font-size: 11px;
+  line-height: 14px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.8);
+}
+
+.res-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 11px 0 6px;
+  background: linear-gradient(180deg, rgba(16, 36, 58, 0.92), rgba(7, 19, 34, 0.95));
+  border: 2px solid #a87e34;
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 224, 140, 0.35), 0 3px 6px rgba(0,0,0,0.55);
+  font-size: 13px;
+  color: #ffe9b3;
+}
+.res-pill img { width: 20px; height: 20px; object-fit: contain; }
+
+/* ==================== ÉCRAN 1 : ACCUEIL ==================== */
+.home-bg-layer {
+  position: absolute;
+  inset: 0;
+  background: url('assets/bg/bg_home_portrait.webp') center center / cover no-repeat;
+  z-index: 1;
+}
+@media (min-aspect-ratio: 11/10) {
+  .home-bg-layer {
+    background-image: url('assets/bg/bg_home_wide.webp');
+  }
+}
+
+.home-topbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.top-left-cluster, .top-right-cluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-layout {
+  position: relative;
+  z-index: 8;
+  height: calc(100% - 70px - var(--safe-t) - var(--safe-b));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 14px 14px;
+}
+
+.title-crest-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 540px;
+  width: 96%;
+  margin-top: 2px;
+}
+.crest-ornament {
+  width: min(310px, 72vw);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 8px rgba(0,0,0,0.85));
+}
+
+.home-menu-card {
+  width: min(460px, 95vw);
+}
+.home-menu-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.hero-play-btn {
+  width: 100%;
+  height: 76px;
+}
+.hero-play-btn .b3-m {
+  min-width: 0;
+  padding: 2px 8px 5px;
+}
+.hero-play-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+}
+.btn-text-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  max-width: 100%;
+  line-height: 1.05;
+  padding-bottom: 2px;
+}
+.hero-play-btn .txt-3d-dark-xl {
+  font-size: clamp(15px, 2.5vw, 19px);
+  line-height: 1;
+}
+.hero-play-btn .txt-3d-dark-sub {
+  font-size: clamp(9.2px, 1.45vw, 11.2px);
+  line-height: 1.12;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.home-sec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.home-sec-grid .btn-3slice {
+  width: 100%;
+}
+.home-sec-grid .btn-navy-3s {
+  height: 48px;
+}
+.home-sec-grid .btn-navy-3s .b3-m {
+  padding: 2px 6px;
+}
+.home-sec-grid .txt-3d-gold-sm {
+  font-size: clamp(10px, 1.45vw, 12.2px);
+  line-height: 1.12;
+  text-align: center;
+}
+.other-apps-link {
+  width: 100%;
+  margin-top: 2px;
+}
+.other-apps-link.btn-parch-3s {
+  height: 44px;
+}
+.other-apps-link.btn-parch-3s .b3-m {
+  padding: 0 10px 6px 6px;
+}
+.other-apps-link .txt-parch-sm {
+  font-size: clamp(9.5px, 1.38vw, 11.5px);
+  line-height: 1;
+  transform: translateY(-2px);
+}
+
+/* En PC paysage 16:9 : décaler joliment le titre + panneau à droite pour laisser la capitaine au gouvernail bien dégagée à gauche ! */
+@media (min-width: 900px) and (min-aspect-ratio: 11/10) {
+  .home-layout {
+    align-items: flex-end;
+    justify-content: center;
+    gap: 18px;
+    padding-right: 5vw;
+  }
+  .title-crest-lockup {
+    width: 495px;
+  }
+  .home-menu-card {
+    width: 495px;
+  }
+}
+
+/* ==================== ÉCRAN 2 : PORT VIVANT & CARTE ==================== */
+#screen-port {
+  background: #0a243d;
+}
+
+.port-topbar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 6px;
+  background: linear-gradient(180deg, rgba(6, 17, 30, 0.96) 0%, rgba(10, 29, 49, 0.88) 100%);
+  border-bottom: 2px solid #9e752c;
+}
+.port-bar-res, .port-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+@media (max-width: 440px) {
+  .port-topbar { gap: 3px; padding-left: 8px; padding-right: 8px; }
+  .port-bar-res, .port-bar-right { gap: 3px; }
+  .port-topbar .res-pill { height: 28px; padding: 0 6px 0 4px; font-size: 11px; gap: 3px; }
+  .port-topbar .res-pill img { width: 15px; height: 15px; }
+  .port-topbar .medallion-ico-btn.sm { width: 32px; height: 32px; }
+  .port-topbar .btn-navy-3s.btn-compact { height: 30px; }
+  .port-topbar .btn-navy-3s.btn-compact .b3-m { padding: 0 3px; }
+  .port-topbar .btn-navy-3s.btn-compact .txt-3d-gold-xs { font-size: 10px; }
+}
+
+.port-main-grid {
+  position: relative;
+  height: calc(100% - 54px - var(--safe-t));
+  display: flex;
+  flex-direction: column;
+}
+
+/* Carte en haut sur mobile */
+.port-map-pane {
+  position: relative;
+  flex: 0 0 38%;
+  display: flex;
+  flex-direction: column;
+  background: #0b2d47;
+  border-bottom: 2px solid #a98136;
+  overflow: hidden;
+}
+.map-title-ribbon {
+  position: relative;
+  z-index: 6;
+  align-self: center;
+  margin-top: 4px;
+  height: 36px;
+  min-width: 268px;
+}
+.archipelago-map-box {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: url('assets/bg/bg_map_archipel.webp') center center / cover no-repeat;
+  overflow: hidden;
+}
+.zone-tabs-bar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 6px;
+  background: linear-gradient(180deg, rgba(8, 22, 37, 0.78), rgba(8, 22, 37, 0.14));
+}
+.zone-tab {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1.5px solid #c69a47;
+  background: linear-gradient(180deg, #163b5c, #0b2136);
+  box-shadow: inset 0 1px 0 rgba(255, 224, 140, 0.22), 0 2px 4px rgba(0, 0, 0, 0.45);
+  color: #f8e5b2;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.zone-tab.active {
+  background: linear-gradient(180deg, #f8cf64, #c68621);
+  color: #2c1502;
+  border-color: #fff2b2;
+}
+.zone-tab.locked {
+  opacity: 0.6;
+}
+
+.map-canvas-area {
+  position: relative;
+  flex: 1;
+}
+.map-route-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.route-dash {
+  fill: none;
+  stroke: rgba(255, 250, 225, 0.88);
+  stroke-width: 1.3;
+  stroke-dasharray: 2.2 2.2;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.75));
+}
+
+.map-legend {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  z-index: 4;
+  background: rgba(12, 26, 42, 0.84);
+  border: 1.5px solid #a8823c;
+  border-radius: 6px;
+  padding: 4px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 10px;
+}
+.leg-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #f4e2b8;
+}
+.leg-row img { width: 13px; height: 13px; object-fit: contain; }
+
+.map-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  z-index: 5;
+}
+.node-medallion {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,0.85));
+}
+.map-node.current .node-medallion {
+  width: 40px;
+  height: 40px;
+  filter: drop-shadow(0 0 10px rgba(255, 210, 75, 0.95));
+  animation: pulseGold 1.8s infinite ease-in-out;
+}
+.map-node.selected .node-medallion {
+  outline: 2px solid #fff3ad;
+  border-radius: 50%;
+}
+@keyframes pulseGold {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+.node-medallion img { width: 100%; height: 100%; object-fit: contain; }
+.node-label {
+  padding: 2px 6px;
+  background: linear-gradient(180deg, #ecd3a1, #cfa86a);
+  border: 1px solid #6b4316;
+  border-radius: 4px;
+  color: #2f1904;
+  font-size: 9.5px;
+  white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.75);
+}
+.node-stars {
+  display: flex;
+  gap: 1px;
+}
+.node-stars img { width: 10px; height: 10px; }
+
+.map-pager {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(9, 24, 38, 0.86);
+  border: 1.5px solid #ad853c;
+  border-radius: 14px;
+  padding: 2px 6px;
+  font-size: 11px;
+}
+.pager-btn {
+  background: none;
+  border: none;
+  color: #ffe28c;
+  font-size: 13px;
+  cursor: pointer;
+}
+.pager-btn:disabled { opacity: 0.35; cursor: default; }
+
+/* Port Vivant + Panneau Brigantin */
+.port-harbor-pane {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.harbor-stage {
+  position: relative;
+  flex: 1;
+  min-height: 135px;
+  overflow: hidden;
+}
+.harbor-bg-layer {
+  position: absolute;
+  inset: 0;
+  background: url('assets/bg/bg_harbor_portrait.webp') center center / cover no-repeat;
+  z-index: 1;
+}
+@media (min-aspect-ratio: 11/10) {
+  .harbor-bg-layer {
+    background-image: url('assets/bg/bg_harbor_wide.webp');
+  }
+}
+.harbor-ship-canvas {
+  position: absolute;
+  left: 59%;
+  top: 47%;
+  transform: translate(-50%, -50%);
+  width: min(265px, 62%);
+  height: min(175px, 72%);
+  z-index: 3;
+  pointer-events: none;
+}
+.harbor-mission-pill {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  z-index: 5;
+  padding: 4px 10px;
+  background: rgba(11, 29, 48, 0.88);
+  border: 1.5px solid #c99c43;
+  border-radius: 12px;
+  font-size: 11px;
+  color: #ffeaad;
+}
+
+.port-ship-panel-wrap {
+  position: relative;
+  z-index: 6;
+  padding: 4px 10px calc(8px + var(--safe-b));
+  background: linear-gradient(180deg, rgba(8, 21, 35, 0.88), rgba(6, 15, 26, 0.98));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ship-card .sf-top, .ship-card .sf-bot { min-height: 13px; }
+.ship-card-body {
+  padding-top: 0;
+  padding-bottom: 2px;
+}
+.ship-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.ship-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.round-q-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid #d4a64a;
+  background: #102a46;
+  color: #ffe7a1;
+  font-family: var(--font-title);
+  font-size: 13px;
+  cursor: pointer;
+}
+.ship-card-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ship-thumb-box {
+  width: 68px;
+  height: 52px;
+  border: 2px solid #b58c3c;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.ship-thumb-box img { width: 100%; height: 100%; object-fit: cover; }
+
+.ship-bars-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stat-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.stat-lbl {
+  width: 108px;
+  font-size: 10.5px;
+  color: #e6d8b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.seg-bar {
+  flex: 1;
+  height: 11px;
+  background: #07131f;
+  border: 1.5px solid #486985;
+  border-radius: 4px;
+  overflow: hidden;
+  padding: 1px;
+}
+.seg-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    #4ce6ff 0px,
+    #24b2e6 11px,
+    #0c3352 11px,
+    #0c3352 13px
+  );
+  transition: width 0.25s ease;
+}
+
+.port-actions-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.port-act-btn { width: 100%; height: 40px; }
+.port-act-inner { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.set-sail-btn { width: 100%; height: 50px; }
+.set-sail-inner { display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+/* PC 16:9 Port côte-à-côte (zéro bande noire!) */
+@media (min-width: 900px) and (min-aspect-ratio: 11/10) {
+  .port-main-grid {
+    flex-direction: row;
+  }
+  .port-map-pane {
+    flex: 0 0 48%;
+    height: 100%;
+    border-bottom: none;
+    border-right: 3px solid #9e752c;
+  }
+  .port-harbor-pane {
+    flex: 1;
+    height: 100%;
+  }
+  .harbor-ship-canvas {
+    width: min(440px, 78%);
+    height: min(300px, 88%);
+  }
+}
+
+/* ==================== ÉCRAN 3 : BATAILLE NAVALE 3D (HUD 100 % SCULPTÉ LAITON & OR) ==================== */
+#screen-battle {
+  background: #05182b;
+}
+.battle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.battle-float-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 11;
+  overflow: hidden;
+}
+.dmg-float {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 900;
+  color: #fff6dc;
+  text-shadow: 0 2px 0 #1f0d02, 0 0 8px rgba(0, 0, 0, 0.92);
+  white-space: nowrap;
+  animation: floatUpFade 0.95s ease-out forwards;
+}
+.dmg-float.crit {
+  font-size: 24px;
+  color: #ffd84a;
+  text-shadow: 0 2px 0 #4a1200, 0 0 14px rgba(255, 162, 24, 0.95);
+}
+.dmg-float.weak {
+  font-size: 27px;
+  color: #fff08a;
+  text-shadow: 0 2px 0 #5c1000, 0 0 18px rgba(255, 210, 48, 1);
+}
+.dmg-float.heal {
+  font-size: 20px;
+  color: #62ffaa;
+  text-shadow: 0 2px 0 #073820, 0 0 12px rgba(42, 224, 128, 0.9);
+}
+.dmg-float.gold {
+  font-size: 20px;
+  color: #ffe270;
+  text-shadow: 0 2px 0 #3f2202, 0 0 12px rgba(255, 200, 52, 0.92);
+}
+.dmg-float.player-hit {
+  font-size: 19px;
+  color: #ff6e54;
+  text-shadow: 0 2px 0 #2e0604, 0 0 10px rgba(220, 32, 18, 0.9);
+}
+@keyframes floatUpFade {
+  0% { opacity: 0; transform: translate(-50%, -30%) scale(0.75); }
+  18% { opacity: 1; transform: translate(-50%, -65%) scale(1.12); }
+  100% { opacity: 0; transform: translate(-50%, -140%) scale(0.95); }
+}
+
+.hud-offscreen-ind {
+  position: absolute;
+  z-index: 13;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  background: linear-gradient(180deg, #4b1a10 0%, #240b08 100%);
+  border: 3px solid #d4a442;
+  outline: 1.5px solid #301606;
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 165, 0.55), 0 4px 12px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+}
+.hud-offscreen-ind.is-gate {
+  background: linear-gradient(180deg, #5c3a0b 0%, #2b1804 100%);
+  border-color: #ffe072;
+  box-shadow: inset 0 1px 0 rgba(255, 246, 200, 0.72), 0 0 14px rgba(255, 198, 66, 0.55), 0 4px 12px rgba(0, 0, 0, 0.85);
+}
+.offscreen-arrow {
+  display: inline-block;
+  color: #ffe27c;
+  font-size: 13px;
+  text-shadow: 0 1px 2px #000;
+}
+.offscreen-dist {
+  font-family: var(--font-title);
+  font-size: 10.5px;
+  color: #fff0c2;
+  text-shadow: 0 1px 2px #000;
+}
+
+.battle-top-stack {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.battle-hud-top {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.hud-left-col {
+  flex: 1.18 1 0;
+  min-width: 118px;
+  max-width: 274px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.hud-sub-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Badges 3-tranches sculptés bois/laiton/or assortis au Port (0 pilule CSS plate, 0 étirement 100% 100%!) */
+.hud-3s-navy,
+.hud-3s-gold {
+  display: inline-flex;
+  align-items: stretch;
+  height: 30px;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.78));
+}
+.hud-3s-navy .h3-l { width: 14px; background: url('assets/ui/btn_navy_l.webp') no-repeat right center / auto 100%; flex-shrink: 0; }
+.hud-3s-navy .h3-m { display: inline-flex; align-items: center; gap: 5px; margin: 0 -1px; padding: 0 7px; background: url('assets/ui/btn_navy_m.webp') repeat-x center / auto 100%; }
+.hud-3s-navy .h3-r { width: 14px; background: url('assets/ui/btn_navy_r.webp') no-repeat left center / auto 100%; flex-shrink: 0; }
+
+.hud-3s-gold .h3-l { width: 16px; background: url('assets/ui/btn_gold_l.webp') no-repeat right center / auto 100%; flex-shrink: 0; }
+.hud-3s-gold .h3-m { display: inline-flex; align-items: center; gap: 5px; margin: 0 -1px; padding: 0 8px; background: url('assets/ui/btn_gold_m.webp') repeat-x center / auto 100%; color: #2b1402; text-shadow: 0 1px 0 rgba(255, 244, 196, 0.72); }
+.hud-3s-gold .h3-r { width: 16px; background: url('assets/ui/btn_gold_r.webp') no-repeat left center / auto 100%; flex-shrink: 0; }
+
+/* Plaques HUD 100 % sculptées en bois foncé & cadre laiton/bronze mouluré épais (assorties au Port & ref_2!) */
+.hud-ship-plate {
+  position: relative;
+  width: 100%;
+  min-width: 118px;
+  max-width: 274px;
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 224, 165, 0.04) 0px, rgba(255, 224, 165, 0.04) 2px, transparent 2px, transparent 6px),
+    linear-gradient(180deg, #2b1d12 0%, #152538 22%, #0b1826 78%, #1f140b 100%);
+  border: 3.5px solid #b58432;
+  outline: 1.5px solid #3a2008;
+  border-radius: 7px 7px 12px 12px;
+  padding: 6px 14px 7px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 232, 168, 0.56),
+    inset 0 -3px 0 rgba(26, 14, 4, 0.92),
+    inset 0 0 0 2px #523310,
+    inset 0 0 10px rgba(0, 0, 0, 0.65),
+    0 6px 16px rgba(0, 0, 0, 0.85);
+}
+/* Coins en laiton mouluré avec rivets placés dans la bordure (loin du texte!) */
+.hud-ship-plate::before,
+.hud-ship-plate::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff4c2, #8c5c12);
+  border: 1px solid #3a2005;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
+}
+.hud-ship-plate::before { left: 3px; }
+.hud-ship-plate::after { right: 3px; }
+
+.hud-plate-ornament {
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 5px;
+  background: linear-gradient(90deg, #754e12, #f5cd68, #754e12);
+  border: 1px solid #301a04;
+  border-radius: 3px;
+}
+
+.hud-plate-lbl {
+  font-family: var(--font-title);
+  font-size: clamp(7.4px, 1.85vw, 11.4px);
+  color: #ffeaa4;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  text-align: center;
+  text-shadow: 0 2px 0 #180c02, 0 2px 5px rgba(0, 0, 0, 0.95);
+  margin-bottom: 4px;
+  padding: 0 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hud-hp-track {
+  height: 11px;
+  background: linear-gradient(180deg, #050c14, #0d1b2b);
+  border: 2px solid #8c6422;
+  border-radius: 5px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.92), 0 1px 0 rgba(255, 224, 148, 0.25);
+  overflow: hidden;
+}
+.hud-hp-fill {
+  height: 100%;
+  transition: width 0.16s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.hud-hp-fill.green {
+  background: linear-gradient(180deg, #6cff95 0%, #2ab854 55%, #167a32 100%);
+}
+.hud-hp-fill.red {
+  background: linear-gradient(180deg, #ff8652 0%, #d82d20 55%, #8a120c 100%);
+}
+.hud-hp-num {
+  margin-top: 2px;
+  font-size: clamp(9px, 1.9vw, 11.5px);
+  text-align: center;
+  color: #fff2ce;
+  text-shadow: 0 1px 2px #000;
+}
+
+/* Blason Objectif Central compact en bois & laiton sculpté assorti à ref_2 haut centre! */
+.hud-mission-plate {
+  position: relative;
+  flex: 0 1 248px;
+  max-width: 262px;
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 224, 165, 0.04) 0px, rgba(255, 224, 165, 0.04) 2px, transparent 2px, transparent 6px),
+    linear-gradient(180deg, #2d1e12 0%, #19314c 24%, #0a1828 80%, #22160c 100%);
+  border: 3.5px solid #cfa042;
+  outline: 1.5px solid #3a2008;
+  border-radius: 8px 8px 18px 18px;
+  padding: 6px 14px 8px;
+  text-align: center;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 240, 186, 0.56),
+    inset 0 -3px 0 rgba(28, 15, 4, 0.92),
+    inset 0 0 0 2px #583812,
+    0 6px 18px rgba(0, 0, 0, 0.86);
+}
+.hud-mission-plate::after {
+  content: '◆';
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  transform: translateX(-50%);
+  color: #f4c85a;
+  font-size: 11px;
+  text-shadow: 0 2px 3px #000;
+}
+.hud-obj-title {
+  font-family: var(--font-title);
+  font-size: clamp(8.6px, 2.0vw, 12.6px);
+  color: #ffe89f;
+  line-height: 1.12;
+  text-shadow: 0 2px 0 #201003, 0 2px 6px rgba(0, 0, 0, 0.92);
+}
+.hud-obj-sub {
+  font-size: clamp(9px, 1.85vw, 11.2px);
+  color: #bce6ff;
+  text-shadow: 0 1px 2px #000;
+  margin-top: 2px;
+}
+
+.hud-wind-vane {
+  font-size: 10.5px;
+  color: #f6e2ae;
+  transition: filter 0.2s ease;
+}
+.hud-wind-vane.tailwind {
+  filter: drop-shadow(0 0 10px rgba(72, 238, 152, 0.75)) hue-rotate(-32deg) saturate(1.35);
+}
+.hud-wind-vane.tailwind .wind-txt { color: #b6ffd8; }
+.wind-arrow {
+  display: inline-block;
+  font-size: 11px;
+  color: #ffd866;
+  transition: transform 0.1s linear;
+}
+.hud-wind-vane.tailwind .wind-arrow { color: #70ffb4; }
+
+.hud-combo-badge {
+  font-family: var(--font-title);
+  font-size: 11px;
+}
+
+.hud-right-col {
+  flex: 1.18 1 0;
+  min-width: 118px;
+  max-width: 274px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+.hud-timer-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+.hud-timer-badge {
+  font-family: var(--font-title);
+  font-size: 12px;
+  color: #ffecaa;
+  text-shadow: 0 1px 2px #000;
+}
+.hud-pause-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid #cfa042;
+  outline: 1.5px solid #382008;
+  background: radial-gradient(circle at 35% 30%, #2a4d70, #0d1d30 68%, #24160a 100%);
+  color: #ffe9a8;
+  font-size: 11px;
+  cursor: pointer;
+  box-shadow: inset 0 2px 0 rgba(255, 236, 174, 0.45), 0 3px 8px rgba(0, 0, 0, 0.82);
+}
+
+/* Mini-carte / Radar marin semi-transparent sous le chrono (haut droite dégagé!) */
+.battle-minimap-wrap {
+  margin-top: 4px;
+  width: clamp(94px, 18vw, 126px);
+  height: clamp(94px, 18vw, 126px);
+  border-radius: 50%;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.62));
+}
+.battle-minimap-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Bandeau tuto discret tout en bas centre entre gouvernail et boutons (0 gêne sur le grand mât ni la poupe, disparaît après 3 s!) */
+.battle-tip-banner {
+  position: absolute;
+  left: 50%;
+  bottom: calc(16px + var(--safe-b));
+  transform: translateX(-50%);
+  z-index: 14;
+  background:
+    linear-gradient(180deg, rgba(44, 29, 16, 0.94), rgba(14, 24, 38, 0.95));
+  border: 2.5px solid #c9983a;
+  outline: 1px solid #351d07;
+  border-radius: 8px;
+  padding: 5px 14px;
+  font-size: clamp(10px, 1.9vw, 12px);
+  color: #ffecae;
+  text-shadow: 0 1px 2px #000;
+  text-align: center;
+  max-width: min(84vw, 440px);
+  pointer-events: none;
+  box-shadow: inset 0 1px 0 rgba(255, 236, 174, 0.40), 0 4px 12px rgba(0, 0, 0, 0.78);
+}
+
+.battle-controls-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 15;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.helm-col-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* Gouvernail virtuel gauche */
+.helm-zone {
+  position: relative;
+  width: clamp(102px, 24vw, 134px);
+  height: clamp(102px, 24vw, 134px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 240, 195, 0.14) 0%, rgba(7, 20, 36, 0.52) 72%);
+  border: 3px solid rgba(224, 178, 78, 0.78);
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.55), 0 4px 12px rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+}
+.helm-wheel-img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+  opacity: 0.94;
+  transition: transform 0.06s linear;
+  pointer-events: none;
+}
+.helm-arrow {
+  position: absolute;
+  color: rgba(255, 240, 188, 0.86);
+  font-size: 11px;
+  text-shadow: 0 1px 2px #000;
+  pointer-events: none;
+}
+.helm-arrow.left { left: 5px; }
+.helm-arrow.right { right: 5px; }
+.helm-arrow.up { top: 4px; }
+
+/* Pastille parchemin/laiton discrète et repliable au clic "?" (fini la boîte noire 1px en bas gauche!) */
+.pc-controls-wrap {
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: auto;
+}
+.pc-help-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px 4px 5px;
+  background: linear-gradient(180deg, #f1dbb0 0%, #d4b071 58%, #b2843e 100%);
+  border: 3px solid #754a14;
+  outline: 1.5px solid #2b1605;
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 250, 228, 0.82),
+    inset 0 -2px 0 rgba(92, 54, 14, 0.52),
+    0 4px 10px rgba(0, 0, 0, 0.68);
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.pc-help-pill:hover { filter: brightness(1.07); }
+.pc-help-pill:active { transform: scale(0.95); }
+.pc-help-q {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #2a5278, #0c1f34);
+  border: 2px solid #d4a340;
+  color: #ffe89e;
+  font-family: var(--font-title);
+  font-size: 13px;
+  line-height: 1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+}
+.pc-help-lbl {
+  font-family: var(--font-title);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: #2f1704;
+  text-shadow: 0 1px 0 rgba(255, 246, 214, 0.72);
+}
+.pc-controls-hint {
+  display: block;
+  background: linear-gradient(180deg, #f3e0b8 0%, #dfc084 62%, #c79c56 100%);
+  border: 3.5px solid #8a5b18;
+  outline: 1.5px solid #2d1704;
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 11px;
+  line-height: 1.38;
+  color: #2c1503;
+  text-shadow: 0 1px 0 rgba(255, 248, 224, 0.72);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 252, 232, 0.8),
+    inset 0 0 0 2px rgba(138, 91, 24, 0.25),
+    0 6px 16px rgba(0, 0, 0, 0.76);
+  max-width: 290px;
+}
+.pc-controls-hint.collapsed {
+  display: none;
+}
+@media (min-width: 900px) and (pointer: fine) {
+  .pc-controls-wrap { display: flex; }
+}
+@media (max-width: 440px) {
+  .battle-hud-top { gap: 4px; }
+  .hud-left-col, .hud-right-col { flex: 1.24 1 0; min-width: 118px; }
+  .hud-mission-plate { flex: 0.82 1 112px; max-width: 140px; padding: 5px 6px 6px; }
+  .hud-ship-plate { padding: 5px 10px 6px; min-width: 118px; }
+  .hud-plate-lbl { font-size: 7.4px; padding: 0 2px; letter-spacing: -0.01em; }
+  .hud-obj-title { font-size: 8.2px; }
+  .battle-minimap-wrap { width: 92px; height: 92px; margin-top: 2px; }
+  .helm-zone { width: clamp(86px, 23vw, 102px); height: clamp(86px, 23vw, 102px); }
+  .battle-tip-banner { bottom: calc(194px + var(--safe-b)); font-size: 10px; max-width: 90vw; }
+  .broadside-row { gap: 6px; margin-right: 2px; }
+  .cannon-medallion-btn { width: clamp(60px, 16vw, 72px); height: clamp(60px, 16vw, 72px); }
+  .bow-medallion-btn { transform: translateY(-6px); }
+  .bow-medallion-btn:active { transform: translateY(-6px) scale(0.93); }
+  .medallion-caption { padding: 2px 6px; font-size: 8.2px; }
+  .ammo-chip { height: 27px; font-size: 8.8px; }
+  .ammo-chip .h3-l, .ammo-chip .h3-r { width: 10px; }
+}
+
+/* Format paysage compact (ex. GamePix 800x450) : 0 chevauchement HUD / Mini-carte / 3 canons! */
+@media (max-height: 500px) {
+  .hud-ship-plate { padding: 4px 10px 5px; max-width: 215px; }
+  .hud-mission-plate { padding: 4px 10px 6px; max-width: 210px; }
+  .hud-3s-navy, .hud-3s-gold { height: 26px; }
+  .battle-minimap-wrap { width: 88px; height: 88px; margin-top: 2px; }
+  .helm-zone { width: 92px; height: 92px; }
+  .cannon-medallion-btn { width: 68px; height: 68px; }
+  .bow-medallion-btn { transform: translateY(-6px); }
+  .bow-medallion-btn:active { transform: translateY(-6px) scale(0.93); }
+  .medallion-caption { font-size: 8.8px; padding: 1.5px 7px; }
+  .sails-boost-btn { width: 132px; height: 40px; }
+  .combat-buttons-right { gap: 4px; }
+  .ammo-chip { height: 25px; font-size: 9px; }
+  .pc-controls-wrap { display: none; }
+}
+
+.combat-buttons-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  pointer-events: auto;
+}
+
+/* Sélecteur 1-2-3 Munitions Tactiques 100 % sculpté 3-slice bois/laiton/or (0 pilule CSS plate!) */
+.ammo-selector {
+  display: flex;
+  gap: 4px;
+}
+.ammo-chip {
+  display: inline-flex;
+  align-items: stretch;
+  height: 30px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: #f4e2b8;
+  font-family: var(--font-ui);
+  font-size: clamp(9px, 2.1vw, 11px);
+  cursor: pointer;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.78));
+  transition: transform 0.1s ease, filter 0.15s ease;
+}
+.ammo-chip .h3-l { width: 12px; background: url('assets/ui/btn_navy_l.webp') no-repeat right center / auto 100%; flex-shrink: 0; }
+.ammo-chip .h3-m { display: inline-flex; align-items: center; gap: 4px; margin: 0 -1px; padding: 0 5px; background: url('assets/ui/btn_navy_m.webp') repeat-x center / auto 100%; text-shadow: 0 1px 2px #000; }
+.ammo-chip .h3-r { width: 12px; background: url('assets/ui/btn_navy_r.webp') no-repeat left center / auto 100%; flex-shrink: 0; }
+.ammo-chip:active { transform: scale(0.95); }
+.ammo-chip.active {
+  color: #2b1402;
+  filter: drop-shadow(0 0 8px rgba(255, 200, 66, 0.72));
+}
+.ammo-chip.active .h3-l { background-image: url('assets/ui/btn_gold_l.webp'); }
+.ammo-chip.active .h3-m { background-image: url('assets/ui/btn_gold_m.webp'); text-shadow: 0 1px 0 rgba(255, 246, 204, 0.75); }
+.ammo-chip.active .h3-r { background-image: url('assets/ui/btn_gold_r.webp'); }
+.ammo-chip.empty { opacity: 0.42; cursor: default; }
+.ammo-key {
+  font-family: var(--font-title);
+  font-size: 9px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.40);
+  color: #ffe699;
+}
+.ammo-chip.active .ammo-key { background: rgba(44, 20, 2, 0.34); color: #2b1402; }
+.ammo-cnt {
+  font-weight: 900;
+  font-size: 10px;
+  opacity: 0.94;
+}
+
+.broadside-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.cannon-medallion-btn {
+  position: relative;
+  width: clamp(66px, 16vw, 88px);
+  height: clamp(66px, 16vw, 88px);
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.8));
+  transition: transform 0.1s ease, filter 0.15s ease;
+}
+.cannon-medallion-btn:active { transform: scale(0.93); }
+.bow-medallion-btn {
+  transform: translateY(-9px);
+}
+.bow-medallion-btn:active {
+  transform: translateY(-9px) scale(0.93);
+}
+.cannon-medallion-btn.reloading {
+  opacity: 0.72;
+  filter: grayscale(0.35) drop-shadow(0 3px 6px rgba(0,0,0,0.7));
+}
+/* Halo doré pulsant dès verrouillage de cible (100 % GPU transform, 0 re-rasterisation filter/frame!) */
+.cannon-medallion-btn.target-locked:not(.reloading) {
+  filter: drop-shadow(0 0 12px rgba(255, 218, 82, 0.92));
+  animation: targetLockPulse 0.95s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes targetLockPulse {
+  0%, 100% {
+    transform: scale(1.0);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+.medallion-art {
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.reload-ring-svg {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+.ring-bg {
+  fill: none;
+  stroke: rgba(12, 25, 42, 0.72);
+  stroke-width: 5;
+}
+.ring-fg {
+  fill: none;
+  stroke: #34e0ff;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-dasharray: 289;
+  stroke-dashoffset: 0;
+}
+.ring-fg.ready {
+  stroke: #ffd559;
+}
+.medallion-caption {
+  position: absolute;
+  bottom: -5px;
+  padding: 2px 10px;
+  background: linear-gradient(180deg, #2b1d12 0%, #142840 35%, #091829 85%, #20140a 100%);
+  border: 2.5px solid #cfa042;
+  outline: 1px solid #351d07;
+  border-radius: 5px;
+  font-family: var(--font-title);
+  font-size: clamp(9px, 2.1vw, 11.2px);
+  color: #ffecaa;
+  text-shadow: 0 1px 2px #000;
+  box-shadow: inset 0 1px 0 rgba(255, 238, 178, 0.45), 0 3px 8px rgba(0, 0, 0, 0.82);
+  white-space: nowrap;
+}
+
+.sails-boost-btn {
+  position: relative;
+  width: clamp(138px, 33vw, 174px);
+  height: clamp(46px, 11vw, 54px);
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.78));
+}
+.sails-boost-btn.active {
+  filter: drop-shadow(0 0 12px rgba(72, 224, 255, 0.95)) brightness(1.12);
+}
+.sails-bg-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.sails-label {
+  position: relative;
+  z-index: 2;
+  margin-left: 28px;
+  font-family: var(--font-title);
+  font-size: clamp(12px, 2.7vw, 15px);
+  color: #ffffff;
+  text-shadow: 0 2px 3px #041d38;
+}
+.sails-energy-track {
+  position: relative;
+  z-index: 2;
+  margin-left: 28px;
+  width: 66px;
+  height: 5px;
+  background: rgba(5, 20, 38, 0.8);
+  border: 1px solid #8ad8ff;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 2px;
+}
+.sails-energy-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #2cbfff, #8ff0ff);
+}
+
+/* Paliers visibles Chantier Naval & Boutons Saphirs */
+.tier-pips {
+  display: flex;
+  gap: 3px;
+  margin-top: 4px;
+}
+.tier-pip {
+  width: 12px;
+  height: 6px;
+  border-radius: 2px;
+  background: #0a1a2b;
+  border: 1px solid #4c6c88;
+}
+.tier-pip.filled {
+  background: linear-gradient(180deg, #ffe27c, #d48d1e);
+  border-color: #fff2b2;
+  box-shadow: 0 0 4px rgba(255, 205, 72, 0.65);
+}
+.tier-pip.milestone {
+  border-color: #66e8ff;
+}
+.upg-btn-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+.sapph-mini-btn {
+  padding: 3px 8px;
+  border-radius: 8px;
+  border: 1.5px solid #66d8ff;
+  background: linear-gradient(180deg, #1b4d78, #0c2742);
+  color: #c8f4ff;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+}
+.sapph-mini-btn:disabled { opacity: 0.42; cursor: default; }
+.crew-power-tag {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(255, 208, 78, 0.14);
+  border: 1px solid rgba(236, 190, 74, 0.52);
+  color: #ffe28c;
+  font-size: 10px;
+}
+
+/* ==================== MODALES SCULPTÉES & CONTRÔLES SANS HTML NATIF ==================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(4, 12, 22, 0.78);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+.modal-box {
+  width: min(570px, 95vw);
+  max-height: 90vh;
+}
+.modal-box .sf-mid.modal-inner {
+  /* Les volutes dorées dans panel_navy_mid.webp (539x112) s'arrêtent à 13.91cqw :
+     16.4cqw garantit +9px..+14px d'air pur à l'intérieur des volutes sur 100 % des écrans PC & Mobile ! */
+  padding: clamp(8px, 2cqw, 14px) clamp(54px, 16.4cqw, 92px) clamp(10px, 2.4cqw, 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 70vh;
+}
+.modal-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 2px 2px;
+  flex-shrink: 0;
+}
+#modal-title {
+  line-height: 1.14;
+  flex: 1;
+  min-width: 0;
+}
+.modal-x-btn {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 3.5px solid #d4a64a;
+  outline: 1.5px solid #351d07;
+  background: radial-gradient(circle at 35% 28%, #2e5d8c, #0f243b 72%, #071422 100%);
+  color: #fff0b4;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 240, 185, 0.52),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.55),
+    0 4px 10px rgba(0, 0, 0, 0.72);
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.modal-x-btn:hover { filter: brightness(1.12); transform: scale(1.06); }
+.modal-x-btn:active { transform: scale(0.94); }
+.modal-body {
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.modal-body::-webkit-scrollbar { width: 5px; }
+.modal-body::-webkit-scrollbar-track { background: rgba(7, 19, 34, 0.65); border-radius: 4px; }
+.modal-body::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #e0b24c, #9e6c1e); border-radius: 4px; }
+
+.modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.modal-row-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  background: linear-gradient(180deg, rgba(17, 42, 68, 0.94), rgba(8, 22, 38, 0.96));
+  border: 1.5px solid #b58c3c;
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 226, 150, 0.22), 0 3px 8px rgba(0, 0, 0, 0.45);
+}
+.modal-row-info {
+  flex: 1;
+  min-width: 0;
+}
+.modal-row-title {
+  font-size: clamp(12px, 2.8vw, 13.5px);
+  color: #ffeaad;
+  line-height: 1.22;
+}
+.modal-row-sub {
+  font-size: clamp(10px, 2.3vw, 11.2px);
+  color: #c2dff2;
+  margin-top: 2px;
+  line-height: 1.25;
+}
+
+.sculpt-icon-medallion {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.65));
+}
+.sculpt-icon-medallion svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.btn-compact-upg {
+  height: 36px;
+  flex-shrink: 0;
+}
+.btn-compact-upg .b3-l,
+.btn-compact-upg .b3-r {
+  width: 16px;
+}
+.btn-compact-upg .b3-m {
+  padding: 0 6px;
+}
+
+.playlist-subtitle-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  margin: 0 0 2px;
+  background: linear-gradient(180deg, rgba(28, 52, 78, 0.85), rgba(12, 28, 46, 0.9));
+  border: 1px solid rgba(218, 174, 78, 0.55);
+  border-radius: 8px;
+  font-size: clamp(10.8px, 2.4vw, 12px);
+  color: #f6e4b6;
+  line-height: 1.3;
+}
+.playlist-note-badge {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #2b547a, #0e243a);
+  border: 1.5px solid #d4a64a;
+  color: #ffe38e;
+  font-size: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 185, 0.3), 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.modal-defeat-msg {
+  text-align: center;
+  margin: 6px 4px 10px;
+  color: #ffe0ba;
+  font-size: clamp(13px, 3.2vw, 15px);
+  line-height: 1.42;
+}
+
+/* Sliders laiton/or personnalisés (0 natif Windows!) */
+.custom-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: clamp(105px, 26vw, 148px);
+  height: 10px;
+  background: linear-gradient(90deg, #1b4e78, #2798c4);
+  border: 1.5px solid #c99d43;
+  border-radius: 6px;
+  outline: none;
+  flex-shrink: 0;
+}
+.custom-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff1a8, #c4841c);
+  border: 2px solid #4a2804;
+  cursor: pointer;
+}
+
+/* Sélecteur custom déroulant 31 / 31 langues en parchemin/laiton (0 natif Windows, 0 ligne coupée !) */
+.lang-dropdown-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 2px;
+}
+.lang-dropdown-label {
+  font-size: 12.5px;
+  color: #ffeaad;
+  padding-left: 2px;
+}
+.lang-dropdown-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  background: linear-gradient(180deg, #f3deb2 0%, #dfc084 56%, #c69a50 100%);
+  border: 2px solid #8a5b18;
+  border-radius: 9px;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 228, 0.82), 0 3px 8px rgba(0, 0, 0, 0.52);
+  color: #2c1503;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: filter 0.12s ease;
+}
+.lang-dropdown-trigger:hover {
+  filter: brightness(1.06);
+}
+.lang-trigger-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  text-shadow: 0 1px 0 rgba(255, 245, 212, 0.72);
+}
+.lang-trigger-right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.lang-count-badge {
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #1b3f63, #0c2136);
+  border: 1.5px solid #d4a64a;
+  color: #ffe8a3;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+.lang-caret {
+  font-size: 14px;
+  color: #422004;
+  transition: transform 0.16s ease;
+}
+.lang-dropdown-trigger.open .lang-caret {
+  transform: rotate(180deg);
+}
+.lang-dropdown-panel {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  max-height: 185px;
+  overflow-y: auto;
+  padding: 8px;
+  background: rgba(8, 22, 38, 0.96);
+  border: 1.5px solid #c99d43;
+  border-radius: 9px;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+.lang-dropdown-panel.collapsed {
+  display: none;
+}
+.lang-dropdown-panel::-webkit-scrollbar { width: 5px; }
+.lang-dropdown-panel::-webkit-scrollbar-track { background: #07131f; border-radius: 4px; }
+.lang-dropdown-panel::-webkit-scrollbar-thumb { background: #c99d43; border-radius: 4px; }
+
+.lang-chip {
+  padding: 6px 4px;
+  background: #102a46;
+  border: 1.5px solid #8a692b;
+  border-radius: 6px;
+  color: #f4e2b8;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  cursor: pointer;
+}
+.lang-chip.active {
+  background: linear-gradient(180deg, #f8cf64, #c68621);
+  color: #2c1502;
+  border-color: #fff2b2;
+}
+
+.stars-result-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 4px 0;
+}
+.stars-result-row img { width: 40px; height: 40px; }
+
+/* ==================== MODALES SPECTACULAIRES VICTOIRE & DÉFAITE V6 (0 PILULE 1PX!) ==================== */
+.modal-box.modal-victory,
+.modal-box.modal-defeat {
+  width: min(610px, 95vw);
+}
+.modal-box.modal-victory .sf-mid.modal-inner,
+.modal-box.modal-defeat .sf-mid.modal-inner {
+  padding: clamp(6px, 1.8cqw, 12px) clamp(58px, 16.8cqw, 98px) clamp(10px, 2.2cqw, 16px);
+  max-height: 76vh;
+  gap: 10px;
+}
+.modal-box.modal-victory .modal-header-row,
+.modal-box.modal-defeat .modal-header-row {
+  justify-content: center;
+  padding: 2px 0 0;
+  position: relative;
+}
+.modal-box.modal-victory #modal-title {
+  text-align: center;
+  font-size: clamp(28px, 5.8cqw, 38px);
+  letter-spacing: 0.06em;
+  color: #fff2a6;
+  text-shadow:
+    0 2px 0 #c97f10,
+    0 4px 0 #5c2e04,
+    0 7px 14px rgba(0, 0, 0, 0.92),
+    0 0 22px rgba(255, 206, 72, 0.78);
+}
+.modal-box.modal-defeat #modal-title {
+  text-align: center;
+  font-size: clamp(23px, 4.8cqw, 32px);
+  letter-spacing: 0.05em;
+  color: #ffd8a2;
+  text-shadow:
+    0 2px 0 #b84214,
+    0 4px 0 #4a1004,
+    0 7px 14px rgba(0, 0, 0, 0.92),
+    0 0 20px rgba(255, 112, 42, 0.65);
+}
+
+/* Scène centrale Victoire : rayons dorés fondus + 3 grosses étoiles 3D en arche + coffre au trésor débordant */
+.victory-hero-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0 4px;
+  overflow: visible;
+}
+.victory-sunburst {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 260px;
+  height: 260px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(255, 224, 112, 0.34) 0deg 12deg,
+      rgba(255, 186, 52, 0.0) 12deg 24deg
+    ),
+    radial-gradient(circle, rgba(255, 218, 102, 0.45) 0%, rgba(255, 168, 38, 0.14) 48%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 28%, rgba(0, 0, 0, 0) 70%);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 28%, rgba(0, 0, 0, 0) 70%);
+  pointer-events: none;
+  animation: victoryRaysSpin 22s linear infinite;
+}
+@keyframes victoryRaysSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.victory-stars-arc {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: -8px;
+}
+.victory-star {
+  width: clamp(46px, 9.5cqw, 58px);
+  height: clamp(46px, 9.5cqw, 58px);
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.72));
+}
+.victory-star.star-2 {
+  width: clamp(58px, 12cqw, 72px);
+  height: clamp(58px, 12cqw, 72px);
+  transform: translateY(-8px);
+}
+.victory-star.earned {
+  filter: drop-shadow(0 0 14px rgba(255, 214, 72, 0.92)) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.75));
+}
+.victory-star.dim {
+  opacity: 0.46;
+  filter: saturate(0.35) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.75));
+}
+
+.victory-chest-showcase {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: clamp(86px, 17cqw, 108px);
+  margin-top: 2px;
+}
+.victory-chest-art {
+  width: clamp(88px, 18cqw, 112px);
+  height: clamp(88px, 18cqw, 112px);
+  object-fit: contain;
+  position: relative;
+  z-index: 3;
+  filter: drop-shadow(0 0 18px rgba(255, 206, 72, 0.65)) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.78));
+}
+.chest-scatter {
+  position: relative;
+  z-index: 2;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 7px rgba(0, 0, 0, 0.75));
+}
+.chest-scatter.coin-left { width: 34px; height: 34px; margin-right: -12px; margin-bottom: 6px; transform: rotate(-16deg); }
+.chest-scatter.gem-left { width: 28px; height: 28px; margin-right: -14px; margin-bottom: 18px; transform: rotate(-10deg); }
+.chest-scatter.coin-right { width: 34px; height: 34px; margin-left: -12px; margin-bottom: 6px; transform: rotate(16deg); }
+.chest-scatter.gem-right { width: 28px; height: 28px; margin-left: -14px; margin-bottom: 18px; transform: rotate(12deg); }
+
+/* 3 Vraies plaques sculptées bois/laiton/parchemin épais (ZÉRO pilule fine 1px!) */
+.victory-plaques-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 4px 0 2px;
+}
+.sculpt-reward-plaque {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 10px 6px 10px;
+  border-radius: 12px;
+  background:
+    repeating-linear-gradient(180deg, rgba(138, 92, 30, 0.08) 0px, rgba(138, 92, 30, 0.08) 2px, transparent 2px, transparent 6px),
+    linear-gradient(180deg, #f5e2b8 0%, #dfc084 56%, #c2944c 100%);
+  border: 4px solid #7d4f16;
+  outline: 2px solid #2b1504;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 252, 232, 0.85),
+    inset 0 -3px 0 rgba(88, 50, 12, 0.55),
+    inset 0 0 0 2px #d9ab4c,
+    0 6px 14px rgba(0, 0, 0, 0.72);
+}
+.sculpt-reward-plaque::before,
+.sculpt-reward-plaque::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3ba, #7a4c10);
+  border: 1px solid #301804;
+}
+.sculpt-reward-plaque::before { left: 4px; }
+.sculpt-reward-plaque::after { right: 4px; }
+
+.plaque-medallion {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #264c72, #0b1c30 78%);
+  border: 3px solid #c99636;
+  box-shadow: inset 0 1px 0 rgba(255, 236, 178, 0.55), 0 3px 6px rgba(0, 0, 0, 0.55);
+  margin-bottom: 2px;
+}
+.plaque-medallion img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+.plaque-lbl {
+  font-family: var(--font-ui);
+  font-size: clamp(9.5px, 1.9cqw, 11.5px);
+  color: #462306;
+  text-shadow: 0 1px 0 rgba(255, 248, 224, 0.72);
+  text-align: center;
+  line-height: 1.1;
+}
+.plaque-val {
+  font-family: var(--font-title);
+  font-size: clamp(16px, 3.2cqw, 21px);
+  font-weight: 900;
+  color: #241002;
+  text-shadow: 0 1px 0 rgba(255, 244, 198, 0.85);
+  line-height: 1.05;
+}
+.victory-daily-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #5e380d, #2d1805);
+  border: 3px solid #d4a342;
+  box-shadow: inset 0 1px 0 rgba(255, 236, 174, 0.55), 0 4px 10px rgba(0, 0, 0, 0.65);
+  color: #ffe8a2;
+  font-size: 13px;
+}
+.victory-daily-ribbon img { width: 22px; height: 22px; object-fit: contain; }
+
+/* Scène Défaite sculptée */
+.defeat-hero-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0 2px;
+}
+.defeat-ember-glow {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 96, 38, 0.38) 0%, rgba(168, 28, 16, 0.12) 55%, transparent 74%);
+  pointer-events: none;
+}
+.defeat-emblem-art {
+  position: relative;
+  z-index: 2;
+  width: clamp(78px, 16cqw, 98px);
+  height: clamp(78px, 16cqw, 98px);
+  object-fit: contain;
+  filter: drop-shadow(0 0 12px rgba(255, 110, 48, 0.45)) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.82));
+}
+.defeat-scroll-card {
+  position: relative;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f3e0b6 0%, #d8b578 65%, #be904a 100%);
+  border: 4px solid #784b14;
+  outline: 2px solid #2a1404;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 250, 228, 0.8),
+    inset 0 0 0 2px #d4a344,
+    0 6px 14px rgba(0, 0, 0, 0.72);
+}
+.defeat-scroll-card .modal-defeat-msg {
+  margin: 0;
+  color: #331804;
+  font-family: var(--font-ui);
+  font-size: clamp(13px, 2.7cqw, 15px);
+  text-shadow: 0 1px 0 rgba(255, 248, 224, 0.72);
+}
+.defeat-salvage-wrap {
+  display: flex;
+  justify-content: center;
+}
+.salvage-plaque {
+  min-width: 190px;
+  flex-direction: row;
+  gap: 10px;
+  padding: 8px 16px;
+}
+.salvage-plaque .plaque-medallion {
+  margin-bottom: 0;
+  width: 34px;
+  height: 34px;
+}
+
+/* Boutons larges & centrés dans Victoire / Défaite sans JAMAIS toucher les pointes dorées! */
+.modal-box.modal-victory .modal-footer,
+.modal-box.modal-defeat .modal-footer {
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding-top: 4px;
+}
+.modal-hero-btn {
+  width: min(300px, 92%);
+}
+.modal-hero-btn.btn-gold-3s {
+  height: 54px;
+}
+.modal-hero-btn.btn-navy-3s {
+  height: 46px;
+}
+
+@media (max-width: 440px) {
+  .sculpt-icon-medallion { width: 38px; height: 38px; }
+  .modal-row-card { gap: 7px; padding: 7px 8px; }
+  .btn-compact-upg { height: 33px; }
+  .btn-compact-upg .b3-l, .btn-compact-upg .b3-r { width: 13px; }
+  .btn-compact-upg .b3-m { padding: 0 4px; }
+  .lang-dropdown-panel { grid-template-columns: repeat(2, 1fr); }
+  .victory-plaques-grid { gap: 6px; }
+  .sculpt-reward-plaque { padding: 8px 4px; border-width: 3px; }
+  .plaque-medallion { width: 32px; height: 32px; }
+  .plaque-medallion img { width: 22px; height: 22px; }
+  .modal-hero-btn { width: 96%; }
+}
+
+/* =====================================================================================================
+   CADRES & BOUTONS 3D ULTRA-SCULPTÉS PIXAR / ROYAL MATCH (9-SLICE STRETCH PUR — ZÉRO COUTURE, ZÉRO DAMIER)
+   Assets haute définition détourés dans assets/ui/f52/ :
+   - frame_navy_2048.webp (1024×1024, ancres d'or + acajou + velours bleu nuit)
+   - plate_parch.webp     (768×768, parchemin crème + acajou + coins or martelé)
+   - plate_navy.webp      (512×512, velours bleu nuit + acajou + coins or martelé)
+   - chip_navy.webp       (256×256, pastilles/jauges acajou + laiton)
+   - btn_gold_sculpt.webp (1024×382, bouton Or martelé + bois + rivets sans couture)
+   - btn_navy_sculpt.webp (1024×474, bouton Bleu Océan émaillé + bois + laiton sans couture)
+   ===================================================================================================== */
+:root {
+  --f52-win: clamp(38px, 6.2vmin, 62px);
+  --f52-plate: clamp(12px, 2.0vmin, 18px);
+  --f52-chip: clamp(7px, 1.2vmin, 10px);
+}
+
+/* --- Grandes fenêtres : accueil, fiche navire, toutes les modales (4 têtes de mort or massif + corde d'or, stretch pur!) --- */
+.sculpt-frame-3 {
+  border-style: solid;
+  border-color: transparent;
+  border-width: var(--f52-win);
+  border-image: url('assets/ui/f52/frame_navy_2048.webp') 322 fill / var(--f52-win) / 0 stretch;
+  box-sizing: border-box;
+  filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.78));
+}
+.sculpt-frame-3 > .sf-top,
+.sculpt-frame-3 > .sf-bot {
+  background: none;
+  height: 2px;
+  min-height: 0;
+}
+.sculpt-frame-3 > .sf-mid {
+  background: none;
+  padding-left: clamp(8px, 2.4cqw, 16px);
+  padding-right: clamp(8px, 2.4cqw, 16px);
+}
+.modal-box .sf-mid.modal-inner {
+  padding: clamp(4px, 1.2cqw, 10px) clamp(6px, 2.2cqw, 16px) clamp(6px, 1.6cqw, 12px);
+}
+.modal-box.modal-victory .sf-mid.modal-inner,
+.modal-box.modal-defeat .sf-mid.modal-inner {
+  padding: clamp(4px, 1.2cqw, 10px) clamp(8px, 2.5cqw, 18px) clamp(8px, 1.8cqw, 14px);
+  max-height: 78vh;
+}
+
+/* --- Boutons Or & Bleu Océan & Parchemin 3D sculptés 9-slice stretch (ZÉRO 3-slice bavureux, ZÉRO couture verticale!) --- */
+.btn-gold-3s,
+.btn-navy-3s,
+.btn-parch-3s {
+  align-items: center;
+  justify-content: center;
+  border-style: solid;
+  border-color: transparent;
+  box-sizing: border-box;
+}
+.btn-gold-3s .b3-l,
+.btn-gold-3s .b3-r,
+.btn-navy-3s .b3-l,
+.btn-navy-3s .b3-r,
+.btn-parch-3s .b3-l,
+.btn-parch-3s .b3-r {
+  display: none;
+}
+.btn-gold-3s .b3-m,
+.btn-navy-3s .b3-m,
+.btn-parch-3s .b3-m {
+  background: none !important;
+  margin: 0 !important;
+  padding: 0 4px !important;
+  width: 100%;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Boutons Or primaires (JOUER, MISSION SUIVANTE, PRENDRE LA MER, modales) */
+.btn-gold-3s {
+  border-width: 13px 18px;
+  border-image: url('assets/ui/f52/btn_gold_sculpt.webp') 130 148 130 148 fill / 15px 22px / 0 stretch;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.68));
+}
+.btn-gold-3s.hero-play-btn {
+  height: 76px;
+  border-width: 12px 20px;
+  border-image: url('assets/ui/f52/btn_gold_sculpt.webp') 130 148 130 148 fill / 18px 26px / 0 stretch;
+}
+.btn-gold-3s.modal-hero-btn {
+  height: 58px;
+  border-width: 10px 18px;
+  border-image: url('assets/ui/f52/btn_gold_sculpt.webp') 130 148 130 148 fill / 15px 22px / 0 stretch;
+}
+.btn-gold-3s.btn-compact,
+.btn-gold-3s.btn-compact-upg {
+  height: 38px;
+  border-width: 7px 12px;
+  border-image: url('assets/ui/f52/btn_gold_sculpt.webp') 130 148 130 148 fill / 10px 14px / 0 stretch;
+}
+
+/* Boutons Bleu Océan émaillé (PORT & CARTE, CHANTIER NAVAL, DÉFI DU JOUR, APPARENCES, RETOUR AU PORT...) */
+.btn-navy-3s {
+  height: 46px;
+  border-width: 9px 14px;
+  border-image: url('assets/ui/f52/btn_navy_sculpt.webp') 165 180 165 180 fill / 13px 18px / 0 stretch;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.65));
+}
+.home-sec-grid .btn-navy-3s {
+  height: 50px;
+  border-width: 9px 12px;
+  border-image: url('assets/ui/f52/btn_navy_sculpt.webp') 165 180 165 180 fill / 13px 18px / 0 stretch;
+}
+.home-sec-grid .gold-notif-dot {
+  top: -10px;
+  right: -10px;
+}
+.btn-navy-3s.modal-hero-btn {
+  height: 50px;
+  border-width: 9px 16px;
+  border-image: url('assets/ui/f52/btn_navy_sculpt.webp') 165 180 165 180 fill / 13px 18px / 0 stretch;
+}
+.btn-navy-3s.btn-compact,
+.btn-navy-3s.btn-compact-upg {
+  height: 36px;
+  border-width: 6px 10px;
+  border-image: url('assets/ui/f52/btn_navy_sculpt.webp') 165 180 165 180 fill / 9px 13px / 0 stretch;
+}
+
+/* Plaque Parchemin sculptée (Découvre nos autres applications & Bannière Carte de l'Archipel — 0 coupure 3-slice!) */
+.btn-parch-3s,
+.other-apps-link.btn-parch-3s,
+.map-title-ribbon.btn-parch-3s {
+  height: 44px;
+  border-width: 8px 14px;
+  border-image: url('assets/ui/f52/plate_parch.webp') 172 fill / 12px / 0 stretch;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.62));
+}
+.other-apps-link .txt-parch-sm {
+  transform: none;
+  font-size: clamp(10.5px, 1.5vw, 12.5px);
+  color: #2f1703;
+  font-weight: 700;
+}
+
+/* Badges HUD Vent, Chrono, Combo & Sélecteur Munitions 1-2-3 en 9-slice stretch (zéro 3-slice cassé!) */
+.hud-3s-navy,
+.hud-3s-gold,
+.ammo-chip {
+  align-items: center;
+  justify-content: center;
+  border-style: solid;
+  border-color: transparent;
+  box-sizing: border-box;
+}
+.hud-3s-navy .h3-l,
+.hud-3s-navy .h3-r,
+.hud-3s-gold .h3-l,
+.hud-3s-gold .h3-r,
+.ammo-chip .h3-l,
+.ammo-chip .h3-r {
+  display: none;
+}
+.hud-3s-navy .h3-m,
+.hud-3s-gold .h3-m,
+.ammo-chip .h3-m {
+  background: none !important;
+  margin: 0 !important;
+  padding: 0 4px !important;
+}
+.hud-3s-navy,
+.ammo-chip {
+  border-width: 5px 10px;
+  border-image: url('assets/ui/f52/btn_navy_sculpt.webp') 165 180 165 180 fill / 8px 11px / 0 stretch;
+}
+.hud-3s-gold,
+.ammo-chip.active {
+  border-width: 5px 10px;
+  border-image: url('assets/ui/f52/btn_gold_sculpt.webp') 130 148 130 148 fill / 8px 11px / 0 stretch;
+}
+
+/* --- Plaques du HUD en bataille, bandeaux, cartes modales : acajou + coins or martelé + velours bleu nuit (STRETCH pur, 0 damier!) --- */
+.hud-ship-plate,
+.hud-mission-plate,
+.battle-tip-banner,
+.pc-controls-hint,
+.hud-offscreen-ind,
+.modal-row-card,
+.map-legend,
+.ship-thumb-box,
+.lang-dropdown-panel,
+.lang-dropdown-trigger,
+.victory-daily-ribbon,
+.harbor-mission-pill {
+  border-style: solid;
+  border-color: transparent;
+  border-width: var(--f52-plate);
+  border-image: url('assets/ui/f52/plate_navy.webp') 115 fill / var(--f52-plate) / 0 stretch;
+  background: none;
+  outline: none;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.68));
+}
+
+/* --- 3 Cartes Victoire (Or, Saphirs, Précision) & Carte Défaite : parchemin crème + acajou + coins or martelé (STRETCH pur!) --- */
+.sculpt-reward-plaque,
+.defeat-scroll-card {
+  border-style: solid;
+  border-color: transparent;
+  border-width: clamp(12px, 2.0vmin, 17px);
+  border-image: url('assets/ui/f52/plate_parch.webp') 172 fill / clamp(14px, 2.2vmin, 19px) / 0 stretch;
+  background: none;
+  outline: none;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.65));
+}
+.sculpt-reward-plaque {
+  padding: 6px 4px;
+}
+
+/* Les faux rivets et ornements dessinés en CSS disparaissent : le cadre porte ses vrais rivets en relief */
+.hud-ship-plate::before,
+.hud-ship-plate::after,
+.hud-mission-plate::after,
+.hud-plate-ornament,
+.sculpt-reward-plaque::before,
+.sculpt-reward-plaque::after {
+  display: none;
+}
+.hud-ship-plate,
+.hud-mission-plate {
+  border-width: clamp(10px, 1.5vmin, 14px);
+  border-image: url('assets/ui/f52/plate_navy.webp') 115 fill / clamp(12px, 1.7vmin, 16px) / 0 stretch;
+  padding: 2px 6px 3px;
+}
+.battle-tip-banner,
+.pc-controls-hint {
+  padding: 4px 10px;
+}
+
+/* --- Pastilles et étiquettes : même cadre acajou/or/bleu nuit en version fine (STRETCH pur, 0 damier!) --- */
+.res-pill,
+.zone-tab,
+.node-label,
+.map-pager,
+.pc-help-pill,
+.lang-chip,
+.lang-count-badge,
+.playlist-note-badge,
+.playlist-subtitle-note,
+.crew-power-tag,
+.medallion-caption {
+  border-style: solid;
+  border-color: transparent;
+  border-width: var(--f52-chip);
+  border-image: url('assets/ui/f52/chip_navy.webp') 58 fill / var(--f52-chip) / 0 stretch;
+  background: none;
+  outline: none;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.62));
+}
+.res-pill {
+  height: 36px;
+  padding: 0 8px 0 4px;
+}
+.zone-tab.active,
+.lang-chip.active {
+  filter: drop-shadow(0 0 6px rgba(255, 214, 110, 0.95)) brightness(1.25);
+}
+
+/* --- Boutons ronds : anneau de bois tourné + jonc de laiton --- */
+.hud-pause-btn,
+.modal-x-btn,
+.round-q-btn,
+.pc-help-q {
+  border: none;
+  outline: none;
+  box-shadow: none;
+  background: url('assets/ui/f52/round_navy.webp') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.65));
+}
+
+/* --- Jauges : cadre laiton propre (stretch, 0 damier) --- */
+.hud-hp-track,
+.seg-bar,
+.sails-energy-track {
+  border-style: solid;
+  border-color: transparent;
+  border-width: 3px;
+  border-image: url('assets/ui/f52/chip_navy.webp') 58 / 3px / 0 stretch;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.pc-help-lbl { color: #ffe9a8; text-shadow: 0 1px 2px #000; }
+.node-label,
+.zone-tab,
+.zone-tab.active,
+.lang-chip,
+.lang-dropdown-trigger,
+.map-pager,
+.map-legend,
+.harbor-mission-pill,
+.playlist-note-badge,
+.lang-count-badge {
+  color: #ffe9a8;
+  text-shadow: 0 1px 2px #000;
+}
+.zone-tab.locked { color: #9fb0bf; }
+/* Libellés ajustés automatiquement (voir fitTextToBox dans main.js) : jamais coupés, jamais de « … » */
+.hud-plate-lbl {
+  text-overflow: clip;
+  padding: 0;
+}
+.medallion-caption {
+  max-width: calc(100% + 6px);
+  box-sizing: border-box;
+  overflow: hidden;
+  text-align: center;
+}
+/* Grappe de tir (munitions, canons, voiles) : ne dépasse jamais du bord droit, même sur un téléphone étroit */
+.battle-controls-bottom { max-width: 100vw; }
+.combat-buttons-right {
+  min-width: 0;
+  flex: 0 1 auto;
+  max-width: calc(100% - 96px);
+}
+.ammo-selector {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  row-gap: 3px;
+  max-width: 100%;
+}
+.sails-boost-btn { max-width: 100%; }
+/* Très petits téléphones (360 px) : les 3 plaques du haut se partagent toujours la largeur, rien ne sort de l'écran */
+.battle-hud-top { max-width: 100%; }
+.hud-left-col, .hud-right-col { min-width: 0; }
+.hud-mission-plate { min-width: 0; overflow-wrap: anywhere; }
+.hud-ship-plate { min-width: 0; }
+.hud-plate-lbl {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: break-word;
+  line-height: 1.12;
+}
+
+/* ==================== CARNET DE MISSION, ACTION PIRATE & DUEL ÉPÉE + PISTOLET À SILEX ==================== */
+.hud-center-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  min-width: 0;
+  pointer-events: none;
+}
+#hud-mission-plate {
+  flex: 0 0 auto;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.mission-briefing-banner {
+  pointer-events: auto;
+  cursor: pointer;
+  max-width: min(560px, 90vw);
+  text-align: center;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 12px 16px;
+  border-image: url('assets/ui/f52/plate_parch.webp') 172 fill / 14px / 0 stretch;
+  padding: 4px 12px;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.72));
+  animation: briefingIn 0.28s ease-out;
+}
+@keyframes briefingIn {
+  from { opacity: 0; transform: translateY(-10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.briefing-head {
+  font-family: var(--font-title);
+  font-size: clamp(12px, 2.2vw, 16px);
+  color: #5b2204;
+  text-shadow: 0 1px 0 rgba(255, 248, 224, 0.85);
+  margin-bottom: 2px;
+}
+.briefing-txt {
+  font-family: var(--font-ui);
+  font-size: clamp(11px, 1.9vw, 13.5px);
+  color: #2b1303;
+  line-height: 1.28;
+}
+.hud-treasure-badge {
+  pointer-events: none;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 8px 14px;
+  border-image: url('assets/ui/f52/plate_parch.webp') 172 fill / 10px / 0 stretch;
+  padding: 2px 10px;
+  font-family: var(--font-title);
+  font-size: clamp(10.5px, 1.9vw, 13px);
+  color: #4b1d02;
+  filter: drop-shadow(0 4px 10px rgba(255, 200, 66, 0.55));
+}
+
+/* Gros bouton contextuel doré sculpté (ABORDER ! / ENTERRER LE BUTIN ! / DÉTERRER LE TRÉSOR !) */
+.pirate-action-btn {
+  position: absolute;
+  left: 50%;
+  bottom: calc(88px + var(--safe-b));
+  transform: translateX(-50%);
+  z-index: 18;
+  min-width: min(300px, 72vw);
+  height: 62px;
+  pointer-events: auto;
+  animation: piratePulse 1.15s ease-in-out infinite;
+}
+@keyframes piratePulse {
+  0%, 100% { transform: translateX(-50%) scale(1.0); filter: drop-shadow(0 0 14px rgba(255, 210, 68, 0.85)); }
+  50% { transform: translateX(-50%) scale(1.055); filter: drop-shadow(0 0 22px rgba(255, 228, 108, 1)); }
+}
+
+/* Modale Duel d'Abordage Épée + Pistolet à silex (dans le cadre Têtes de Mort en Or Massif!) */
+.duel-modal-box {
+  width: min(760px, 96vw);
+}
+.duel-modal-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+}
+.duel-header {
+  text-align: center;
+}
+.duel-sub {
+  font-size: clamp(11px, 2vw, 13px);
+  color: #f6e2b4;
+  text-shadow: 0 1px 2px #000;
+  margin-top: 2px;
+}
+.duel-crew-badge {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 12px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 5px 10px;
+  border-image: url('assets/ui/f52/plate_parch.webp') 172 fill / 7px / 0 stretch;
+  font-family: var(--font-title);
+  font-size: clamp(10px, 1.75vw, 12px);
+  color: #4a1c02;
+  letter-spacing: 0.02em;
+}
+.duel-hp-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+}
+.duel-hp-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.duel-hp-lbl {
+  font-family: var(--font-title);
+  font-size: clamp(10px, 1.8vw, 12.5px);
+  color: #ffe79e;
+  text-align: center;
+  text-shadow: 0 1px 2px #000;
+}
+.duel-vs {
+  font-size: 22px;
+  filter: drop-shadow(0 2px 4px #000);
+}
+.duel-stage-wrap {
+  width: 100%;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 10px;
+  border-image: url('assets/ui/f52/plate_navy.webp') 115 fill / 10px / 0 stretch;
+  overflow: hidden;
+  line-height: 0;
+}
+.duel-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 720 / 300;
+}
+.duel-actions-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding-top: 2px;
+}
+.duel-act-btn {
+  width: 100%;
+  height: 58px;
+}
+.duel-act-btn.parry-glow {
+  filter: drop-shadow(0 0 16px rgba(96, 255, 168, 0.98)) brightness(1.14);
+  transform: scale(1.03);
+}
+.duel-pistol-btn.reloading {
+  opacity: 0.68;
+}
+.duel-pistol-inner {
+  flex-direction: column;
+  gap: 3px;
+}
+.duel-pistol-track {
+  width: 78%;
+  height: 6px;
+  background: rgba(4, 14, 24, 0.85);
+  border: 1px solid #d4a64a;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.duel-pistol-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #ff9d2e, #ffe778);
+}
+
+/* =====================================================================================================
+   CADRE SUPRÊME GALION & DRAGONS SCULPTÉS — ACCUEIL (REF_CADRE_SUPREME_SCULPTE_GALION_DRAGONS.webp)
+   Ratio naturel exact 920×683 (1.347), zéro étirement, proportions intérieures en cqw (PC 16:9 + Mobile 9:16)
+   ===================================================================================================== */
+.home-menu-card.galleon-dragons-frame {
+  position: relative;
+  border: none !important;
+  border-image: none !important;
+  width: min(460px, 96vw);
+  aspect-ratio: 920 / 683;
+  background: url('assets/ui/f52/home_frame_galleon_dragons.webp') center center / 100% 100% no-repeat;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.82));
+  container-type: inline-size;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+.home-menu-card.galleon-dragons-frame > .sf-top,
+.home-menu-card.galleon-dragons-frame > .sf-bot {
+  display: none !important;
+}
+.home-menu-card.galleon-dragons-frame > .sf-mid.home-menu-body {
+  position: absolute;
+  inset: 0;
+  /* Hauteur du cadre = 74.24cqw : 25.2% haut = 18.7cqw, 24.0% bas = 17.8cqw, 19.4% côtés = 19.4cqw ! */
+  padding: 18.7cqw 19.4cqw 17.8cqw 19.4cqw !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 1.85cqw;
+  box-sizing: border-box;
+}
+
+/* --- 1. Grand bouton Or brillant « JOUER » + médaillon sabres croisés --- */
+.galleon-dragons-frame .btn-gold-3s.hero-play-btn {
+  flex: 1.32 1 0;
+  height: auto !important;
+  min-height: 0;
+  border: 0.48cqw solid #d9a841 !important;
+  border-image: none !important;
+  border-radius: 1.25cqw;
+  outline: 0.34cqw solid #3b1e06;
+  outline-offset: -0.05cqw;
+  background:
+    radial-gradient(ellipse 58% 68% at 72% 24%, rgba(255, 250, 205, 0.72), transparent 62%),
+    linear-gradient(180deg, #f3ce66 0%, #e1ad38 48%, #c98d20 82%, #b07314 100%);
+  box-shadow:
+    inset 0 0 0 0.32cqw #6b3f0b,
+    inset 0 0.42cqw 0.45cqw rgba(255, 250, 214, 0.78),
+    inset 0 -0.45cqw 0.55cqw rgba(92, 46, 6, 0.62),
+    0 0.7cqw 1.5cqw rgba(0, 0, 0, 0.68);
+  padding: 0 2.2cqw;
+  filter: none;
+}
+.galleon-dragons-frame .btn-gold-3s.hero-play-btn:hover {
+  filter: brightness(1.07);
+}
+.galleon-dragons-frame .hero-play-btn .b3-m {
+  padding: 0 !important;
+}
+.galleon-dragons-frame .hero-play-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.9cqw;
+}
+.galleon-dragons-frame .hero-play-btn .btn-ico-lg {
+  width: 5.5cqw;
+  height: 5.5cqw;
+  padding: 0.65cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #1d3c5c, #081829 76%);
+  border: 0.36cqw solid #f0c75e;
+  box-shadow: 0 0.35cqw 0.75cqw rgba(0, 0, 0, 0.65), inset 0 0.2cqw 0.3cqw rgba(255, 240, 175, 0.45);
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+.galleon-dragons-frame .hero-play-btn .btn-text-col {
+  gap: 0.35cqw;
+  padding-bottom: 0;
+}
+.galleon-dragons-frame .hero-play-btn .txt-3d-dark-xl {
+  font-family: var(--font-title);
+  font-size: 3.95cqw;
+  line-height: 1.02;
+  color: #3a1a03;
+  text-shadow: 0 0.22cqw 0 rgba(255, 244, 194, 0.82), 0 -0.14cqw 0 rgba(88, 38, 4, 0.35);
+  letter-spacing: 0.04em;
+}
+.galleon-dragons-frame .hero-play-btn .txt-3d-dark-sub {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 2.08cqw;
+  line-height: 1.1;
+  color: #3a1a04;
+  text-shadow: 0 0.16cqw 0 rgba(255, 240, 186, 0.65);
+}
+
+/* --- 2. Grille 2×2 boutons bleu pétrole profond à cadre or finement sculpté --- */
+.galleon-dragons-frame .home-sec-grid {
+  flex: 2.08 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 1.45cqw 1.65cqw;
+}
+.galleon-dragons-frame .home-sec-grid .btn-navy-3s {
+  height: auto !important;
+  min-height: 0;
+  border: 0.42cqw solid #d4a442 !important;
+  border-image: none !important;
+  border-radius: 1.05cqw;
+  outline: 0.3cqw solid #331905;
+  outline-offset: -0.04cqw;
+  background:
+    radial-gradient(ellipse 72% 48% at 50% 10%, rgba(44, 168, 178, 0.34), transparent 72%),
+    linear-gradient(180deg, #0b4a56 0%, #05333d 54%, #032129 100%);
+  box-shadow:
+    inset 0 0 0 0.26cqw #5c370b,
+    inset 0 0.32cqw 0.4cqw rgba(164, 242, 244, 0.26),
+    inset 0 -0.38cqw 0.5cqw rgba(0, 10, 16, 0.72),
+    0 0.55cqw 1.15cqw rgba(0, 0, 0, 0.65);
+  padding: 0 1.0cqw;
+  filter: none;
+  position: relative;
+}
+.galleon-dragons-frame .home-sec-grid .btn-navy-3s:hover {
+  filter: brightness(1.12);
+}
+.galleon-dragons-frame .home-sec-grid .btn-navy-3s .b3-m {
+  padding: 0 0.6cqw !important;
+}
+.galleon-dragons-frame .home-sec-grid .txt-3d-gold-sm {
+  font-family: var(--font-title);
+  font-size: 2.08cqw;
+  line-height: 1.1;
+  color: #f6e7c1;
+  text-shadow: 0 0.24cqw 0.45cqw rgba(0, 0, 0, 0.92), 0 0 0.6cqw rgba(255, 224, 148, 0.22);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.galleon-dragons-frame .home-sec-grid .gold-notif-dot {
+  top: -1.1cqw;
+  right: -0.9cqw;
+  width: 3.1cqw;
+  height: 3.1cqw;
+  font-size: 1.95cqw;
+  line-height: 2.55cqw;
+  border-width: 0.32cqw;
+  border-color: #fff2cc;
+  background: radial-gradient(circle at 35% 28%, #ff6b4a, #c81318 72%);
+  box-shadow: 0 0.35cqw 0.75cqw rgba(0, 0, 0, 0.85);
+}
+
+/* --- 3. Bandeau parchemin ivoire « Découvre nos autres applications » + roses des vents --- */
+.galleon-dragons-frame .other-apps-link.btn-parch-3s {
+  flex: 0.92 1 0;
+  height: auto !important;
+  min-height: 0;
+  margin-top: 0;
+  border: 0.4cqw solid #c8983b !important;
+  border-image: none !important;
+  border-radius: 1.0cqw;
+  outline: 0.28cqw solid #361b05;
+  outline-offset: -0.04cqw;
+  background:
+    radial-gradient(ellipse 65% 80% at 50% 45%, rgba(255, 252, 236, 0.72), transparent 72%),
+    linear-gradient(180deg, #faf0d4 0%, #ecd6a5 60%, #d8b777 100%);
+  box-shadow:
+    inset 0 0 0 0.24cqw #7c4d14,
+    inset 0 0.28cqw 0.4cqw rgba(255, 255, 245, 0.85),
+    inset 0 -0.32cqw 0.45cqw rgba(112, 68, 18, 0.48),
+    0 0.5cqw 1.1cqw rgba(0, 0, 0, 0.62);
+  padding: 0 5.8cqw;
+  filter: none;
+  position: relative;
+}
+.galleon-dragons-frame .other-apps-link.btn-parch-3s::before,
+.galleon-dragons-frame .other-apps-link.btn-parch-3s::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 4.1cqw;
+  height: 4.1cqw;
+  transform: translateY(-50%);
+  opacity: 0.48;
+  pointer-events: none;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%238c5a18' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%238c5a18' stroke-width='1.2'/%3E%3Cpolygon points='32,4 37,27 60,32 37,37 32,60 27,37 4,32 27,27' fill='%239b6720'/%3E%3Cpolygon points='32,12 35,29 52,32 35,35 32,52 29,35 12,32 29,29' fill='%23f6e4b8'/%3E%3C/svg%3E");
+}
+.galleon-dragons-frame .other-apps-link.btn-parch-3s::before { left: 1.5cqw; }
+.galleon-dragons-frame .other-apps-link.btn-parch-3s::after { right: 1.5cqw; }
+.galleon-dragons-frame .other-apps-link .txt-parch-sm {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: 2.15cqw;
+  line-height: 1.05;
+  color: #462005;
+  text-shadow: 0 0.16cqw 0 rgba(255, 250, 232, 0.85);
+  white-space: nowrap;
+}
+
+/* --- Responsive PC 16:9 (1280×720 & 1920×1080) : titre élégant au-dessus sans toucher boussole ni lanternes, mer 3D dégagée à gauche ! --- */
+@media (min-width: 900px) and (min-aspect-ratio: 11/10) {
+  .home-layout {
+    align-items: flex-end;
+    justify-content: center;
+    gap: clamp(8px, 1.4vh, 16px);
+    padding: 4px 4.5vw 16px;
+  }
+  .title-crest-lockup {
+    width: min(615px, 50vw, calc((100vh - 220px) * 1.347));
+    margin-top: 0;
+  }
+  .home-menu-card.galleon-dragons-frame {
+    width: min(615px, 50vw, calc((100vh - 220px) * 1.347));
+  }
+  .crest-ornament {
+    width: min(290px, 26vw);
+  }
+  .game-hero-title {
+    font-size: clamp(22px, 2.5vw, 34px);
+  }
+}
+
+/* --- Responsive Mobile portrait (390×844 & 412×915) : plein cadre dragons ultra-lisible au bas, titre & galion 3D au-dessus --- */
+@media (max-width: 899px) {
+  .home-layout {
+    justify-content: space-between;
+    padding: 8px 8px calc(18px + var(--safe-b));
+  }
+  .home-menu-card.galleon-dragons-frame {
+    width: min(460px, 97vw);
+  }
+  .galleon-dragons-frame .hero-play-btn .txt-3d-dark-xl { font-size: 4.15cqw; }
+  .galleon-dragons-frame .hero-play-btn .txt-3d-dark-sub { font-size: 2.25cqw; }
+  .galleon-dragons-frame .home-sec-grid .txt-3d-gold-sm { font-size: 2.22cqw; }
+  .galleon-dragons-frame .other-apps-link .txt-parch-sm { font-size: 2.28cqw; }
+}
+
+/* ==================== SYSTÈME 5 VIES (NIV. 5+) — PASTILLE & FENÊTRE 3D SCULPTÉE ==================== */
+.lives-pill {
+  cursor: pointer;
+  font-family: var(--font-ui);
+  color: #ffe9b3;
+  transition: transform 0.12s ease, filter 0.15s ease;
+  white-space: nowrap;
+}
+.lives-pill:hover { filter: drop-shadow(0 0 8px rgba(255, 110, 120, 0.72)) brightness(1.08); }
+.lives-pill:active { transform: scale(0.95); }
+.lives-pill.unlimited {
+  color: #fff2a8;
+  filter: drop-shadow(0 0 8px rgba(255, 214, 72, 0.85)) brightness(1.12);
+}
+.lives-pill.empty {
+  color: #ffb4a8;
+  animation: livesEmptyPulse 1.6s ease-in-out infinite;
+}
+@keyframes livesEmptyPulse {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(255, 72, 58, 0.55)); }
+  50% { filter: drop-shadow(0 0 11px rgba(255, 92, 72, 0.95)) brightness(1.15); }
+}
+.lives-heart-ico {
+  font-size: 14px;
+  line-height: 1;
+}
+.hud-lives-badge {
+  font-family: var(--font-title);
+  font-size: 10.5px;
+  color: #ffeaad;
+}
+
+.modal-box.modal-lives {
+  width: min(590px, 95vw);
+}
+.modal-box.modal-lives .modal-header-row {
+  justify-content: center;
+  position: relative;
+}
+.modal-box.modal-lives .modal-x-btn {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.modal-box.modal-lives #modal-title {
+  text-align: center;
+  padding: 0 38px;
+}
+.lives-hearts-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: clamp(10px, 1.8vmin, 14px);
+  border-image: url('assets/ui/f52/plate_navy.webp') 115 fill / clamp(12px, 2vmin, 16px) / 0 stretch;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
+}
+.lives-hearts-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.life-heart-slot {
+  font-size: clamp(22px, 5vw, 30px);
+  line-height: 1;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.8));
+  transition: transform 0.2s ease;
+}
+.life-heart-slot.empty {
+  opacity: 0.42;
+  filter: grayscale(0.7) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.8));
+}
+.life-heart-slot.inf {
+  filter: drop-shadow(0 0 10px rgba(255, 214, 72, 0.95));
+}
+.lives-countdown-pill {
+  padding: 3px 12px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 6px 10px;
+  border-image: url('assets/ui/f52/plate_parch.webp') 172 fill / 8px / 0 stretch;
+  font-family: var(--font-title);
+  font-size: clamp(11px, 2.3vw, 13.5px);
+  color: #3a1a03;
+  text-align: center;
+  text-shadow: 0 1px 0 rgba(255, 248, 224, 0.8);
+}
+.lives-free-note {
+  font-size: clamp(10px, 2vw, 11.5px);
+  color: #c7e8ff;
+  text-shadow: 0 1px 2px #000;
+  text-align: center;
+}
+.lives-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.lives-option-card.gift-highlight {
+  filter: drop-shadow(0 0 10px rgba(255, 210, 82, 0.55)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.68));
+}
+.lives-reason-card {
+  padding: 6px 10px;
+}
+.lives-info-ribbon {
+  text-align: center;
+  padding: 4px 10px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 6px 10px;
+  border-image: url('assets/ui/f52/chip_navy.webp') 58 fill / 7px / 0 stretch;
+  font-size: clamp(10.5px, 2.2vw, 12px);
+  color: #ffeaad;
+  text-shadow: 0 1px 2px #000;
+}
+.lives-info-ribbon.lost { color: #ffc2b0; }
+.lives-info-ribbon.free { color: #b8ffd6; }
+.lives-info-ribbon.unlimited { color: #fff0a0; }
+.lives-info-ribbon.subtle { color: #b7d2e8; font-size: clamp(9.5px, 2vw, 11px); }
+
+/* ==================== ADAPTATION MOBILE ÉTROIT (390×844 & 412×915) ==================== */
+@media (max-width: 440px) {
+  .home-topbar {
+    gap: 3px;
+    padding-left: calc(6px + var(--safe-l));
+    padding-right: calc(6px + var(--safe-r));
+  }
+  .top-left-cluster, .top-right-cluster { gap: 3px; }
+  .home-topbar .medallion-ico-btn { width: 34px; height: 34px; flex-shrink: 0; }
+  .home-topbar .res-pill {
+    height: 28px;
+    padding: 0 5px 0 3px;
+    font-size: 10.5px;
+    gap: 2.5px;
+    border-width: 5px;
+  }
+  .home-topbar .res-pill img { width: 14px; height: 14px; }
+  .home-topbar .lives-heart-ico { font-size: 11px; }
+  .port-topbar .res-pill {
+    height: 27px;
+    padding: 0 5px 0 3px;
+    font-size: 10px;
+    gap: 2px;
+    border-width: 5px;
+  }
+  .port-topbar .lives-heart-ico { font-size: 11px; }
+  .port-topbar .medallion-ico-btn.sm { width: 28px; height: 28px; }
+
+  /* Carte Archipel compacte : légende en bande horizontale en bas gauche -> 0 chevauchement avec les 5 îles ! */
+  .map-legend {
+    top: auto;
+    bottom: 6px;
+    left: 6px;
+    flex-direction: row;
+    gap: 6px;
+    padding: 2px 5px;
+    font-size: 8.5px;
+    border-width: 6px;
+  }
+  .leg-row img { width: 10px; height: 10px; }
+  .node-medallion { width: 30px; height: 30px; }
+  .map-node.current .node-medallion { width: 36px; height: 36px; }
+  .node-label { font-size: 9.5px; padding: 1px 6px; border-width: 5px; }
+
+  /* Fenêtre 0/5 vie : les 4 options 100 % visibles d'un coup sans scroller sur 390×844 ! */
+  .modal-box.modal-lives {
+    border-width: 28px;
+    border-image: url('assets/ui/f52/frame_navy_2048.webp') 322 fill / 28px / 0 stretch;
+    max-height: 94vh;
+  }
+  .modal-box.modal-lives .sf-mid.modal-inner {
+    max-height: calc(94vh - 60px);
+    gap: 6px;
+    padding: 2px 4px 4px;
+  }
+  .modal-box.modal-lives .lives-reason-card {
+    padding: 3px 8px;
+    border-width: 10px;
+  }
+  .modal-box.modal-lives .lives-reason-card .modal-defeat-msg {
+    font-size: 11.5px;
+    line-height: 1.25;
+  }
+  .modal-box.modal-lives .lives-hearts-stage {
+    padding: 4px 6px;
+    gap: 3px;
+    border-width: 9px;
+  }
+  .modal-box.modal-lives .life-heart-slot { font-size: 20px; }
+  .modal-box.modal-lives .lives-countdown-pill { font-size: 10.5px; padding: 2px 8px; }
+  .modal-box.modal-lives .lives-free-note { font-size: 9.5px; }
+  .modal-box.modal-lives .lives-options-list { gap: 4px; }
+  .modal-box.modal-lives .modal-row-card {
+    padding: 4px 6px;
+    gap: 6px;
+    border-width: 9px;
+  }
+  .modal-box.modal-lives .modal-row-title { font-size: 11px; }
+  .modal-box.modal-lives .modal-row-sub { font-size: 9.5px; line-height: 1.15; }
+  .modal-box.modal-lives .modal-hero-btn.btn-navy-3s,
+  .modal-box.modal-lives .modal-hero-btn.btn-gold-3s { height: 42px; }
+}
+
+/* ==================== ADAPTATION SMARTPHONE COUCHÉ (844×390 & PAYSAGE COMPACT — LOI #21) ==================== */
+@media (max-height: 500px) and (min-aspect-ratio: 11/10) {
+  :root {
+    --f52-win: 26px;
+    --f52-plate: 10px;
+    --f52-chip: 6px;
+  }
+
+  /* 1. Accueil côte à côte : titre + crête à gauche, panneau galion dragons complet à droite (0 débordement sur 390px!) */
+  .home-topbar {
+    padding-top: calc(4px + var(--safe-t));
+    padding-left: calc(10px + var(--safe-l));
+    padding-right: calc(10px + var(--safe-r));
+  }
+  .home-topbar .medallion-ico-btn { width: 34px; height: 34px; }
+  .home-topbar .res-pill { height: 28px; font-size: 11px; padding: 0 7px 0 4px; }
+  .home-topbar .res-pill img { width: 16px; height: 16px; }
+
+  .home-layout {
+    height: calc(100% - 44px - var(--safe-t) - var(--safe-b));
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 4px calc(18px + var(--safe-r)) calc(8px + var(--safe-b)) calc(18px + var(--safe-l));
+  }
+  .title-crest-lockup {
+    flex: 1 1 0;
+    width: auto;
+    max-width: 44vw;
+    margin-top: 0;
+  }
+  .crest-ornament {
+    width: min(210px, 28vw);
+  }
+  .game-hero-title {
+    font-size: clamp(19px, 3.1vw, 28px);
+  }
+  .game-hero-sub {
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+  }
+  .home-menu-card.galleon-dragons-frame {
+    width: min(430px, 50vw, calc((100vh - 58px) * 1.347));
+    flex-shrink: 0;
+  }
+  .galleon-dragons-frame .hero-play-btn .txt-3d-dark-xl { font-size: 3.95cqw; }
+  .galleon-dragons-frame .hero-play-btn .txt-3d-dark-sub { font-size: 2.05cqw; }
+  .galleon-dragons-frame .home-sec-grid .txt-3d-gold-sm { font-size: 2.05cqw; }
+  .galleon-dragons-frame .other-apps-link .txt-parch-sm { font-size: 2.1cqw; }
+
+  /* 2. Port côte à côte (Carte à gauche + Port & Fiche navire compacte à droite) */
+  .port-topbar {
+    padding-top: calc(4px + var(--safe-t));
+    padding-bottom: 4px;
+  }
+  .port-topbar .res-pill { height: 26px; font-size: 10.5px; padding: 0 6px 0 4px; }
+  .port-topbar .medallion-ico-btn.sm { width: 28px; height: 28px; }
+  .port-main-grid {
+    height: calc(100% - 40px - var(--safe-t));
+    flex-direction: row;
+  }
+  .port-map-pane {
+    flex: 0 0 47%;
+    height: 100%;
+    border-bottom: none;
+    border-right: 2px solid #9e752c;
+  }
+  .map-title-ribbon.btn-parch-3s { height: 30px; min-width: 210px; margin-top: 2px; }
+  .txt-parch-title { font-size: 10.5px; }
+  .zone-tabs-bar { padding: 3px 4px; gap: 3px; }
+  .zone-tab { font-size: 9px; padding: 2px 6px; }
+  .map-legend {
+    top: auto;
+    bottom: 5px;
+    left: 6px;
+    flex-direction: row;
+    gap: 6px;
+    font-size: 8.5px;
+    padding: 2px 5px;
+    border-width: 6px;
+  }
+  .leg-row img { width: 10px; height: 10px; }
+  .node-medallion { width: 28px; height: 28px; }
+  .map-node.current .node-medallion { width: 32px; height: 32px; }
+  .node-label { font-size: 9px; padding: 1px 5px; border-width: 5px; }
+
+  .port-harbor-pane {
+    flex: 1;
+    height: 100%;
+  }
+  .harbor-stage {
+    min-height: 86px;
+  }
+  .harbor-ship-canvas {
+    width: min(210px, 60%);
+    height: min(118px, 85%);
+  }
+  .port-ship-panel-wrap {
+    padding: 3px 8px calc(5px + var(--safe-b));
+    gap: 4px;
+  }
+  .ship-card.sculpt-frame-3 {
+    border-width: 14px;
+    border-image: url('assets/ui/f52/plate_navy.webp') 115 fill / 14px / 0 stretch;
+  }
+  .ship-card-head { margin-bottom: 2px; }
+  .txt-3d-gold-md { font-size: 12px; }
+  .ship-thumb-box { width: 46px; height: 36px; }
+  .stat-lbl { width: 112px; font-size: 9.8px; }
+  .seg-bar { height: 11px; }
+  .port-act-btn { height: 32px; }
+  .set-sail-btn { height: 38px; }
+  .btn-gold-3s.set-sail-btn { border-width: 7px 14px; }
+  .txt-3d-dark-lg { font-size: 13px; }
+
+  /* 3. Bataille en 844×390 : tout dégagé, 0 chevauchement */
+  .battle-top-stack { gap: 4px; padding-top: calc(4px + var(--safe-t)); }
+  .hud-ship-plate { padding: 2px 6px 3px; max-width: 210px; }
+  .hud-plate-lbl { font-size: 8.8px; margin-bottom: 2px; }
+  .hud-hp-track { height: 8px; }
+  .hud-hp-num { font-size: 9px; margin-top: 1px; }
+  .hud-mission-plate { max-width: 205px; padding: 2px 8px 4px; }
+  .hud-obj-title { font-size: 9.5px; }
+  .hud-obj-sub { font-size: 9px; }
+  .hud-3s-navy, .hud-3s-gold { height: 24px; font-size: 9.5px; }
+  .hud-pause-btn { width: 26px; height: 26px; font-size: 10px; }
+  .battle-minimap-wrap { width: 74px; height: 74px; margin-top: 2px; }
+  .mission-briefing-banner { max-width: min(420px, 68vw); padding: 2px 8px; border-width: 8px 12px; }
+  .briefing-head { font-size: 10.5px; }
+  .briefing-txt { font-size: 9.8px; }
+  .helm-zone { width: 84px; height: 84px; }
+  .cannon-medallion-btn { width: 60px; height: 60px; }
+  .broadside-row { gap: 7px; }
+  .medallion-caption { font-size: 8px; padding: 1px 5px; }
+  .sails-boost-btn { width: 120px; height: 36px; }
+  .sails-label { font-size: 10.5px; margin-left: 22px; }
+  .sails-energy-track { width: 52px; margin-left: 22px; }
+  .ammo-chip { height: 23px; font-size: 8.5px; }
+  .battle-tip-banner { bottom: calc(8px + var(--safe-b)); font-size: 9.5px; max-width: 48vw; }
+  .pirate-action-btn { bottom: calc(52px + var(--safe-b)); height: 48px; min-width: 220px; }
+
+  /* 4. Modales en 844×390 : compactes & 100 % accessibles sans coupe (fenêtre 0/5 vie en grille 2×2 !) */
+  .modal-overlay { padding: 4px; }
+  .modal-box,
+  .modal-box.modal-victory,
+  .modal-box.modal-defeat {
+    width: min(560px, 92vw);
+    max-height: 95vh;
+  }
+  .modal-box.modal-lives {
+    width: min(740px, 95vw);
+    max-height: 96vh;
+    border-width: 22px;
+    border-image: url('assets/ui/f52/frame_navy_2048.webp') 322 fill / 22px / 0 stretch;
+  }
+  .modal-box .sf-mid.modal-inner,
+  .modal-box.modal-victory .sf-mid.modal-inner,
+  .modal-box.modal-defeat .sf-mid.modal-inner {
+    max-height: calc(95vh - 50px);
+    gap: 4px;
+    padding: 2px 8px 3px;
+  }
+  .modal-box #modal-title,
+  .modal-box.modal-victory #modal-title,
+  .modal-box.modal-defeat #modal-title {
+    font-size: 17px;
+  }
+  .modal-x-btn { width: 28px; height: 28px; font-size: 13px; }
+  .modal-row-card { padding: 3px 6px; gap: 5px; border-width: 8px; }
+  .modal-row-title { font-size: 10.5px; }
+  .modal-row-sub { font-size: 9px; line-height: 1.15; }
+  .lives-reason-card { padding: 2px 8px; border-width: 8px; }
+  .lives-reason-card .modal-defeat-msg { font-size: 10.5px; line-height: 1.2; }
+  .lives-hearts-stage {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 3px 8px;
+    gap: 6px;
+    border-width: 8px;
+  }
+  .life-heart-slot { font-size: 17px; }
+  .lives-countdown-pill { font-size: 10px; padding: 1px 7px; border-width: 4px 8px; }
+  .lives-free-note { font-size: 9px; }
+  .lives-options-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .modal-box.modal-lives .btn-compact-upg { height: 30px; }
+  .modal-hero-btn.btn-gold-3s { height: 38px; }
+  .modal-hero-btn.btn-navy-3s { height: 34px; }
+  .victory-hero-stage { padding: 2px 0; }
+  .victory-chest-showcase { height: 64px; }
+  .victory-chest-art { width: 64px; height: 64px; }
+  .victory-star { width: 34px; height: 34px; }
+  .victory-star.star-2 { width: 44px; height: 44px; }
+  .defeat-emblem-art { width: 54px; height: 54px; }
+}
+
+/* ==================== SUPPORT RTL COMPLET (ARABE ar & HÉBREU iw-IL) ==================== */
+html[dir="rtl"] .modal-box.modal-lives .modal-x-btn {
+  right: auto;
+  left: 0;
+}
+html[dir="rtl"] .modal-row-info {
+  text-align: right;
+}
+html[dir="rtl"] .sails-label,
+html[dir="rtl"] .sails-energy-track {
+  margin-left: 0;
+  margin-right: 28px;
+}
+html[dir="rtl"] .battle-controls-bottom,
+html[dir="rtl"] .battle-hud-top {
+  direction: ltr;
+}
+html[dir="rtl"] .hud-plate-lbl,
+html[dir="rtl"] .hud-obj-title,
+html[dir="rtl"] .hud-obj-sub,
+html[dir="rtl"] .briefing-head,
+html[dir="rtl"] .briefing-txt,
+html[dir="rtl"] .battle-tip-banner {
+  direction: rtl;
+}
+
+/* ==================== PASSE FINALE CLAUDE 09/12 — Loi #21 (téléphone debout / couché / Android / PC) ==================== */
+/* 1. Ordre de mission : bandeau posé SOUS la barre du haut (il ne pousse plus les plaques, plus de lettres empilées) */
+.battle-hud-top .hud-center-col { position: static; }
+.mission-briefing-banner {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(560px, 92vw);
+  z-index: 3;
+}
+@keyframes briefingIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(-10px) scale(0.96); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+/* Les 3 plaques du haut gardent une largeur lisible : l'objectif central ne mange plus ses voisines */
+.hud-left-col, .hud-right-col { flex: 1 1 0; min-width: 0; }
+.hud-center-col { flex: 0 1 auto; max-width: 38%; }
+.hud-mission-plate { overflow-wrap: break-word; word-break: normal; hyphens: auto; }
+.hud-plate-lbl { overflow-wrap: break-word; word-break: normal; }
+@media (max-width: 440px) {
+  .hud-center-col { max-width: 36%; }
+  .hud-mission-plate { max-width: 100%; }
+}
+/* 2. Zones tactiles agrandies au doigt (sans changer le dessin) : pastille vies, 4 boutons de l'accueil */
+@media all {
+  .res-pill.lives-pill { position: relative; }
+  .res-pill.lives-pill::after { content: ''; position: absolute; inset: -8px -3px; }
+  .galleon-dragons-frame .home-sec-grid .btn-navy-3s::after { content: ''; position: absolute; inset: -5px -4px; }
+}
+
+/* 3. Libellés des plaques du haut lisibles sur téléphone (jamais sous 8 px) */
+@media (max-width: 440px) {
+  .hud-plate-lbl { font-size: 8.6px; letter-spacing: 0; }
+}
+/* 4. Petits boutons ronds et flèches : zone tactile agrandie autour du dessin (sans le modifier) */
+.hud-pause-btn, .round-q-btn, .pager-btn { position: relative; }
+.medallion-ico-btn::after { content: ''; position: absolute; inset: -6px -3px; }
+.hud-pause-btn::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; }
+.round-q-btn::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; }
+.pager-btn::after { content: ''; position: absolute; inset: -10px -8px; }
+.port-topbar .btn-compact::after { content: ''; position: absolute; inset: -6px -2px; }
+/* 5. Munitions 1-2-3 plus hautes au doigt (debout et couché) ; astuce posée au-dessus d'elles */
+@media (max-width: 440px) {
+  .ammo-chip { height: 34px; }
+  .ammo-selector { row-gap: 5px; }
+  .battle-tip-banner { bottom: calc(240px + var(--safe-b)); }
+}
+@media (max-height: 500px) {
+  .ammo-chip { height: 30px; }
+}
+/* Bouton fermer : positionné (la fenêtre des vies garde sa position absolue, plus prioritaire) */
+.modal-x-btn { position: relative; }
+.modal-x-btn::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; }
+
+/* 6. Bouton ABORDER / ENTERRER / DÉTERRER : au-dessus des munitions, il ne cache plus jamais les canons */
+@media (max-width: 440px) {
+  .pirate-action-btn { bottom: calc(250px + var(--safe-b)); height: 54px; min-width: min(280px, 74vw); }
+}
+/* 7. Barre du haut : 3 colonnes fixes (31 % / reste / 31 %), badges qui passent à la ligne, trésor dans sa colonne */
+.hud-left-col, .hud-right-col { flex: 0 0 31%; max-width: 274px; min-width: 0; }
+.hud-center-col { flex: 1 1 0; max-width: none; min-width: 0; }
+.hud-sub-strip { flex-wrap: wrap; row-gap: 4px; }
+.hud-treasure-badge { max-width: 100%; box-sizing: border-box; white-space: normal; text-align: center; }
+@media (max-width: 440px) {
+  .hud-center-col { max-width: none; }
+}
+/* 8. Libellés BÂBORD / PROUE / TRIBORD : jamais plus larges que leur médaillon */
+.medallion-caption { box-sizing: border-box; max-width: calc(100% + 6px); overflow: hidden; }
+@media (max-width: 440px) {
+  .medallion-caption { padding: 1px 3px; letter-spacing: -0.01em; }
+}
+/* 9. Petits boutons des fenêtres : plus hauts au doigt */
+.sapph-mini-btn { min-height: 32px; padding: 6px 10px; }
+.duel-act-btn .b3-m > span { line-height: 1.08; }
+#modal-body a[href="confidentialite.html"] { display: inline-block; padding: 9px 14px; }
+.galleon-dragons-frame .other-apps-link.btn-parch-3s { min-height: 36px; }
+/* 10. Barre du port : boutons à taille de doigt ; accueil : zones de la grille élargies ; astuce au-dessus du bouton d'action */
+.port-topbar .btn-navy-3s.btn-compact { height: 36px; }
+.port-topbar .medallion-ico-btn.sm { width: 34px; height: 34px; }
+.galleon-dragons-frame .home-sec-grid .btn-navy-3s::after { inset: -7px -4px; }
+@media (max-width: 440px) {
+  .battle-tip-banner { bottom: calc(316px + var(--safe-b)); }
+}
+/* 11. Téléphone couché (844×390) : ordre de mission sous l'objectif (plus sur les munitions), port hors de l'encoche,
+       duel d'abordage qui tient en hauteur, onglets et boutons des fenêtres à taille de doigt */
+@media (max-height: 500px) and (min-aspect-ratio: 11/10) {
+  .battle-hud-top .hud-center-col { position: relative; }
+  .mission-briefing-banner { top: calc(100% + 4px); width: 100%; max-width: none; box-sizing: border-box; }
+  .port-main-grid { padding-left: var(--safe-l); padding-right: var(--safe-r); box-sizing: border-box; }
+  .duel-modal-box { width: min(620px, 78vw); }
+  .duel-sub { display: none; }
+  .duel-canvas { width: auto; height: 27vh; max-width: 100%; margin: 0 auto; }
+  .duel-act-btn { height: 46px; }
+  .cannon-medallion-btn { width: 64px; height: 64px; }
+}
+.zone-tab { min-height: 32px; }
+.modal-box.modal-lives .btn-compact-upg { height: 34px; }
+.btn-compact-upg { min-height: 32px; }
+/* Libellés des médaillons : peuvent déborder un peu du dessin rond, jamais coupés */
+.medallion-caption { max-width: calc(100% + 12px); padding-left: 3px; padding-right: 3px; }
+/* 12. PC : le bouton d'action pirate passe au-dessus de l'astuce du bas */
+@media (min-width: 900px) and (min-aspect-ratio: 11/10) {
+  .pirate-action-btn { bottom: calc(150px + var(--safe-b)); }
+}
+/* 13. Accueil : rangée du haut (PORT / CHANTIER) avec plus de zone au-dessus ; duel debout : boutons plus hauts (russe sur 2 lignes) */
+.galleon-dragons-frame .home-sec-grid .btn-navy-3s:nth-child(-n+2)::after { top: -9px; }
+@media (max-width: 440px) {
+  .duel-act-btn { height: 66px; }
+}
+/* 14. Téléphone couché : munitions au doigt, astuce et bouton d'action entre la barre et les canons, port au-dessus de la barre d'accueil */
+@media (max-height: 500px) and (min-aspect-ratio: 11/10) {
+  .ammo-chip { height: 34px; }
+  .battle-tip-banner { max-width: 40vw; left: 44%; }
+  .pirate-action-btn { bottom: calc(92px + var(--safe-b)); }
+  .map-pager { bottom: calc(6px + var(--safe-b)); }
+  .map-legend { margin-bottom: var(--safe-b); }
+  .port-topbar .res-pill { height: 32px; }
+  .port-act-btn { height: 36px; }
+  .set-sail-btn { height: 40px; }
+}
+/* 15. Téléphone couché : bouton d'action décalé à gauche des munitions (allemand, russe… plus larges) */
+@media (max-height: 500px) and (min-aspect-ratio: 11/10) {
+  .pirate-action-btn { left: 40%; min-width: 0; max-width: 38vw; }
+  .pirate-action-btn .b3-m > span { white-space: nowrap; font-size: clamp(11px, 2.2vw, 15px); }
+}
+/* 16. Les espaces vides autour des munitions / canons laissent passer le clic vers la mer (tir à la souris sur PC) */
+.combat-buttons-right, .ammo-selector, .broadside-row { pointer-events: none; }
+.combat-buttons-right button { pointer-events: auto; }
+
+/* ===== PASSE FINALE CLAUDE 09/12 — 17. Port téléphone debout : onglets des zones sur une rangée (la carte garde sa hauteur) ===== */
+.zone-tab.zone-tab-num { min-width: 36px; text-align: center; padding-left: 4px; padding-right: 4px; }
+@media (max-width: 599px) and (orientation: portrait) {
+  .zone-tabs-bar { flex-wrap: nowrap; gap: 5px; }
+  .zone-tab.active { flex: 0 1 auto; min-width: 0; overflow: visible; white-space: normal; line-height: 1.12; }
+}
+/* 18. Barre du port sur téléphone étroit : minuteur des vies en petit sous le compteur */
+#port-lives-val.lv-stack { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; gap: 1px; }
+#port-lives-val.lv-stack .lv-main { font-size: 1em; }
+#port-lives-val.lv-stack .lv-sub { font-size: 8.5px; letter-spacing: 0.2px; opacity: 0.95; }
+@media (max-width: 400px) and (orientation: portrait) {
+  .port-bar-res { gap: 2px; }
+  .port-topbar .res-pill { padding: 0 4px 0 3px; }
+}
+@media (max-width: 400px) and (orientation: portrait) {
+  #btn-port-home { max-width: 84px; }
+}
+/* 19. Vietnamien : les polices du jeu n'ont pas toutes les lettres (Ư, Ủ, Ạ…) -> titres en Cormorant (complète),
+   textes et boutons en police du téléphone (complète) : plus de lettres dépareillées ni d'accents décalés */
+html[lang="vi"] {
+  --font-title: 'CorsairSerif', serif;
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Arial, sans-serif;
+}
+/* 19 bis. Turc, polonais, tchèque, slovaque, hongrois, roumain : la police des boutons n'a pas Ş İ Ł Ę Ř Ő Ț…
+   -> boutons dans la police de texte du jeu (Lora), qui les a toutes : plus de lettres d'une autre police au milieu d'un mot */
+html[lang="tr-TR"], html[lang="pl-PL"], html[lang="cs-CZ"], html[lang="sk"], html[lang="hu-HU"], html[lang="ro"] {
+  --font-ui: 'CorsairBody', Georgia, serif;
+}
+/* 20. Mots très longs (finnois, allemand, hongrois…) : coupés proprement avec un trait d'union au lieu de passer sous le bouton */
+.modal-row-info { min-width: 0; }
+.modal-row-title, .modal-row-sub { overflow-wrap: anywhere; hyphens: auto; }
+/* 21. Plaques de récompense : 3 colonnes égales, un mot long (« Nauwkeurigheid ») se coupe au lieu d'élargir la plaque hors du cadre */
+.victory-plaques-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.victory-plaques-grid > .sculpt-reward-plaque { min-width: 0; }
+.plaque-lbl { overflow-wrap: anywhere; hyphens: auto; max-width: 100%; }
+/* 22. Barre du port téléphone étroit : pastilles un peu plus serrées (la dernière ne touche plus le bouton musique) */
+@media (max-width: 400px) and (orientation: portrait) {
+  .port-topbar .res-pill img { width: 16px; height: 16px; margin-right: 1px; }
+  .port-bar-right { gap: 3px; margin-left: 2px; }
+  .port-topbar { padding-left: calc(var(--safe-l, 0px) + 4px); padding-right: calc(var(--safe-r, 0px) + 4px); }
+}
+/* 23. Téléphone couché : ordre de mission plus large (2 lignes au lieu de 3, il ne descend plus sur les munitions)
+       et bouton d'action plus à gauche, sur 2 lignes si besoin (espagnol…), il ne touche plus « FER » */
+@media (max-height: 500px) and (min-aspect-ratio: 11/10) {
+  .mission-briefing-banner { width: min(56vw, 480px); top: max(calc(100% + 4px), 68px); }
+  .pirate-action-btn { left: 34%; max-width: 30vw; }
+  .pirate-action-btn .b3-m > span { display: block; width: 100%; text-align: center; white-space: nowrap; font-size: clamp(10.5px, 1.9vw, 14px); }
+}
+
+/* ==================== CORRECTIF RETOUR VRAI IPHONE ANTHONY (12/12) ====================
+   1) Écran VICTOIRE / DÉFAITE couché : les 3 cartes cadeaux sont 100 % visibles sans JAMAIS être coupées !
+   2) En jeu couché : réduire les grosses plaques du haut, la mini-carte et les munitions pour dégager la mer,
+      tout en gardant le joystick (barre à roue) et les canons de tir bien confortables pour les pouces. */
+@media (max-height: 500px) and (min-aspect-ratio: 11/10) {
+  /* --- 1. HUD compact en jeu couché (sauf joystick + canons de tir!) --- */
+  .battle-hud-top {
+    padding: 2px calc(6px + var(--safe-r)) 0 calc(6px + var(--safe-l));
+    gap: 6px;
+    align-items: flex-start;
+  }
+  .hud-left-col,
+  .hud-right-col {
+    flex: 0 0 auto;
+    width: clamp(130px, 18.2vw, 162px);
+    max-width: 162px;
+    gap: 2px;
+  }
+  .hud-center-col {
+    flex: 0 1 auto;
+    max-width: min(192px, 25vw);
+  }
+  .hud-ship-plate,
+  .hud-mission-plate {
+    border-width: 5px;
+    border-image-width: 6px;
+    padding: 1px 6px 2px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .hud-plate-lbl {
+    font-size: 7.8px;
+    line-height: 1.05;
+    margin-bottom: 1px;
+  }
+  .hud-hp-track {
+    height: 5px;
+  }
+  .hud-hp-num {
+    font-size: 8.5px;
+    line-height: 1.05;
+    margin-top: 1px;
+  }
+  .hud-obj-title {
+    font-size: 8.2px;
+    line-height: 1.05;
+  }
+  .hud-obj-sub {
+    font-size: 7.8px;
+    line-height: 1.08;
+  }
+  .hud-sub-strip,
+  .hud-timer-row {
+    gap: 3px;
+    margin-top: 1px;
+  }
+  .hud-3s-navy,
+  .hud-3s-gold {
+    height: 19px;
+    font-size: 8px;
+  }
+  .hud-3s-navy .h3-l,
+  .hud-3s-navy .h3-r,
+  .hud-3s-gold .h3-l,
+  .hud-3s-gold .h3-r {
+    width: 8px;
+  }
+  .hud-3s-navy .h3-m,
+  .hud-3s-gold .h3-m {
+    padding: 0 4px;
+    gap: 3px;
+  }
+  .hud-pause-btn {
+    width: 22px;
+    height: 22px;
+  }
+  .battle-minimap-wrap {
+    width: 52px;
+    height: 52px;
+    margin-top: 1px;
+  }
+  .battle-tip-banner {
+    border-width: 5px;
+    border-image-width: 6px;
+    padding: 2px 8px;
+    font-size: 8.5px;
+    line-height: 1.12;
+    max-width: min(36vw, 310px);
+    left: 42%;
+    bottom: calc(4px + var(--safe-b));
+  }
+  .combat-buttons-right {
+    gap: 4px;
+  }
+  .ammo-selector {
+    gap: 3px;
+  }
+  .ammo-chip {
+    height: 22px;
+    font-size: 7.8px;
+  }
+  .ammo-chip .h3-l,
+  .ammo-chip .h3-r {
+    width: 7px;
+  }
+  .ammo-chip .h3-m {
+    padding: 0 4px;
+    gap: 2px;
+  }
+  .ammo-key {
+    font-size: 7.5px;
+    padding: 0 3px;
+  }
+  .ammo-cnt {
+    font-size: 8px;
+  }
+  /* Joystick et boutons de tir préservés confortables pour les pouces */
+  .helm-zone {
+    width: 92px;
+    height: 92px;
+  }
+  .cannon-medallion-btn {
+    width: 66px;
+    height: 66px;
+  }
+  .sails-boost-btn {
+    width: 112px;
+    height: 32px;
+  }
+
+  /* --- 2. Modale VICTOIRE / DÉFAITE couché : 3 cartes cadeaux 100 % visibles, 0 coupure ! --- */
+  .modal-box.modal-victory,
+  .modal-box.modal-defeat {
+    width: min(650px, 92vw);
+    max-height: 96vh;
+    border-width: 18px;
+    border-image-width: 18px;
+  }
+  .modal-box.modal-victory .sf-mid.modal-inner,
+  .modal-box.modal-defeat .sf-mid.modal-inner {
+    max-height: calc(96vh - 38px);
+    gap: 3px;
+    padding: 0 8px 2px;
+  }
+  .modal-box.modal-victory #modal-body,
+  .modal-box.modal-defeat #modal-body {
+    overflow: visible;
+    flex: 0 1 auto;
+  }
+  .modal-box.modal-victory #modal-title,
+  .modal-box.modal-defeat #modal-title {
+    font-size: 16px;
+    line-height: 1.05;
+  }
+  .victory-hero-stage {
+    padding: 0;
+    gap: 0;
+  }
+  .victory-sunburst {
+    width: 150px;
+    height: 150px;
+  }
+  .victory-stars-arc {
+    gap: 4px;
+    margin-bottom: -4px;
+  }
+  .victory-star {
+    width: 26px;
+    height: 26px;
+  }
+  .victory-star.star-2 {
+    width: 34px;
+    height: 34px;
+  }
+  .victory-chest-showcase {
+    height: 46px;
+  }
+  .victory-chest-art {
+    width: 46px;
+    height: 46px;
+  }
+  .chest-scatter {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  .victory-plaques-grid {
+    gap: 6px;
+    margin: 2px 0;
+  }
+  .sculpt-reward-plaque {
+    border-width: 8px;
+    border-image-width: 9px;
+    padding: 2px 4px;
+    gap: 1px;
+  }
+  .plaque-medallion {
+    width: 24px;
+    height: 24px;
+    border-width: 2px;
+    margin-bottom: 0;
+  }
+  .plaque-medallion img {
+    width: 15px;
+    height: 15px;
+  }
+  .plaque-lbl {
+    font-size: 8.8px;
+    line-height: 1.05;
+  }
+  .plaque-val {
+    font-size: 13.5px;
+    line-height: 1.05;
+  }
+  .victory-daily-ribbon {
+    padding: 2px 8px;
+    font-size: 9.5px;
+  }
+  .defeat-emblem-art {
+    width: 42px;
+    height: 42px;
+  }
+  .defeat-scroll-card {
+    border-width: 8px;
+    border-image-width: 9px;
+    padding: 3px 8px;
+  }
+  .defeat-scroll-card .modal-defeat-msg {
+    font-size: 11px;
+    line-height: 1.2;
+  }
+  .modal-box.modal-victory .modal-footer,
+  .modal-box.modal-defeat .modal-footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 8px;
+    width: 100%;
+    max-width: 580px;
+    margin: 2px auto 0;
+    padding-top: 2px;
+  }
+  .modal-box.modal-victory .modal-footer .modal-hero-btn,
+  .modal-box.modal-defeat .modal-footer .modal-hero-btn {
+    width: 100%;
+  }
+  .modal-box.modal-victory .modal-footer .modal-hero-btn:first-child,
+  .modal-box.modal-defeat .modal-footer .modal-hero-btn:first-child {
+    grid-column: 1 / -1;
+    width: min(310px, 78%);
+    justify-self: center;
+    height: 36px;
+  }
+  .modal-box.modal-victory .modal-footer .modal-hero-btn.btn-navy-3s,
+  .modal-box.modal-defeat .modal-footer .modal-hero-btn.btn-navy-3s {
+    height: 34px;
+  }
+  .modal-box.modal-victory .modal-footer .modal-hero-btn.btn-navy-3s .b3-m,
+  .modal-box.modal-defeat .modal-footer .modal-hero-btn.btn-navy-3s .b3-m {
+    font-size: clamp(9.5px, 1.3vw, 11.2px);
+    white-space: nowrap;
+    padding: 0 6px;
+  }
+  .modal-box.modal-victory .modal-footer .modal-hero-btn:nth-child(2):last-child,
+  .modal-box.modal-defeat .modal-footer .modal-hero-btn:nth-child(2):last-child {
+    grid-column: 1 / -1;
+    width: min(280px, 72%);
+    justify-self: center;
+  }
+}
+
+/* ==================== BOUTON DISCRET RECULE EN BAS À GAUCHE (12/12) ==================== */
+.helm-touch-row {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 5px;
+  pointer-events: none;
+}
+.helm-touch-row > * {
+  pointer-events: auto;
+}
+.reverse-ship-btn {
+  height: 24px;
+  min-width: 0;
+  opacity: 0.84;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  margin-bottom: 0;
+  transition: transform 0.08s ease, opacity 0.12s ease, filter 0.12s ease;
+}
+.reverse-ship-btn .h3-l,
+.reverse-ship-btn .h3-r {
+  width: 8px;
+}
+.reverse-ship-btn .h3-m {
+  padding: 0 7px;
+  gap: 3px;
+  font-size: 8.8px;
+  letter-spacing: 0.04em;
+}
+.reverse-ship-btn .rev-ico {
+  font-size: 8px;
+  color: #f6cd6d;
+}
+.reverse-ship-btn.active,
+.reverse-ship-btn:active {
+  opacity: 1;
+  transform: scale(0.93);
+  filter: brightness(1.22) drop-shadow(0 0 8px rgba(255, 196, 82, 0.85));
+}
+@media (max-height: 500px) and (min-aspect-ratio: 11/10) {
+  .helm-touch-row {
+    gap: 4px;
+  }
+  .reverse-ship-btn {
+    height: 21px;
+    margin-bottom: 0;
+  }
+  .reverse-ship-btn .h3-l,
+  .reverse-ship-btn .h3-r {
+    width: 7px;
+  }
+  .reverse-ship-btn .h3-m {
+    padding: 0 6px;
+    font-size: 8px;
+  }
+}
+
+/* Les boutiques restent accessibles sur l’accueil. */
+body:not(:has(#screen-home.active)) #cg-stores,
+body:has(:is(.modal-backdrop, .modal-layer, .modal-root, .modal-overlay, .riviera-modal-wrap, .modal-card):not(.hidden)) #cg-stores { display: none !important; }
+body #cg-stores { box-sizing: border-box; }
+body #cg-stores button { min-width: 24px; min-height: 24px; height: auto; width: auto; margin: 0; }
+@media (max-width: 365px) { #cg-stores span { white-space: normal; line-height: 1.05; text-align: center; } }

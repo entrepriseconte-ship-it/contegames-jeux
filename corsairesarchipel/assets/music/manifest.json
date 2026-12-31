@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "files": [
+    "assets/music/z1_01.mp3",
+    "assets/music/z1_02.mp3",
+    "assets/music/z2_01.mp3",
+    "assets/music/z2_02.mp3",
+    "assets/music/z3_01.mp3",
+    "assets/music/z3_02.mp3",
+    "assets/music/z4_01.mp3",
+    "assets/music/z4_02.mp3",
+    "assets/music/z5_01.mp3",
+    "assets/music/z5_02.mp3",
+    "assets/music/epic_01.mp3",
+    "assets/music/epic_02.mp3",
+    "assets/music/epic_03.mp3",
+    "assets/music/epic_04.mp3",
+    "assets/music/epic_05.mp3"
+  ]
+}

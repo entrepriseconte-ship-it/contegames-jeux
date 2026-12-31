@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="fr-FR" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://contegames.com/ninoskate/">
+  <link rel="icon" type="image/webp" href="assets/branding/icon_256.webp">
+<script src="src/musique_accueil.js?v=3"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#1B4D89" />
+  <title>Nino Skate — Cap sur le Large</title>
+  
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="game-shell" class="game-shell">
+    <!-- Canvas 2,5D HiDPI plein écran -->
+    <canvas id="game-canvas" aria-label="Nino Skate"></canvas>
+
+    <!-- ================= ÉCRAN D'ACCUEIL ================= -->
+    <section id="screen-home" class="screen screen-home" aria-label="Accueil">
+      <!-- Barre supérieure accueil -->
+      <header class="home-topbar">
+        <div class="sculpted-pill profile-pill">
+          <div class="avatar-ring">
+            <img src="assets/branding/icon_256.webp" alt="Nino" />
+          </div>
+          <div class="profile-meta">
+            <div class="profile-name">NINO</div>
+            <div class="profile-lvl-row">
+              <span id="home-level-label">Niv. 1</span>
+              <div class="mini-xp-track">
+                <div id="home-xp-fill" class="mini-xp-fill" style="width: 12%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-counters">
+          <button id="btn-home-lives" class="sculpted-pill counter-pill lives-pill" type="button">
+            <img src="assets/ui/heart_ruby_3d.webp" class="ruby-heart-ico" alt="Vies" />
+            <span id="home-lives-value" class="counter-val">5/5</span>
+            <span id="home-lives-timer" class="counter-sub hidden"></span>
+          </button>
+
+          <button id="btn-home-gift" class="sculpted-pill gift-pill" type="button" title="30 min ∞">
+            <span class="gift-ico">🎁</span>
+            <span class="gift-txt">30m ∞</span>
+          </button>
+
+          <div class="sculpted-pill counter-pill stars-pill">
+            <span class="counter-icon star-icon">⭐</span>
+            <span id="home-stars-value" class="counter-val">0</span>
+          </div>
+
+          <div class="sculpted-pill counter-pill coins-pill">
+            <span class="counter-icon coin-icon">🪙</span>
+            <span id="home-coins-value" class="counter-val">0</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Colonne centrale/droite accueil (laisse Nino à gauche en valeur !) -->
+      <main class="home-stage">
+        <div class="home-menu-col">
+          <div class="home-logo-wrap">
+            <img src="assets/branding/logo_nino_skate.webp" alt="Nino Skate — Cap sur le Large" class="home-logo" />
+          </div>
+
+          <!-- Gros bouton 3D sculpté bois/laiton corail JOUER -->
+          <button id="btn-play" class="skate-deck-btn" type="button">
+            <span class="deck-label">
+              <span data-i18n="menu.play">JOUER</span>
+              <span class="play-tri" aria-hidden="true">▶</span>
+            </span>
+          </button>
+
+          <!-- 4 boutons capsules 3D bois/laiton -->
+          <div class="home-grid">
+            <button id="btn-levels" class="board-pill-btn btn-teal" type="button">
+              <span class="btn-ico" aria-hidden="true">🗺️</span>
+              <span data-i18n="menu.levels100">100 NIVEAUX</span>
+            </button>
+
+            <button id="btn-garage" class="board-pill-btn btn-purple" type="button">
+              <span class="btn-ico" aria-hidden="true">🛹</span>
+              <span data-i18n="menu.skate">SKATE</span>
+            </button>
+
+            <button id="btn-settings" class="board-pill-btn btn-slate" type="button">
+              <span class="btn-ico" aria-hidden="true">⚙️</span>
+              <span data-i18n="menu.settings">RÉGLAGES</span>
+            </button>
+
+            <button id="btn-daily" class="board-pill-btn btn-gold" type="button">
+              <span class="btn-ico" aria-hidden="true">🌟</span>
+              <span data-i18n="menu.daily">DÉFI DU JOUR</span>
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Pied d'écran accueil : promo croisée officielle Conte Games Studio -->
+      <footer class="home-footer">
+        <button id="btn-other-apps" class="other-apps-btn" type="button">
+          <span class="oa-ico" aria-hidden="true">🌊</span>
+          <span data-i18n="menu.otherApps">Découvrir nos autres applications</span>
+        </button>
+        <div class="studio-mark">Conte Games Studio</div>
+      </footer>
+    </section>
+
+    <!-- ================= HUD EN COURSE ================= -->
+    <section id="screen-hud" class="screen screen-hud hidden" aria-label="Course en cours">
+      <!-- Haut HUD compact -->
+      <header class="hud-top">
+        <div class="hud-left">
+          <div class="sculpted-pill hud-level-pill">
+            <div class="avatar-ring sm">
+              <img src="assets/branding/icon_256.webp" alt="Nino" />
+            </div>
+            <div class="hud-level-meta">
+              <div id="hud-level-title" class="hud-lvl-txt">NIVEAU 1/100</div>
+              <div id="hud-hearts-row" class="hud-hearts" aria-label="Cœurs de course">
+                <img src="assets/ui/heart_ruby_3d.webp" class="hud-ruby-heart" alt="❤️" />
+                <img src="assets/ui/heart_ruby_3d.webp" class="hud-ruby-heart" alt="❤️" />
+                <img src="assets/ui/heart_ruby_3d.webp" class="hud-ruby-heart" alt="❤️" />
+              </div>
+            </div>
+          </div>
+          <div class="hud-sub-tags">
+            <div id="hud-world-tag" class="hud-world-tag">Quartier de Nino</div>
+            <div id="hud-rank-pill" class="hud-rank-pill">🏆 1/4</div>
+          </div>
+        </div>
+
+        <!-- Barre de progression centrale avec tête de Nino & drapeau damier -->
+        <div class="hud-progress-wrap">
+          <div class="progress-rail">
+            <div id="hud-progress-fill" class="progress-fill" style="width: 0%"></div>
+            <span class="rail-dot d1"></span>
+            <span class="rail-dot d2"></span>
+            <span class="rail-dot d3"></span>
+            <div id="hud-nino-marker" class="nino-marker" style="left: 0%">
+              <img src="assets/branding/icon_256.webp" alt="" />
+            </div>
+            <div class="finish-flag" aria-hidden="true">🏁</div>
+          </div>
+          <div id="hud-combo-badge" class="combo-pill hidden">COMBO ×2</div>
+        </div>
+
+        <!-- Droite HUD : pièces, 3 badges, score, pause -->
+        <div class="hud-right">
+          <div class="sculpted-pill hud-stat-pill">
+            <span class="stat-ico">🪙</span>
+            <span id="hud-coins">0</span>
+          </div>
+          <div class="sculpted-pill hud-stat-pill badges-pill">
+            <span id="hud-badge-0" class="b-slot">★</span>
+            <span id="hud-badge-1" class="b-slot">★</span>
+            <span id="hud-badge-2" class="b-slot">★</span>
+            <span id="hud-badges-count" class="b-cnt">0/3</span>
+          </div>
+          <div class="sculpted-pill hud-stat-pill score-pill">
+            <span id="hud-score">0</span>
+          </div>
+          <button id="btn-pause" class="pause-btn" type="button" aria-label="Pause">||</button>
+        </div>
+      </header>
+
+      <!-- Bandeau tutoriel contextuel (non bloquant, jamais sur Nino) -->
+      <div id="hud-tutorial-banner" class="tutorial-banner hidden">
+        <div id="tuto-icon" class="tuto-icon">🛹</div>
+        <div class="tuto-text">
+          <div id="tuto-title" class="tuto-title"></div>
+          <div id="tuto-body" class="tuto-body"></div>
+        </div>
+      </div>
+
+      <!-- Commandes tactiles bas droite (0 chevauchement, 0 masquage de Nino) -->
+      <div class="hud-controls">
+        <!-- Bouton Glissade basse dédié -->
+        <button id="btn-ctrl-slide" class="ctrl-slide-btn" type="button">
+          <span class="ctrl-slide-ico" aria-hidden="true">⬇</span>
+          <span class="ctrl-slide-lbl" data-i18n="hud.slide">GLISSER</span>
+        </button>
+
+        <!-- Bloc Saut + Jauge de charge en direct -->
+        <div class="ctrl-jump-group">
+          <div id="charge-meter-panel" class="charge-meter-panel">
+            <div class="charge-meter-head">
+              <span id="charge-meter-label" class="charge-lbl" data-i18n="hud.jump">SAUT</span>
+              <span id="charge-meter-pct" class="charge-pct">0%</span>
+            </div>
+            <div class="charge-segments">
+              <span class="seg" data-seg="1"></span>
+              <span class="seg" data-seg="2"></span>
+              <span class="seg" data-seg="3"></span>
+              <span class="seg" data-seg="4"></span>
+              <span class="seg" data-seg="5"></span>
+              <span class="seg" data-seg="6"></span>
+            </div>
+          </div>
+
+          <button id="btn-ctrl-jump" class="ctrl-jump-btn" type="button">
+            <svg class="jump-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+              <circle id="jump-ring-fill" class="ring-fill" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <span class="jump-inner">
+              <span id="jump-btn-ico" class="jump-arrow">⬆</span>
+              <span id="jump-btn-sub" class="jump-sub" data-i18n="hud.jump">SAUT</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MODALE CARTE 100 NIVEAUX ================= -->
+    <div id="modal-levels" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="sculpted-modal modal-wide">
+        <div class="modal-scroll-area">
+          <div class="modal-header">
+            <h2 class="modal-title" data-i18n="menu.levels100">100 NIVEAUX</h2>
+            <div class="modal-header-right">
+              <span class="mini-counter">⭐ <strong id="map-total-badges">0</strong>/300</span>
+              <span class="mini-counter">🪙 <strong id="map-coins">0</strong></span>
+              <button class="modal-close-btn" data-close-modal="modal-levels" type="button">✕</button>
+            </div>
+          </div>
+          <div id="world-tabs" class="world-tabs"></div>
+          <div id="world-banner" class="world-banner">
+            <div class="world-banner-info">
+              <span id="world-banner-chapter" class="chapter-chip">Chapitre 1</span>
+              <h3 id="world-banner-name">Quartier de Nino</h3>
+              <p id="world-banner-desc"></p>
+            </div>
+          </div>
+          <div id="levels-grid" class="levels-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MODALE GARAGE SKATE ================= -->
+    <div id="modal-garage" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="sculpted-modal modal-wide">
+        <div class="modal-scroll-area">
+          <div class="modal-header">
+            <div>
+              <h2 class="modal-title" data-i18n="garage.title">GARAGE SKATE</h2>
+              <div class="modal-subtitle" data-i18n="garage.cosmeticOnly">100 % style cosmétique</div>
+            </div>
+            <div class="modal-header-right">
+              <span class="mini-counter">🪙 <strong id="garage-coins">0</strong></span>
+              <button class="modal-close-btn" data-close-modal="modal-garage" type="button">✕</button>
+            </div>
+          </div>
+          <div class="garage-layout">
+            <div class="garage-preview-card">
+              <img src="assets/sprites/nino_pose_0.webp" alt="Nino" class="garage-nino-img" />
+              <div id="garage-trail-preview" class="garage-trail-swatches"></div>
+              <div id="garage-equipped-summary" class="garage-equipped-summary"></div>
+            </div>
+            <div class="garage-shop-col">
+              <div id="garage-tabs" class="garage-tabs"></div>
+              <div id="garage-items" class="garage-items"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MODALE CHAPITRE INTRO / OUTRO ================= -->
+    <div id="modal-chapter" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="sculpted-modal modal-chapter">
+        <div class="modal-scroll-area">
+          <div id="chapter-hero" class="chapter-hero">
+            <span id="chapter-badge" class="chapter-chip">Chapitre 1</span>
+            <h2 id="chapter-title" class="chapter-title">Quartier de Nino</h2>
+          </div>
+          <p id="chapter-story" class="chapter-story"></p>
+          <div class="modal-actions">
+            <button id="btn-chapter-continue" class="action-btn btn-green" type="button" data-i18n="menu.continue">CONTINUER</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MODALE DÉFI DU JOUR ================= -->
+    <div id="modal-daily" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="sculpted-modal modal-medium">
+        <div class="modal-scroll-area">
+          <div class="modal-header">
+            <h2 class="modal-title" data-i18n="daily.title">DÉFI DU JOUR</h2>
+            <button class="modal-close-btn" data-close-modal="modal-daily" type="button">✕</button>
+          </div>
+          <div id="daily-hero" class="chapter-hero">
+            <span id="daily-date-chip" class="chapter-chip">2026-12-06</span>
+            <h3 id="daily-world-title" class="chapter-title">Monde du jour</h3>
+          </div>
+          <p class="modal-lead" data-i18n="daily.subtitle">Un parcours spécial chaque jour pour gagner des pièces bonus !</p>
+          <div class="daily-stats-row">
+            <div class="stat-box">
+              <span class="stat-k">🪙</span>
+              <strong id="daily-reward-val">+40</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-k" data-i18n="hud.best">Record</span>
+              <strong id="daily-best-val">0</strong>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-daily-play" class="action-btn btn-gold-act" type="button" data-i18n="menu.play">JOUER</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MODALE BILAN FIN DE NIVEAU ================= -->
+    <div id="modal-result" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="sculpted-modal modal-medium">
+        <div class="modal-scroll-area">
+          <div id="result-banner" class="result-banner">
+            <h2 id="result-title" class="result-title">NIVEAU RÉUSSI !</h2>
+            <div id="result-record-ribbon" class="record-ribbon hidden" data-i18n="result.newRecord">NOUVEAU RECORD !</div>
+          </div>
+
+          <div id="result-stars" class="result-stars">⭐⭐⭐</div>
+
+          <div class="result-metrics">
+            <div class="metric-tile">
+              <span data-i18n="hud.score">Score</span>
+              <strong id="res-score">0</strong>
+            </div>
+            <div class="metric-tile">
+              <span data-i18n="hud.time">Temps</span>
+              <strong id="res-time">0.0 s</strong>
+            </div>
+            <div class="metric-tile">
+              <span data-i18n="hud.badges">Badges</span>
+              <strong id="res-badges">0/3</strong>
+            </div>
+            <div class="metric-tile gold-tile">
+              <span data-i18n="hud.coins">Pièces</span>
+              <strong id="res-coins">+0</strong>
+            </div>
+          </div>
+
+          <div id="res-challenges" class="res-challenges"></div>
+          <p id="res-fail-note" class="fail-note hidden" data-i18n="result.zeroOnFail"></p>
+          <p id="res-life-note" class="fail-note life-lost-note hidden"></p>
+
+          <div class="modal-actions wrap">
+            <button id="btn-res-next" class="action-btn btn-green" type="button" data-i18n="result.nextLevel">NIVEAU SUIVANT</button>
+            <button id="btn-res-retry" class="action-btn btn-gold-act" type="button" data-i18n="result.retry">RÉESSAYER</button>
+            <button id="btn-res-map" class="action-btn btn-teal-act" type="button" data-i18n="result.map">CARTE</button>
+            <button id="btn-res-home" class="action-btn btn-slate-act" type="button" data-i18n="settings.back">RETOUR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MODALE 5 VIES (DÈS NIVEAU 5) ================= -->
+    <div id="modal-lives" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="sculpted-modal modal-medium">
+        <div class="modal-scroll-area">
+          <div class="modal-header">
+            <h2 id="lives-modal-title" class="modal-title" data-i18n="lives.title">Vies</h2>
+            <button class="modal-close-btn" data-close-modal="modal-lives" type="button">✕</button>
+          </div>
+          <div id="lives-hearts-display" class="lives-hearts-big"></div>
+          <p id="lives-status-line" class="lives-status-line"></p>
+          <p class="modal-lead" data-i18n="lives.emptyDesc"></p>
+          <div class="lives-options">
+            <button id="btn-lives-gift" class="action-btn btn-green full" type="button">
+              🎁 <span id="lives-gift-label" data-i18n="lives.dailyGift30m">Cadeau du jour : 30 min ∞ GRATUIT</span>
+            </button>
+            <div class="lives-buy-row">
+              <button id="btn-lives-buy1" class="action-btn btn-gold-act" type="button">❤️ +1 (100 🪙)</button>
+              <button id="btn-lives-pass2h" class="action-btn btn-teal-act" type="button">♾️ 2h (350 🪙)</button>
+            </div>
+          </div>
+          <p id="lives-feedback" class="lives-feedback"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MODALE PAUSE ================= -->
+    <div id="modal-pause" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="sculpted-modal modal-small">
+        <div class="modal-scroll-area">
+          <div class="modal-header center-header">
+            <h2 class="modal-title" data-i18n="hud.pause">PAUSE</h2>
+          </div>
+          <div class="modal-stack">
+            <button id="btn-pause-resume" class="action-btn btn-green full" type="button" data-i18n="hud.resume">REPRENDRE</button>
+            <button id="btn-pause-restart" class="action-btn btn-gold-act full" type="button" data-i18n="hud.restart">RECOMMENCER</button>
+            <button id="btn-pause-controls" class="action-btn btn-teal-act full" type="button" data-i18n="menu.reviewControls">Revoir les commandes</button>
+            <button id="btn-pause-quit" class="action-btn btn-red-act full" type="button" data-i18n="hud.quit">QUITTER</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MODALE REVOIR LES COMMANDES ================= -->
+    <div id="modal-controls" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="sculpted-modal modal-medium">
+        <div class="modal-scroll-area">
+          <div class="modal-header">
+            <h2 class="modal-title" data-i18n="menu.reviewControls">Revoir les commandes</h2>
+            <button class="modal-close-btn" data-close-modal="modal-controls" type="button">✕</button>
+          </div>
+          <div class="controls-guide-grid">
+            <div class="guide-card">
+              <div class="guide-ico">⬆️</div>
+              <h3 data-i18n="tuto.step1Title">Saut court et saut chargé</h3>
+              <p data-i18n="tuto.step1Body"></p>
+              <div class="key-chips"><kbd data-i18n="ctrl.space">Espace</kbd> / <kbd>↑</kbd> / <kbd data-i18n="hud.jump">SAUT</kbd></div>
+            </div>
+            <div class="guide-card">
+              <div class="guide-ico">⬇️</div>
+              <h3 data-i18n="tuto.step2Title">Glissade basse</h3>
+              <p data-i18n="tuto.step2Body"></p>
+              <div class="key-chips"><kbd>↓</kbd> / <kbd>S</kbd> / <kbd data-i18n="hud.slide">GLISSER</kbd></div>
+            </div>
+            <div class="guide-card">
+              <div class="guide-ico">✨</div>
+              <h3 data-i18n="tuto.step3Title">Rampes, figures et badges</h3>
+              <p data-i18n="tuto.step3Body"></p>
+              <div class="key-chips"><kbd>F</kbd> / <kbd>⇧</kbd> / <span data-i18n="ctrl.tapInAir">Appui en l’air</span></div>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="action-btn btn-green" data-close-modal="modal-controls" type="button" data-i18n="menu.continue">CONTINUER</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MODALE RÉGLAGES (31 LANGUES + VOLUMES) ================= -->
+    <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="sculpted-modal modal-medium">
+        <div class="modal-scroll-area">
+          <div class="modal-header">
+            <h2 class="modal-title" data-i18n="settings.title">RÉGLAGES</h2>
+            <button class="modal-close-btn" data-close-modal="modal-settings" type="button">✕</button>
+          </div>
+
+          <div class="settings-list">
+            <label class="setting-row">
+              <span data-i18n="settings.music">Musique</span>
+              <div class="slider-group">
+                <input id="set-music-vol" type="range" min="0" max="100" value="72" />
+                <span id="set-music-val" class="slider-pct">72%</span>
+              </div>
+            </label>
+
+            <label class="setting-row">
+              <span data-i18n="settings.sfx">Effets sonores</span>
+              <div class="slider-group">
+                <input id="set-sfx-vol" type="range" min="0" max="100" value="85" />
+                <span id="set-sfx-val" class="slider-pct">85%</span>
+              </div>
+            </label>
+
+            <label class="setting-row">
+              <span data-i18n="settings.language">Langue</span>
+              <select id="set-locale-select" class="sculpted-select" aria-label="Langue"></select>
+            </label>
+          </div>
+
+          <div class="modal-actions wrap">
+            <button id="btn-set-controls" class="action-btn btn-teal-act" type="button" data-i18n="settings.reviewControls">Revoir les commandes</button>
+            <button id="btn-set-other-apps" class="action-btn btn-gold-act" type="button" data-i18n="settings.otherApps">Découvrir nos autres applications</button>
+            <button id="btn-set-privacy" class="action-btn btn-slate-act" type="button" data-i18n="settings.privacy">Politique de confidentialité</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+<script type="module" src="src/ui/app.js"></script>
+  <script src="stores.js" data-ios="id6846617563" data-play="com.contegames.ninoskate" data-jeu="ninoskate"></script>
+</body>
+</html>

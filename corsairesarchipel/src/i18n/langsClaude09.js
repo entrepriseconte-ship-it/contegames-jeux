@@ -1,0 +1,37 @@
+// Les Corsaires de l'Archipel — Passe finale Claude 09/12 : noms des navires ennemis et des forts dans les 31 langues
+// (avant : noms français affichés tels quels en allemand, arabe, japonais… et la clé « fort_word » manquante partout)
+const K = ['fort_word', 'enm_citadel', 'enm_schooner', 'enm_brigantine', 'enm_frigate', 'enm_galleon', 'enm_merchant', 'enm_fireship', 'enm_captain', 'enm_admiral', 'enm_grand_admiral'];
+const ROWS = {
+  'fr-FR': ['Fortin', 'Citadelle', 'Goélette', 'Brigantin', 'Frégate', 'Galion', 'Navire marchand', 'Brûlot', 'Capitaine', 'Amiral', 'Grand Amiral'],
+  'en-US': ['Fort', 'Citadel', 'Schooner', 'Brigantine', 'Frigate', 'Galleon', 'Merchant ship', 'Fireship', 'Captain', 'Admiral', 'Grand Admiral'],
+  'es-ES': ['Fuerte', 'Ciudadela', 'Goleta', 'Bergantín', 'Fragata', 'Galeón', 'Barco mercante', 'Brulote', 'Capitán', 'Almirante', 'Gran Almirante'],
+  'es-419': ['Fuerte', 'Ciudadela', 'Goleta', 'Bergantín', 'Fragata', 'Galeón', 'Barco mercante', 'Brulote', 'Capitán', 'Almirante', 'Gran Almirante'],
+  'ja-JP': ['砦', '城塞', 'スクーナー', 'ブリガンティン', 'フリゲート', 'ガレオン船', '商船', '火船', '船長', '提督', '大提督'],
+  'ko-KR': ['요새', '성채', '스쿠너', '브리간틴', '프리깃', '갤리온', '상선', '화공선', '선장', '제독', '대제독'],
+  'de-DE': ['Fort', 'Zitadelle', 'Schoner', 'Brigantine', 'Fregatte', 'Galeone', 'Handelsschiff', 'Brander', 'Kapitän', 'Admiral', 'Großadmiral'],
+  'it-IT': ['Forte', 'Cittadella', 'Goletta', 'Brigantino', 'Fregata', 'Galeone', 'Nave mercantile', 'Brulotto', 'Capitano', 'Ammiraglio', 'Grande Ammiraglio'],
+  'tr-TR': ['Kale', 'Hisar', 'Uskuna', 'Brigantin', 'Fırkateyn', 'Kalyon', 'Ticaret gemisi', 'Ateş gemisi', 'Kaptan', 'Amiral', 'Büyük Amiral'],
+  'pt-BR': ['Forte', 'Cidadela', 'Escuna', 'Bergantim', 'Fragata', 'Galeão', 'Navio mercante', 'Brulote', 'Capitão', 'Almirante', 'Grande Almirante'],
+  ar: ['حصن', 'قلعة', 'سكونة', 'بريغانتين', 'فرقاطة', 'غليون', 'سفينة تجارية', 'سفينة حارقة', 'القبطان', 'الأميرال', 'الأميرال الأكبر'],
+  'zh-CN': ['堡垒', '城塞', '纵帆船', '双桅帆船', '护卫舰', '大帆船', '商船', '火船', '船长', '海军上将', '海军元帅'],
+  'zh-TW': ['堡壘', '城塞', '縱帆船', '雙桅帆船', '護衛艦', '大帆船', '商船', '火船', '船長', '海軍上將', '海軍元帥'],
+  'hi-IN': ['किला', 'गढ़', 'स्कूनर', 'ब्रिगेंटाइन', 'फ्रिगेट', 'गैलियन', 'व्यापारी जहाज़', 'अग्नि-जहाज़', 'कप्तान', 'एडमिरल', 'ग्रैंड एडमिरल'],
+  'ru-RU': ['Форт', 'Цитадель', 'Шхуна', 'Бригантина', 'Фрегат', 'Галеон', 'Торговое судно', 'Брандер', 'Капитан', 'Адмирал', 'Гранд-адмирал'],
+  'nl-NL': ['Fort', 'Citadel', 'Schoener', 'Brigantijn', 'Fregat', 'Galjoen', 'Koopvaardijschip', 'Brander', 'Kapitein', 'Admiraal', 'Grootadmiraal'],
+  'pl-PL': ['Fort', 'Cytadela', 'Szkuner', 'Brygantyna', 'Fregata', 'Galeon', 'Statek handlowy', 'Brander', 'Kapitan', 'Admirał', 'Wielki admirał'],
+  id: ['Benteng', 'Kubu', 'Sekunar', 'Brigantin', 'Fregat', 'Galiung', 'Kapal dagang', 'Kapal api', 'Kapten', 'Laksamana', 'Laksamana Agung'],
+  th: ['ป้อม', 'ป้อมปราการ', 'เรือสคูเนอร์', 'เรือบริแกนทีน', 'เรือฟริเกต', 'เรือกาเลียน', 'เรือสินค้า', 'เรือไฟ', 'กัปตัน', 'พลเรือเอก', 'จอมพลเรือ'],
+  vi: ['Pháo đài', 'Thành trì', 'Thuyền buồm', 'Thuyền brigantine', 'Tàu frigate', 'Thuyền galleon', 'Tàu buôn', 'Thuyền lửa', 'Thuyền trưởng', 'Đô đốc', 'Đại đô đốc'],
+  'sv-SE': ['Fort', 'Citadell', 'Skonare', 'Brigantin', 'Fregatt', 'Galeon', 'Handelsfartyg', 'Brännare', 'Kapten', 'Amiral', 'Storamiral'],
+  'da-DK': ['Fort', 'Citadel', 'Skonnert', 'Brigantine', 'Fregat', 'Galeon', 'Handelsskib', 'Brander', 'Kaptajn', 'Admiral', 'Storadmiral'],
+  'no-NO': ['Fort', 'Citadell', 'Skonnert', 'Brigantin', 'Fregatt', 'Galeon', 'Handelsskip', 'Brander', 'Kaptein', 'Admiral', 'Storadmiral'],
+  'fi-FI': ['Linnake', 'Linnoitus', 'Kuunari', 'Brigantiini', 'Fregatti', 'Kaljuuna', 'Kauppalaiva', 'Tulilaiva', 'Kapteeni', 'Amiraali', 'Suuramiraali'],
+  'cs-CZ': ['Pevnost', 'Citadela', 'Škuner', 'Brigantina', 'Fregata', 'Galeona', 'Obchodní loď', 'Zápalná loď', 'Kapitán', 'Admirál', 'Velkoadmirál'],
+  'hu-HU': ['Erőd', 'Fellegvár', 'Szkúner', 'Brigantin', 'Fregatt', 'Galleon', 'Kereskedőhajó', 'Gyújtóhajó', 'Kapitány', 'Admirális', 'Főadmirális'],
+  ro: ['Fort', 'Citadelă', 'Goeletă', 'Brigantină', 'Fregată', 'Galion', 'Navă comercială', 'Brulot', 'Căpitan', 'Amiral', 'Mare Amiral'],
+  sk: ['Pevnosť', 'Citadela', 'Škuner', 'Brigantína', 'Fregata', 'Galeóna', 'Obchodná loď', 'Zápalná loď', 'Kapitán', 'Admirál', 'Veľkoadmirál'],
+  'iw-IL': ['מבצר', 'מצודה', 'שונר', 'בריגנטינה', 'פריגטה', 'גליאון', 'ספינת סוחר', 'ספינת אש', 'קפטן', 'אדמירל', 'אדמירל עליון'],
+  uk: ['Форт', 'Цитадель', 'Шхуна', 'Бригантина', 'Фрегат', 'Галеон', 'Торгове судно', 'Брандер', 'Капітан', 'Адмірал', 'Гранд-адмірал'],
+  'el-GR': ['Οχυρό', 'Ακρόπολη', 'Σκούνα', 'Βριγαντίνο', 'Φρεγάτα', 'Γαλιόνι', 'Εμπορικό πλοίο', 'Πυρπολικό', 'Καπετάνιος', 'Ναύαρχος', 'Μέγας Ναύαρχος'],
+};
+export const LANGS_CLAUDE09 = Object.fromEntries(Object.entries(ROWS).map(([code, row]) => [code, Object.fromEntries(K.map((k, i) => [k, row[i]]))]));
